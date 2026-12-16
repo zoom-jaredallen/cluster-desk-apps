@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: 00b2ebad40145d0a7053cec5c2c6c81f29464d8a
+          ref: 4c62912eebca9d1d0817354373f58237055bdfbb
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
@@ -55,3 +55,7 @@ jobs:
           cp applications/plex/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/plex/"
           curl -fsSL --proto '=https' https://github.com/plexinc/pms-docker/releases/download/helm-chart-1.9.0/plex-media-server-1.9.0.tgz -o "$RUNNER_TEMP/plex/chart.tgz"
           "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/plex" "$RUNNER_TEMP/plex-simulation.json"
+          mkdir "$RUNNER_TEMP/stirling"
+          cp applications/stirling-pdf/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/stirling/"
+          curl -fsSL --proto '=https' https://github.com/Stirling-Tools/Stirling-PDF-chart/releases/download/stirling-pdf-chart-4.1.0/stirling-pdf-chart-4.1.0.tgz -o "$RUNNER_TEMP/stirling/chart.tgz"
+          "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/stirling" "$RUNNER_TEMP/stirling-simulation.json"

@@ -1,11 +1,12 @@
 # Cluster Desk application candidates
 
-Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The three fixtures use synthetic references. Never deploy a source bundle.
+Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The four fixtures use synthetic references. Never deploy a source bundle.
 
 | Application | Private review scope | What still needs proof |
 | --- | --- | --- |
+| [Stirling PDF](applications/stirling-pdf/README.md) | Dedicated tokenless Pod with persistent settings | Native PDF merge, temporary files and recovery |
 | [Jellyfin](applications/jellyfin/README.md) | Offline rendering with writable configuration and read-only media | Direct play, restart and restore on both architectures |
-| [Homarr](applications/homarr/README.md) | Chart-managed database and an existing encryption Secret | Claim ownership, account restrictions and paired recovery |
+| [Homarr](applications/homarr/README.md) | Pending outside the pilot. Chart-managed database and an existing encryption Secret | Claim ownership, account restrictions and paired recovery |
 | [Plex](applications/plex/README.md) | StatefulSet with writable configuration and read-only media | Private setup and playback after restart |
 
 ## Reproduce from this checkout
@@ -26,4 +27,4 @@ See [contributions and retirement](CONTRIBUTING.md), [security](SECURITY.md) and
 
 ## Development kit pins
 
-The optional local verification path checks the binary SHA-256 before execution. Obtain the trusted source revision and schema independently, compare the schema hash with schema.lock and use Go 1.26.4 with `CGO_ENABLED=0 go build -trimpath -buildvcs=false -o deskapp ./cmd/deskapp` in a clean checkout. Never trust a proposed change to the lock as authority to run a new executable. The read-only workflow builds the pinned kit, verifies the schema and simulations, and renders the private Jellyfin example. Other profiles remain blocked. This is a personal project. Automated checks are required. Additional maintainers and external review are optional.
+The optional local verification path checks the binary SHA-256 before execution. Obtain the trusted source revision and schema independently, compare the schema hash with schema.lock and use Go 1.26.4 with `CGO_ENABLED=0 go build -trimpath -buildvcs=false -o deskapp ./cmd/deskapp` in a clean checkout. Never trust a proposed change to the lock as authority to run a new executable. The read-only workflow builds the pinned kit, verifies the schema and simulations, and renders the private Jellyfin, Plex and Stirling PDF examples. Homarr remains pending. This is a personal project. Automated checks are required. Additional maintainers and external review are optional.

@@ -1,0 +1,197 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "stirling-pdf",
+    "version": "1.0.0",
+    "title": "Stirling PDF",
+    "description": "Merge, split and organize PDF files on a private server.",
+    "categories": [
+      "Documents"
+    ],
+    "documentation": "https://github.com/Stirling-Tools/Stirling-PDF-chart"
+  },
+  "spec": {
+    "distribution": {
+      "name": "stirling-pdf-chart",
+      "version": "4.1.0",
+      "repository": "https://stirling-tools.github.io/Stirling-PDF-chart",
+      "archiveDigest": "sha256:53f5107f371380e8b25789bd79fa22bd9c0ad8baabb0409eec578e71c10c998c"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "stirling-pdf",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing",
+          "create"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private PDF session with small synthetic files and no OCR",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "settings",
+              "mount": "/configs",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "Stirling PDF settings",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "persistence",
+                  "existingClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [],
+            "fixedValues": {
+              "image": {
+                "registry": "docker.io",
+                "tag": "3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+              },
+              "persistence": {
+                "enabled": true
+              },
+              "serviceAccount": {
+                "create": true,
+                "automountServiceAccountToken": false
+              },
+              "service": {
+                "type": "ClusterIP"
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "500m",
+                  "memory": "1Gi"
+                }
+              }
+            }
+          },
+          "credentials": [],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "web",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "http",
+                    "servicePort": 8080,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "persistentvolumeclaims",
+              "services",
+              "deployments.apps"
+            ],
+            "installerResources": [
+              "deployments.apps",
+              "services",
+              "serviceaccounts"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "Deployment",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "web",
+                "type": "http",
+                "path": "/api/v1/info/status"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config"
+            ],
+            "backupInputs": [
+              "config"
+            ]
+          },
+          "experience": {
+            "destinations": [
+              {
+                "id": "open",
+                "endpoint": "web",
+                "path": "/",
+                "audienceRole": "user"
+              }
+            ],
+            "onboarding": [
+              "Merge two synthetic one-page PDFs.",
+              "Verify both pages and remove the temporary files."
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "private",
+              "restart",
+              "restore"
+            ],
+            "exclusions": [
+              "external-access",
+              "ocr",
+              "sensitive-documents"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

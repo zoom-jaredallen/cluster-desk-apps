@@ -4,6 +4,14 @@
   "stable": [],
   "applications": [
     {
+      "id": "stirling-pdf",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
+    },
+    {
       "id": "jellyfin",
       "version": "1.0.0",
       "owner": "zoom-jaredallen",

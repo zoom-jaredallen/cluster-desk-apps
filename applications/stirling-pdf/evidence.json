@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-16",
+  "upstream": "https://github.com/Stirling-Tools/Stirling-PDF-chart",
+  "chartRelease": "2026-12-08",
+  "archive": "https://github.com/Stirling-Tools/Stirling-PDF-chart/releases/download/stirling-pdf-chart-4.1.0/stirling-pdf-chart-4.1.0.tgz",
+  "registry": "https://hub.docker.com/v2/repositories/stirlingtools/stirling-pdf/tags/3.5.0",
+  "license": "Unresolved. No redistribution.",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Merge two test PDFs, verify the pages and inspect temporary file cleanup.",
+  "blocker": "Verify native behavior, startup requests, data retention and recovery. Existing claim and private Service only."
+}

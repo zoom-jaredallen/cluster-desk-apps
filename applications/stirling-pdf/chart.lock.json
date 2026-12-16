@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:53f5107f371380e8b25789bd79fa22bd9c0ad8baabb0409eec578e71c10c998c",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "docker.io/stirlingtools/stirling-pdf:3.5.0@sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+      "platforms": {
+        "amd64": "sha256:d7ff3898302c226e2ff98668681c8dd158ecd248f35f2e36327bbeb772146f8a",
+        "arm64": "sha256:8114dde41cdabeeeda38626dbb0e4410ae80a779e2214a9e48276f2468fc811f"
+      }
+    }
+  ]
+}
