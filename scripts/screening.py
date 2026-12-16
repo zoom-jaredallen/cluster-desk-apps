@@ -3,12 +3,15 @@ import argparse
 import collections
 import datetime
 import re
+from pathlib import Path
+import subprocess
 from urllib.parse import urlsplit
 
-from candidates import HEX, ROOT, build, read, require
+from candidates import HEX, ROOT, build, digest, read, require
+from qualification import verify
 
 
-def check(data, packages):
+def check(data, packages, verified=frozenset()):
     require(set(data) == {"format", "observed", "applications"} and data["format"] == 1, "unknown format")
     snapshot = datetime.date.fromisoformat(data["observed"])
     ids = set()
@@ -46,18 +49,33 @@ def check(data, packages):
     require(waves["Pilot"] == 3 and len(ids) >= 20, "recruit a reserve")
     require(set(packages).intersection(ids) >= {a["id"] for a in data["applications"] if a["wave"] == "Pilot"},
             "missing pilot")
+    require(verified <= ids.intersection(packages), "unscreened qualification")
     return dict(screened=len(ids), charts=charts, indexed=indexed, imageObservations=images,
                 candidateBundles=len(packages), screenedCandidates=len(set(packages).intersection(ids)),
-                infrastructureIncluded=0, qualified=0)
+                infrastructureIncluded=0, qualified=len(verified))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--require-qualified", action="store_true")
+    parser.add_argument("--evidence", type=Path, help="detached qualification directory")
+    parser.add_argument("--public-key", help="independent Ed25519 verification key in hex")
+    parser.add_argument("--host", help="reviewed host commit")
+    parser.add_argument("--policy", help="independently pinned policy SHA-256")
     args = parser.parse_args()
-    # build rejects non-empty stable and all self-asserted qualification.
-    # Until independent release evidence exists, fail closed on promotion.
-    counts = check(read(ROOT / "screening.json"), build())
+    inputs = [args.evidence, args.public_key, args.host, args.policy]
+    if any(value is not None for value in inputs) and not all(inputs):
+        parser.error("provide evidence, public key, host and policy together")
+    data, packages = read(ROOT / "screening.json"), build()
+    require(read(ROOT / "candidates.lock") == {k: digest(v) for k, v in packages.items()},
+            "rebuild the candidate inventory")
+    verified = set()
+    if args.evidence:
+        subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], check=True, cwd=ROOT)
+        catalog = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+        verified = verify(args.evidence, args.public_key, args.host, catalog, args.policy,
+                          data, packages, datetime.datetime.now(datetime.timezone.utc).date())
+    counts = check(data, packages, verified)
     print(counts)
     if args.require_qualified and counts["qualified"] < 20:
         raise SystemExit("Promotion blocked. Need 20 independently qualified applications.")
