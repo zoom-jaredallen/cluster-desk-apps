@@ -23,3 +23,7 @@ The first command checks the candidate inventory and exact source hashes. The se
 [Schema lock](schema.lock) records the reviewed development revision. A public developer kit release is pending. If provided independently with the reviewed executable, use `python3 scripts/candidates.py --kit /trusted/path/deskapp` and `python3 scripts/rehearse.py --kit /trusted/path/deskapp`. The first also checks each template and expected simulated decision. The second tests the kit's offline and staged OCI layer verifier. Source bundles and simulated decisions confer no deployment authority.
 
 See [contributions and retirement](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](LICENSE).
+
+## Development kit pins
+
+The optional local verification path checks the binary SHA-256 before execution. Obtain the trusted source revision and schema independently, compare the schema hash with schema.lock and use Go 1.26.4 with `CGO_ENABLED=0 go build -trimpath -o deskapp ./cmd/deskapp` in a clean checkout. Never trust a proposed change to the lock as authority to run a new executable. The public workflow checks source integrity only while the kit remains unreleased. Full render checks are still required before qualification.

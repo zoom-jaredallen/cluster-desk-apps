@@ -54,7 +54,7 @@
       "network/web/internal/ports-free": {
         "state": "satisfied"
       },
-      "network/web/internal/TCP/8096": {
+      "network/web/internal/TCP/7575": {
         "state": "satisfied"
       },
       "binding/database-key/encryption": {

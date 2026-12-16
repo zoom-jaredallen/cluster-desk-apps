@@ -66,6 +66,12 @@ def bundle(item, schema, kit=None, links=False):
                 len(set(platforms.values())) == 2, "missing platform digest")
     require(sorted(i["ref"] for i in lock["images"]) == sorted(s["policy"]["requiredImages"]),
             "image set mismatch")
+    for port in s["snapshot"]["rendered"]["ports"]:
+        endpoint = port["endpoint"]
+        method = next(e for e in t["spec"]["deployment"]["profiles"][0]["networking"]["endpoints"]
+                      if e["id"] == endpoint)["preferred"][port["audience"]]
+        fact = f'network/{endpoint}/{method}/{port["transport"]}/{port["port"]}'
+        require(fact in s["snapshot"]["facts"], "missing transport evidence")
     require(evidence["blocker"] and evidence["nativeTests"] == [], "review gate changed")
     for key in ("upstream", "archive", "registry"):
         url = evidence[key]
@@ -82,7 +88,8 @@ def bundle(item, schema, kit=None, links=False):
         subprocess.run([kit, "application", "check", base], check=True)
         decision = json.loads(subprocess.check_output([kit, "application", "plan", base]))
         require(decision["simulation"] and "reviewToken" not in decision and
-                decision["status"] == item["expectedSimulation"], "unexpected simulation")
+                decision["status"] == item["expectedSimulation"] and
+                [r["check"] for r in decision["reasons"]] == item["expectedChecks"], "unexpected simulation")
     return encode({"format": "candidate-source-v1", "files": docs})
 
 
@@ -90,6 +97,9 @@ def build(kit=None, links=False):
     catalog, schema = read(ROOT / "catalog.yaml"), read(ROOT / "schema.lock")
     require(catalog["format"] == 1 and catalog["channel"] == "candidate" and
             catalog["stable"] == [], "only unsigned candidates supported")
+    if kit:
+        require(digest(Path(kit).read_bytes()) in schema["kitDigests"].values(),
+                "unexpected kit binary, verify the local trust pin separately")
     packages = {}
     for item in catalog["applications"]:
         name = item["id"]

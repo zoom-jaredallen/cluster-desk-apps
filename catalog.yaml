@@ -9,7 +9,8 @@
       "owner": "zoom-jaredallen",
       "backup": null,
       "qualified": false,
-      "expectedSimulation": "eligible"
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
     },
     {
       "id": "plex",
@@ -17,7 +18,10 @@
       "owner": "zoom-jaredallen",
       "backup": null,
       "qualified": false,
-      "expectedSimulation": "unverified"
+      "expectedSimulation": "unverified",
+      "expectedChecks": [
+        "scope"
+      ]
     },
     {
       "id": "homarr",
@@ -25,7 +29,10 @@
       "owner": "zoom-jaredallen",
       "backup": null,
       "qualified": false,
-      "expectedSimulation": "unverified"
+      "expectedSimulation": "unverified",
+      "expectedChecks": [
+        "binding/database-key/encryption"
+      ]
     }
   ]
 }

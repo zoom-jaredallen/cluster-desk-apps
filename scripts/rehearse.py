@@ -73,7 +73,7 @@ def confirm(directory, public, floor, packages, kit, expected=True):
 
 
 def rehearse(kit):
-    original = build()
+    original = build(kit)
     require(read(ROOT / "candidates.lock") == {k: digest(v) for k, v in original.items()},
             "unreviewed candidate changes")
     with tempfile.TemporaryDirectory() as tmp:
