@@ -1,0 +1,31 @@
+{
+  "format": 1,
+  "channel": "candidate",
+  "stable": [],
+  "applications": [
+    {
+      "id": "jellyfin",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "backup": null,
+      "qualified": false,
+      "expectedSimulation": "eligible"
+    },
+    {
+      "id": "plex",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "backup": null,
+      "qualified": false,
+      "expectedSimulation": "unverified"
+    },
+    {
+      "id": "homarr",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "backup": null,
+      "qualified": false,
+      "expectedSimulation": "unverified"
+    }
+  ]
+}

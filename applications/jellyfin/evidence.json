@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-16",
+  "upstream": "https://github.com/jellyfin/jellyfin-helm",
+  "chartRelease": "2026-10-26",
+  "archive": "https://github.com/jellyfin/jellyfin-helm/releases/download/jellyfin-3.7.0/jellyfin-3.7.0.tgz",
+  "registry": "https://hub.docker.com/v2/repositories/jellyfin/jellyfin/tags/12.4",
+  "license": "GPL-2.0 (upstream repository detection)",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Play a film from a read-only media claim. Confirm that settings survive a restart.",
+  "blocker": "Verify direct play and restore on both native platforms. Only the private service has an offline render. LAN ingress needs separate review."
+}

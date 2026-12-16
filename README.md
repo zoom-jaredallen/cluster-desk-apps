@@ -1,0 +1,25 @@
+# Cluster Desk application candidates
+
+Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The three fixtures use synthetic references. Never deploy a source bundle.
+
+| Application | Private review scope | What still needs proof |
+| --- | --- | --- |
+| [Jellyfin](applications/jellyfin/README.md) | Offline rendering with writable configuration and read-only media | Direct play, restart and restore on both architectures |
+| [Homarr](applications/homarr/README.md) | Chart-managed database and an existing encryption Secret | Claim ownership, account restrictions and paired recovery |
+| [Plex](applications/plex/README.md) | Private configuration StatefulSet | Library binding, private setup and playback after restart |
+
+## Reproduce from this checkout
+
+Use Python 3.11 or newer and OpenSSL 3 for the optional local signing exercise. The repository uses JSON syntax for its YAML documents. No chart archives, logos, cluster credentials or private keys are distributed.
+
+```sh
+python3 -I scripts/candidates.py
+python3 -I scripts/candidates.py --output out
+python3 scripts/rehearse.py
+```
+
+The first command checks the candidate inventory and exact source hashes. The second produces compact, deterministic source bundles in a **new** directory. The third exercises a synthetic v1 index, temporary Ed25519 identities, a revision floor, rejection of altered bytes and recovery at a higher revision. Run the exercise on reviewed local sources only. It deletes its temporary files. It has no publication target.
+
+[Schema lock](schema.lock) records the reviewed development revision. A public developer kit release is pending. If provided independently with the reviewed executable, use `python3 scripts/candidates.py --kit /trusted/path/deskapp` and `python3 scripts/rehearse.py --kit /trusted/path/deskapp`. The first also checks each template and expected simulated decision. The second tests the kit's offline and staged OCI layer verifier. Source bundles and simulated decisions confer no deployment authority.
+
+See [contributions and retirement](CONTRIBUTING.md), [security](SECURITY.md) and [licensing](LICENSE).

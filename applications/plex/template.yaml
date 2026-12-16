@@ -1,0 +1,178 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "plex",
+    "version": "1.0.0",
+    "title": "Plex Media Server",
+    "description": "Configure a private Plex server before attaching a library.",
+    "categories": [
+      "Media"
+    ],
+    "documentation": "https://github.com/plexinc/pms-docker/tree/master/charts/plex-media-server"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://plexinc.github.io/pms-docker",
+      "name": "plex-media-server",
+      "version": "1.9.0",
+      "archiveDigest": "sha256:d6b026d8ddb212d496b6aae5f23f4168506211df24bc1588ec79928309a27ff6"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s",
+        "flux"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "plex",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing",
+          "create"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "Single private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "settings",
+              "mount": "/config",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "Plex settings",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "pms",
+                  "configExistingClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [],
+            "fixedValues": {
+              "image": {
+                "tag": "1.43.3.10896-cb3ebc72d@sha256:83a425ae9e133b1cb2cc3b809556e01c61cd8ff65c582e41b4374bc2210bac9e"
+              }
+            }
+          },
+          "credentials": [],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "web",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "pms",
+                    "servicePort": 32400,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "persistentvolumeclaims",
+              "services",
+              "statefulsets.apps"
+            ],
+            "installerResources": [
+              "statefulsets.apps",
+              "services",
+              "serviceaccounts"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "StatefulSet",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "web",
+                "type": "http",
+                "path": "/identity"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config"
+            ],
+            "backupInputs": [
+              "config"
+            ]
+          },
+          "experience": {
+            "destinations": [
+              {
+                "id": "open",
+                "endpoint": "web",
+                "path": "/",
+                "audienceRole": "user"
+              }
+            ],
+            "onboarding": [
+              "Claim the server privately and test direct play on a TV. Separate config from read-only media."
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "private",
+              "restart",
+              "restore"
+            ],
+            "exclusions": [
+              "external-access"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:d6b026d8ddb212d496b6aae5f23f4168506211df24bc1588ec79928309a27ff6",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "index.docker.io/plexinc/pms-docker:1.43.3.10896-cb3ebc72d@sha256:83a425ae9e133b1cb2cc3b809556e01c61cd8ff65c582e41b4374bc2210bac9e",
+      "platforms": {
+        "amd64": "sha256:c708587e4874617961a1bc24db9cffa2413653ff422f1b05dfec013339e6824d",
+        "arm64": "sha256:d9396113418e56a1d3e3c1b8ce3f34cf271b19af3df05d5a76b8d950313a5661"
+      }
+    }
+  ]
+}

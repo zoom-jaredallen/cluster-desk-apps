@@ -1,0 +1,180 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "homarr",
+    "version": "1.0.0",
+    "title": "Homarr",
+    "description": "Host a private dashboard.",
+    "categories": [
+      "Dashboard"
+    ],
+    "documentation": "https://github.com/homarr-labs/charts/releases/tag/homarr-8.46.0"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "oci://ghcr.io/homarr-labs/charts",
+      "name": "homarr",
+      "version": "8.46.0",
+      "archiveDigest": "sha256:f880203d69a83c377cb29471107a22fb1ee1f81a015ccad16224a35c5f38c40d",
+      "manifestDigest": "sha256:b47f0ccca31d74d40bf44c10d8dcd8ba973621977ea669424c406f91e0a739b1"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s",
+        "flux"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "homarr",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing",
+          "create"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "Single private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [],
+          "configuration": {
+            "inputs": [],
+            "distinctInputs": [],
+            "fixedValues": {
+              "image": {
+                "tag": "v2.16.0@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc"
+              },
+              "persistence": {
+                "homarrDatabase": {
+                  "enabled": true
+                }
+              }
+            }
+          },
+          "credentials": [
+            {
+              "id": "database-key",
+              "purpose": "Database encryption",
+              "sources": [
+                "existingSecret"
+              ],
+              "requiredKeys": [
+                "db-encryption-key"
+              ],
+              "secretNamePath": [
+                "envSecrets",
+                "dbEncryption",
+                "existingSecret"
+              ],
+              "retainOnUninstall": true,
+              "rotation": "coordinated backup and restart"
+            }
+          ],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "web",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "app",
+                    "servicePort": 7575,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "persistentvolumeclaims",
+              "services",
+              "deployments.apps"
+            ],
+            "installerResources": [
+              "deployments.apps",
+              "persistentvolumeclaims",
+              "services"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "Deployment",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "web",
+                "type": "http",
+                "path": "/api/health/live"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [],
+            "backupInputs": [],
+            "recovery": "The chart creates its own PVC. Its volumeClaimName selects a PV, not a reusable PVC. Require reviewed storage and Secret attachment, a dedicated tokenless account and a coordinated key and database restore."
+          },
+          "experience": {
+            "destinations": [
+              {
+                "id": "open",
+                "endpoint": "web",
+                "path": "/",
+                "audienceRole": "user"
+              }
+            ],
+            "onboarding": [
+              "Save a dashboard, restart the Pod and reopen it. Keep the database and encryption key together."
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "private",
+              "restart",
+              "restore"
+            ],
+            "exclusions": [
+              "external-access"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

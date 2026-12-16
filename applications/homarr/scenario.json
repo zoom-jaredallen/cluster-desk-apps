@@ -1,0 +1,96 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "web": "cluster"
+    },
+    "answers": {
+      "database-key": "encryption"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:5c7d485e361e122ba72510dca3567029eeb85bc567353536537a8c4792a1100d",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "ghcr.io/homarr-labs/homarr:v2.16.0@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/web/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/web/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/web/internal/TCP/8096": {
+        "state": "satisfied"
+      },
+      "binding/database-key/encryption": {
+        "state": "unknown"
+      }
+    },
+    "rendered": {
+      "resources": [
+        "deployments.apps",
+        "persistentvolumeclaims",
+        "services"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        }
+      ],
+      "mounts": [],
+      "images": [
+        "ghcr.io/homarr-labs/homarr:v2.16.0@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc"
+      ],
+      "digest": "sha256:b9987b17489789871ff7262ff729858142ddef17e5d7461d4778c81a6a54208f",
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 7575,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ]
+    }
+  }
+}

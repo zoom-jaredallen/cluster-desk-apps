@@ -1,0 +1,104 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "web": "cluster"
+    },
+    "answers": {
+      "config": "settings"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:83bde42d330852423f738099cbb41eb861591093a5f1146d2e88f93f0b0c36ab",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "index.docker.io/plexinc/pms-docker:1.43.3.10896-cb3ebc72d@sha256:83a425ae9e133b1cb2cc3b809556e01c61cd8ff65c582e41b4374bc2210bac9e"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "unknown"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "network/web/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/web/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/web/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/web/internal/TCP/8096": {
+        "state": "satisfied"
+      }
+    },
+    "rendered": {
+      "resources": [
+        "statefulsets.apps",
+        "services",
+        "serviceaccounts"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "StatefulSet",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "settings",
+          "mount": "/config",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "index.docker.io/plexinc/pms-docker:1.43.3.10896-cb3ebc72d@sha256:83a425ae9e133b1cb2cc3b809556e01c61cd8ff65c582e41b4374bc2210bac9e"
+      ],
+      "digest": "sha256:d0be224ffec0ea93199cbfe54ca52729685d13c7aa236597aa54fba48a21e692",
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 32400,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ]
+    }
+  }
+}

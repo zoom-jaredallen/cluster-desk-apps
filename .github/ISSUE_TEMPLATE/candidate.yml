@@ -1,0 +1,17 @@
+name: Candidate review
+description: Propose an upstream application or report a candidate issue.
+title: "[Candidate] "
+body:
+  - type: input
+    id: upstream
+    attributes:
+      label: Upstream chart or candidate URL
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Home lab task, chart maintenance and both Linux architectures
+      description: Exclude personal data, credentials, logs and private addresses.
+    validations:
+      required: true

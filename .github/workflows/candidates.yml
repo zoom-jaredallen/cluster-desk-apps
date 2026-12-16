@@ -1,0 +1,27 @@
+name: Candidate review
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '20 5 * * 1'
+permissions:
+  contents: read
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - run: python3 -I scripts/candidates.py
+      - name: Repeat with clean output
+        run: |
+          python3 -I scripts/candidates.py --output "$RUNNER_TEMP/first"
+          python3 -I scripts/candidates.py --output "$RUNNER_TEMP/second"
+          diff -r "$RUNNER_TEMP/first" "$RUNNER_TEMP/second"
+      - name: Check upstream references on trusted branch
+        if: github.event_name == 'schedule' && github.ref == 'refs/heads/main'
+        run: python3 -I scripts/candidates.py --links

@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-16",
+  "upstream": "https://github.com/plexinc/pms-docker/tree/master/charts/plex-media-server",
+  "chartRelease": "2026-09-07",
+  "archive": "https://github.com/plexinc/pms-docker/releases/download/helm-chart-1.9.0/plex-media-server-1.9.0.tgz",
+  "registry": "https://hub.docker.com/v2/repositories/plexinc/pms-docker/tags/1.43.3.10896-cb3ebc72d",
+  "license": "Unresolved. No redistribution.",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Claim the server privately and test direct play on a TV. Separate config from read-only media.",
+  "blocker": "Only configuration storage is modeled. A reviewed array binding for read-only media, private claim flow and post-restart playback are still required."
+}

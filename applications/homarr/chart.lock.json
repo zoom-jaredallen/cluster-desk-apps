@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:f880203d69a83c377cb29471107a22fb1ee1f81a015ccad16224a35c5f38c40d",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "ghcr.io/homarr-labs/homarr:v2.16.0@sha256:8f697d0d94c04170708d2ea0aa42420ace43ad741639dcb325e232bc1c8bcabc",
+      "platforms": {
+        "amd64": "sha256:3ccdbdb82f50d5caae8e3322e72f942337c15ba3c13be74fe205d60d41468986",
+        "arm64": "sha256:9fe58f2784a7355f7335d21098471cf38dcd9dcd2408a2a3bd73007f6dc36366"
+      }
+    }
+  ]
+}
