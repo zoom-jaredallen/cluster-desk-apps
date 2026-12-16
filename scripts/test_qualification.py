@@ -102,3 +102,21 @@ class Qualification(unittest.TestCase):
         (self.path / (self.item["runs"][0][7:] + ".json")).unlink()
         with self.assertRaises(ValueError):
             self.check()
+
+class DistributionTests(unittest.TestCase):
+    def test_oci_evidence(self):
+        from screening import check
+        data = read(ROOT / "screening.json")
+        packages = build()
+        self.assertEqual(check(data, packages)["oci"], 4)
+        chart = next(c for app in data["applications"] for c in app["charts"] if c.get("oci"))
+        for key, value in (("repository", "oci://example.invalid/unsupported"),
+                           ("manifest", "mutable"), ("checked", "2099-01-01")):
+            prior = chart["oci"][key]
+            chart["oci"][key] = value
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                check(data, packages)
+            chart["oci"][key] = prior
+        del chart["oci"]
+        with self.assertRaises(ValueError):
+            check(data, packages)

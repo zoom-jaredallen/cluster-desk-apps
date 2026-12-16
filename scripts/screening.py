@@ -11,13 +11,23 @@ from candidates import HEX, ROOT, build, digest, read, require
 from qualification import verify
 
 
+# An OCI manifest pins the distribution identity. The separate archive
+# digest covers the chart layer that was pulled and compared to the lock.
+OCI_SOURCES = {
+    "seerr-chart": "seerr-team/seerr",
+    "beszel-hub": "henrygd/beszel-charts",
+    "beszel-agent": "henrygd/beszel-charts",
+    "immich": "immich-app/immich-charts",
+}
+
+
 def check(data, packages, verified=frozenset()):
     require(set(data) == {"format", "observed", "applications"} and data["format"] == 1, "unknown format")
     snapshot = datetime.date.fromisoformat(data["observed"])
     ids = set()
     sources = set()
     waves = collections.Counter()
-    charts = images = indexed = 0
+    charts = images = indexed = oci = 0
     for app in data["applications"]:
         require(set(app) == {"id", "name", "wave", "source", "task", "charts"}, "unexpected fields")
         name = app["id"]
@@ -31,6 +41,17 @@ def check(data, packages, verified=frozenset()):
             charts += 1
             require(chart["name"] and chart["images"] and HEX.fullmatch(chart["archiveDigest"]), name)
             require(re.fullmatch(r"v?\d+\.\d+\.\d+", chart["version"]), "expected stable chart")
+            require(("indexed" in chart) != ("oci" in chart), "missing or ambiguous archive source")
+            if "oci" in chart:
+                ref = chart["oci"]
+                repo = OCI_SOURCES.get(chart["name"])
+                require(repo and set(ref) == {"repository", "manifest", "checked"} and
+                        ref["repository"] == f'oci://ghcr.io/{repo}/{chart["name"]}' and
+                        HEX.fullmatch(ref["manifest"]) and ref["manifest"] != chart["archiveDigest"],
+                        "invalid OCI evidence")
+                checked = datetime.date.fromisoformat(ref["checked"])
+                require(checked == snapshot, "invalid OCI check date")
+                oci += 1
             if "indexed" in chart:
                 require(datetime.timedelta(0) <= snapshot - datetime.date.fromisoformat(chart["indexed"]) <=
                         datetime.timedelta(days=180), "check chart maintenance")
@@ -50,7 +71,7 @@ def check(data, packages, verified=frozenset()):
     require(set(packages).intersection(ids) >= {a["id"] for a in data["applications"] if a["wave"] == "Pilot"},
             "missing pilot")
     require(verified <= ids.intersection(packages), "unscreened qualification")
-    return dict(screened=len(ids), charts=charts, indexed=indexed, imageObservations=images,
+    return dict(screened=len(ids), charts=charts, indexed=indexed, oci=oci, imageObservations=images,
                 candidateBundles=len(packages), screenedCandidates=len(set(packages).intersection(ids)),
                 infrastructureIncluded=0, qualified=len(verified))
 

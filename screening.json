@@ -127,7 +127,12 @@
               ],
               "source": "https://ghcr.io/v2/seerr-team/seerr/manifests/v3.5.2"
             }
-          ]
+          ],
+          "oci": {
+            "repository": "oci://ghcr.io/seerr-team/seerr/seerr-chart",
+            "manifest": "sha256:09440266a79b0daa04e3e7eb3b9046032f9691aa68ec8414e27ed74a7a536703",
+            "checked": "2026-12-16"
+          }
         }
       ]
     },
@@ -291,7 +296,12 @@
               ],
               "source": "https://hub.docker.com/v2/repositories/henrygd/beszel/tags/0.21.2"
             }
-          ]
+          ],
+          "oci": {
+            "repository": "oci://ghcr.io/henrygd/beszel-charts/beszel-hub",
+            "manifest": "sha256:b8bfa02265ce6e0883ef986be154de3a35728ee461b51cae590c8697fd0a4485",
+            "checked": "2026-12-16"
+          }
         },
         {
           "name": "beszel-agent",
@@ -307,7 +317,12 @@
               ],
               "source": "https://hub.docker.com/v2/repositories/henrygd/beszel-agent/tags/0.21.2"
             }
-          ]
+          ],
+          "oci": {
+            "repository": "oci://ghcr.io/henrygd/beszel-charts/beszel-agent",
+            "manifest": "sha256:9036dae2661f73f1a260bffdb3bcd159ca0b6524d3ac2f22ca24d176cbcf28d2",
+            "checked": "2026-12-16"
+          }
         }
       ]
     },
@@ -428,7 +443,12 @@
               ],
               "source": "https://ghcr.io/v2/immich-app/immich-server/manifests/v3.2.0"
             }
-          ]
+          ],
+          "oci": {
+            "repository": "oci://ghcr.io/immich-app/immich-charts/immich",
+            "manifest": "sha256:9957cfe69ed64f4d4550f39b369c6cf3b2b040bb4d9a5abdced9a60c1153093f",
+            "checked": "2026-12-16"
+          }
         }
       ]
     },
