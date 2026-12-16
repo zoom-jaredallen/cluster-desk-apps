@@ -9,3 +9,7 @@
 ## Maintenance and retirement
 
 Check links and upstream changes weekly. Review release activity and support monthly. Open a scoped proposal for version, platform, policy or migration changes. Freeze new use immediately if trust or support is lost. Keep exact prior references available for inventory and recovery. Document the replacement, migration, retention and retirement date before removing a candidate. Restore previous content at a higher revision. Never reduce a consumer's revision floor.
+
+## Namespace defaults
+
+Set `spec.deployment.namespace.chartDefault` only when upstream documents a specific namespace default for this chart version. Include the upstream reference in the candidate README. An example namespace in an install command or a Helm release namespace variable does not establish a default. Omit this optional field otherwise. Cluster Desk then uses the lowercase application ID, including hyphens. Keep `suggestedName` for compatibility with the alpha schema. Neither field authorizes namespace creation.

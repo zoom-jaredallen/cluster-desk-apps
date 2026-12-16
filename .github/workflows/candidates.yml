@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: 4c62912eebca9d1d0817354373f58237055bdfbb
+          ref: 05e2d612987865dca48155b37732f1422714c9a3
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
