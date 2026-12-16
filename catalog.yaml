@@ -7,7 +7,6 @@
       "id": "jellyfin",
       "version": "1.0.0",
       "owner": "zoom-jaredallen",
-      "backup": null,
       "qualified": false,
       "expectedSimulation": "eligible",
       "expectedChecks": []
@@ -16,7 +15,6 @@
       "id": "plex",
       "version": "1.0.0",
       "owner": "zoom-jaredallen",
-      "backup": null,
       "qualified": false,
       "expectedSimulation": "unverified",
       "expectedChecks": [
@@ -27,12 +25,12 @@
       "id": "homarr",
       "version": "1.0.0",
       "owner": "zoom-jaredallen",
-      "backup": null,
       "qualified": false,
       "expectedSimulation": "unverified",
       "expectedChecks": [
         "binding/database-key/encryption"
       ]
     }
-  ]
+  ],
+  "maintenance": "personal"
 }
