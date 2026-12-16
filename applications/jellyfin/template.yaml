@@ -3,13 +3,14 @@
   "kind": "ApplicationTemplate",
   "metadata": {
     "id": "jellyfin",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "title": "Jellyfin",
     "description": "Stream an existing media library to home devices.",
     "categories": [
       "Media"
     ],
-    "documentation": "https://github.com/jellyfin/jellyfin-helm"
+    "documentation": "https://github.com/jellyfin/jellyfin-helm",
+    "website": "https://jellyfin.org/"
   },
   "spec": {
     "distribution": {

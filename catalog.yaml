@@ -5,7 +5,7 @@
   "applications": [
     {
       "id": "stirling-pdf",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "owner": "zoom-jaredallen",
       "qualified": false,
       "expectedSimulation": "eligible",
@@ -13,7 +13,7 @@
     },
     {
       "id": "jellyfin",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "owner": "zoom-jaredallen",
       "qualified": false,
       "expectedSimulation": "eligible",
@@ -21,7 +21,7 @@
     },
     {
       "id": "plex",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "owner": "zoom-jaredallen",
       "qualified": false,
       "expectedSimulation": "eligible",

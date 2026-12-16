@@ -14,7 +14,7 @@
   },
   "policy": {
     "revision": "fixture",
-    "packageDigest": "sha256:364111dd47a050cf5034a4f4688bb8d66f580cbfadeca1d29cd0d60887d99ee3",
+    "packageDigest": "sha256:0e191d3f8a6f9a25759928294b0d38f719d6ebdc33752e051a62b8a011943009",
     "namespace": "media",
     "allow": true,
     "requiredImages": [

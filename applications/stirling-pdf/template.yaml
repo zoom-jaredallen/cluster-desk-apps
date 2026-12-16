@@ -3,13 +3,14 @@
   "kind": "ApplicationTemplate",
   "metadata": {
     "id": "stirling-pdf",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "title": "Stirling PDF",
     "description": "Merge, split and organize PDF files on a private server.",
     "categories": [
       "Documents"
     ],
-    "documentation": "https://github.com/Stirling-Tools/Stirling-PDF-chart"
+    "documentation": "https://github.com/Stirling-Tools/Stirling-PDF-chart",
+    "website": "https://www.stirling.com/"
   },
   "spec": {
     "distribution": {

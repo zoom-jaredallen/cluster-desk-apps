@@ -17,6 +17,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -I scripts/candidates.py
+      - run: python3 scripts/screening.py
       - name: Repeat with clean output
         run: |
           python3 -I scripts/candidates.py --output "$RUNNER_TEMP/first"
@@ -28,7 +29,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: 05e2d612987865dca48155b37732f1422714c9a3
+          ref: a5ec27ba1893cd7fed139ee8d61aa12dfcc3f257
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16

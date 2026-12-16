@@ -1,0 +1,620 @@
+{
+  "format": 1,
+  "observed": "2026-12-16",
+  "applications": [
+    {
+      "id": "stirling-pdf",
+      "name": "Stirling PDF",
+      "wave": "Pilot",
+      "source": "https://github.com/Stirling-Tools/Stirling-PDF-chart",
+      "task": "Merge two synthetic PDFs, open the result and verify temporary file handling.",
+      "charts": [
+        {
+          "name": "stirling-pdf-chart",
+          "version": "4.1.0",
+          "archiveDigest": "sha256:53f5107f371380e8b25789bd79fa22bd9c0ad8baabb0409eec578e71c10c998c",
+          "images": [
+            {
+              "ref": "docker.io/stirlingtools/stirling-pdf:3.5.0",
+              "indexDigest": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/stirlingtools/stirling-pdf/tags/3.5.0"
+            }
+          ],
+          "indexed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "jellyfin",
+      "name": "Jellyfin",
+      "wave": "Pilot",
+      "source": "https://github.com/jellyfin/jellyfin-helm",
+      "task": "Play a sample from read-only media and preserve preferences. Start with CPU direct play.",
+      "charts": [
+        {
+          "name": "jellyfin",
+          "version": "3.7.0",
+          "archiveDigest": "sha256:d649534398b4e04f08ab6a38f7344f09ac7d6d9767dc000820c7e61d9f7a8b8b",
+          "images": [
+            {
+              "ref": "docker.io/jellyfin/jellyfin:12.4",
+              "indexDigest": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/jellyfin/jellyfin/tags/12.4"
+            }
+          ],
+          "indexed": "2026-10-26"
+        }
+      ]
+    },
+    {
+      "id": "plex",
+      "name": "Plex",
+      "wave": "Pilot",
+      "source": "https://github.com/plexinc/pms-docker/tree/master/charts/plex-media-server",
+      "task": "Claim the server privately, play a sample and verify the StatefulSet remounts its configuration.",
+      "charts": [
+        {
+          "name": "plex-media-server",
+          "version": "1.9.0",
+          "archiveDigest": "sha256:d6b026d8ddb212d496b6aae5f23f4168506211df24bc1588ec79928309a27ff6",
+          "images": [
+            {
+              "ref": "index.docker.io/plexinc/pms-docker:1.43.3.10896-cb3ebc72d",
+              "indexDigest": "sha256:83a425ae9e133b1cb2cc3b809556e01c61cd8ff65c582e41b4374bc2210bac9e",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/plexinc/pms-docker/tags/1.43.3.10896-cb3ebc72d"
+            }
+          ],
+          "indexed": "2026-09-07"
+        }
+      ]
+    },
+    {
+      "id": "headlamp",
+      "name": "Headlamp",
+      "wave": "A",
+      "source": "https://github.com/kubernetes-sigs/headlamp/tree/f85ea57e52f09ad7ebd2677b19b0928c4e71c1ca/charts/headlamp",
+      "task": "Inspect a namespaced workload with an existing read-only identity. Verify cross-namespace denial and exclude cluster role bindings.",
+      "charts": [
+        {
+          "name": "headlamp",
+          "version": "0.46.0",
+          "archiveDigest": "sha256:faa471a8c5c55125b3dceed1cf73000e1ced18f07e2088e5e12e75292fb9ae62",
+          "images": [
+            {
+              "ref": "ghcr.io/headlamp-k8s/headlamp:v0.46.0",
+              "indexDigest": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/headlamp-k8s/headlamp/manifests/v0.46.0"
+            }
+          ],
+          "indexed": "2026-10-16"
+        }
+      ]
+    },
+    {
+      "id": "seerr",
+      "name": "Seerr",
+      "wave": "A",
+      "source": "https://docs.seerr.dev/getting-started/kubernetes/",
+      "task": "Connect a media server and approve a test request. Verify OCI package retrieval.",
+      "charts": [
+        {
+          "name": "seerr-chart",
+          "version": "3.11.1",
+          "archiveDigest": "sha256:1cb1afb188503bcbbd453f7f2b982b65cd6813c5bd5d97ef3f595d0e9bb643fc",
+          "images": [
+            {
+              "ref": "ghcr.io/seerr-team/seerr:v3.5.2",
+              "indexDigest": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/seerr-team/seerr/manifests/v3.5.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gitea",
+      "name": "Gitea",
+      "wave": "A",
+      "source": "https://docs.gitea.com/installation/install-on-kubernetes/",
+      "task": "Push and clone over HTTPS. Test a single-instance SQLite profile with HA dependencies disabled.",
+      "charts": [
+        {
+          "name": "gitea",
+          "version": "12.7.0",
+          "archiveDigest": "sha256:5881ef9c59400bee2d5547e77c4cd0efb925143c2f5d93fb4f38446db76b0167",
+          "images": [
+            {
+              "ref": "docker.gitea.com/gitea:1.27.0-rootless",
+              "indexDigest": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://docker.gitea.com/v2/gitea/manifests/1.27.0-rootless"
+            }
+          ],
+          "indexed": "2026-07-19"
+        }
+      ]
+    },
+    {
+      "id": "open-webui",
+      "name": "Open WebUI",
+      "wave": "A",
+      "source": "https://docs.openwebui.com/deployment/kubernetes/",
+      "task": "Use an existing model endpoint and reopen a chat. Disable unqualified bundled services.",
+      "charts": [
+        {
+          "name": "open-webui",
+          "version": "19.0.0",
+          "archiveDigest": "sha256:7fcd078bb6bd4259725f866b8c2adbea4c3b06b0ef23681313f111b5555027dc",
+          "images": [
+            {
+              "ref": "ghcr.io/open-webui/open-webui:0.14.0",
+              "indexDigest": "sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/open-webui/open-webui/manifests/0.14.0"
+            }
+          ],
+          "indexed": "2026-12-13"
+        }
+      ]
+    },
+    {
+      "id": "valkey",
+      "name": "Valkey",
+      "wave": "A",
+      "source": "https://github.com/valkey-io/valkey-helm",
+      "task": "Set and retrieve a key privately. Explain cache and persistent modes.",
+      "charts": [
+        {
+          "name": "valkey",
+          "version": "1.1.1",
+          "archiveDigest": "sha256:89b798eca9e9aac3a7cd5e168bd4c79131210fbcffb10a8548f8ac46665bf106",
+          "images": [
+            {
+              "ref": "docker.io/valkey/valkey:9.2.2",
+              "indexDigest": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/valkey/valkey/tags/9.2.2"
+            }
+          ],
+          "indexed": "2026-12-09"
+        }
+      ]
+    },
+    {
+      "id": "emqx",
+      "name": "EMQX",
+      "wave": "B",
+      "source": "https://docs.emqx.com/en/emqx/latest/get-started/deploy/kubernetes/chart.html",
+      "task": "Exchange authenticated MQTT messages. Review single-node licensing, TCP exposure and persistence.",
+      "charts": [
+        {
+          "name": "emqx-enterprise",
+          "version": "6.3.3",
+          "archiveDigest": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9",
+          "images": [
+            {
+              "ref": "emqx/emqx-enterprise:6.3.3",
+              "indexDigest": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/emqx/emqx-enterprise/tags/6.3.3"
+            }
+          ],
+          "indexed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "zigbee2mqtt",
+      "name": "Zigbee2MQTT",
+      "wave": "B",
+      "source": "https://github.com/Koenkk/zigbee2mqtt-chart",
+      "task": "Pair a sensor using a network coordinator and see a broker event. Check the helper image and private UI.",
+      "charts": [
+        {
+          "name": "zigbee2mqtt",
+          "version": "2.14.4",
+          "archiveDigest": "sha256:d45bbe6ea59a8d102316a17361567a5905da0599d16150566a5413856ced72c8",
+          "images": [
+            {
+              "ref": "koenkk/zigbee2mqtt:2.14.4",
+              "indexDigest": "sha256:c8148d9f81561af71078b4d74515911748366c32ca6e8a722923b6d2e53ec76a",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/koenkk/zigbee2mqtt/tags/2.14.4"
+            },
+            {
+              "ref": "mikefarah/yq:4.45.1",
+              "indexDigest": "sha256:2c100efaca06e95ffe452cfe9bfc0048b493f0f3a072d5fe06f828c638d9462b",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/mikefarah/yq/tags/4.45.1"
+            }
+          ],
+          "indexed": "2026-12-01"
+        }
+      ]
+    },
+    {
+      "id": "beszel",
+      "name": "Beszel",
+      "wave": "B",
+      "source": "https://github.com/henrygd/beszel/tree/main/supplemental/helm",
+      "task": "Pair Hub with an agent and observe a node. Review host access separately. Count both charts once.",
+      "charts": [
+        {
+          "name": "beszel-hub",
+          "version": "0.1.11",
+          "archiveDigest": "sha256:b9b8613cd25447de868bccd0ffcd9a2e10ab4d89811e3b8abdbe01b104f5e56d",
+          "images": [
+            {
+              "ref": "henrygd/beszel:0.21.2",
+              "indexDigest": "sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/henrygd/beszel/tags/0.21.2"
+            }
+          ]
+        },
+        {
+          "name": "beszel-agent",
+          "version": "0.1.10",
+          "archiveDigest": "sha256:a870f44b68206d67cd7f49865e2f8864891c17e24344a7873cc2424369c3fd3f",
+          "images": [
+            {
+              "ref": "henrygd/beszel-agent:0.21.2",
+              "indexDigest": "sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/henrygd/beszel-agent/tags/0.21.2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "victoria-metrics-single",
+      "name": "VictoriaMetrics Single",
+      "wave": "B",
+      "source": "https://github.com/VictoriaMetrics/helm-charts/tree/master/charts/victoria-metrics-single",
+      "task": "Query a sensor series after restart. Verify disk retention.",
+      "charts": [
+        {
+          "name": "victoria-metrics-single",
+          "version": "0.53.0",
+          "archiveDigest": "sha256:c45a0756bf0e263e72f1f8edb8bc07792ae7c1d68ffbe862443c96e00c4b494c",
+          "images": [
+            {
+              "ref": "victoriametrics/victoria-metrics:v1.158.0",
+              "indexDigest": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/victoriametrics/victoria-metrics/tags/v1.158.0"
+            }
+          ],
+          "indexed": "2026-12-07"
+        }
+      ]
+    },
+    {
+      "id": "renovate",
+      "name": "Renovate",
+      "wave": "B",
+      "source": "https://github.com/renovatebot/helm-charts",
+      "task": "Run a scheduled dry run against a fixture repository with limited credentials.",
+      "charts": [
+        {
+          "name": "renovate",
+          "version": "47.31.1",
+          "archiveDigest": "sha256:4a21d811b12a7a0a4fec2a66910c8ff79ac74330db467b5dc07918402de52198",
+          "images": [
+            {
+              "ref": "ghcr.io/renovatebot/renovate:45.35.1",
+              "indexDigest": "sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/renovatebot/renovate/manifests/45.35.1"
+            }
+          ],
+          "indexed": "2026-12-14"
+        }
+      ]
+    },
+    {
+      "id": "rustfs",
+      "name": "RustFS",
+      "wave": "B",
+      "source": "https://github.com/rustfs/rustfs/tree/main/helm",
+      "task": "Retrieve a test object by checksum. Pin the helper, disable public ingress and explain single-node risk.",
+      "charts": [
+        {
+          "name": "rustfs",
+          "version": "1.0.7",
+          "archiveDigest": "sha256:f4ae63a21922549300fb4ed8a5f60c3068860ab1bb2b26f89e191b898c2dcbe5",
+          "images": [
+            {
+              "ref": "busybox:stable",
+              "indexDigest": "sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/library/busybox/tags/stable"
+            },
+            {
+              "ref": "rustfs/rustfs:1.0.7",
+              "indexDigest": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/rustfs/rustfs/tags/1.0.7"
+            }
+          ],
+          "indexed": "2026-11-26"
+        }
+      ]
+    },
+    {
+      "id": "immich",
+      "name": "Immich",
+      "wave": "C",
+      "source": "https://docs.immich.app/install/kubernetes/",
+      "task": "Upload and restore a photo with its metadata. Verify external database extensions, cache and library.",
+      "charts": [
+        {
+          "name": "immich",
+          "version": "0.13.4",
+          "archiveDigest": "sha256:a7743d433fe99d23503c7ba7a749799dd97e32cb517d14b5976fc23e2e901f2b",
+          "images": [
+            {
+              "ref": "ghcr.io/immich-app/immich-machine-learning:v3.2.0",
+              "indexDigest": "sha256:f8b2869891c861a58dde969d86e7ea8a186e6059a55886632ee3249e51fb574a",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/immich-app/immich-machine-learning/manifests/v3.2.0"
+            },
+            {
+              "ref": "ghcr.io/immich-app/immich-server:v3.2.0",
+              "indexDigest": "sha256:ae13784ffcfcce8f4178113eb6661602a1fd1912f3d539880b8ac0dd95fc8ac2",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/immich-app/immich-server/manifests/v3.2.0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nextcloud-aio",
+      "name": "Nextcloud AIO",
+      "wave": "C",
+      "source": "https://github.com/nextcloud/all-in-one/tree/main/nextcloud-aio-helm-chart",
+      "task": "Sync a file between clients. Test TLS and load balancer conflicts, coordinated recovery and all image pins.",
+      "charts": [
+        {
+          "name": "nextcloud-aio-helm-chart",
+          "version": "15.2.0",
+          "archiveDigest": "sha256:c8a5def61e0886c683d38aeb9e6d2d97cbe5053208a0a985220c50d11dc851a3",
+          "images": [
+            {
+              "ref": "ghcr.io/nextcloud-releases/aio-alpine:20261202_125732",
+              "indexDigest": "sha256:3ef70b7ce7b94cc5ff6e62c22bf00cd28994989210a57a20f99b4cac791c1e8d",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/nextcloud-releases/aio-alpine/manifests/20261202_125732"
+            },
+            {
+              "ref": "ghcr.io/nextcloud-releases/aio-apache:20261202_125732",
+              "indexDigest": "sha256:e4780b567cd371803a0d27400497f53a28d01c56307165654beb45ab2e282afb",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/nextcloud-releases/aio-apache/manifests/20261202_125732"
+            },
+            {
+              "ref": "ghcr.io/nextcloud-releases/aio-nextcloud:20261202_125732",
+              "indexDigest": "sha256:0b55a5a0ebf33ef72b15c793d0eb9b06729f91ae863f5ca311d7abcb774595df",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/nextcloud-releases/aio-nextcloud/manifests/20261202_125732"
+            },
+            {
+              "ref": "ghcr.io/nextcloud-releases/aio-notify-push:20261202_125732",
+              "indexDigest": "sha256:b721b3407a1d78716054a6a1ce42fa492975655659d68e89e766f2594bcfe56c",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/nextcloud-releases/aio-notify-push/manifests/20261202_125732"
+            },
+            {
+              "ref": "ghcr.io/nextcloud-releases/aio-postgresql:20261202_125732",
+              "indexDigest": "sha256:944b880db33f17554f902ec8d856067485dc79aecfa1dc5f33fee50e705d30c8",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/nextcloud-releases/aio-postgresql/manifests/20261202_125732"
+            },
+            {
+              "ref": "ghcr.io/nextcloud-releases/aio-redis:20261202_125732",
+              "indexDigest": "sha256:903d888389a8d9b69e1e457a5955aa9b19820a3a63dbaf4e50f146d3133e3a7d",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/nextcloud-releases/aio-redis/manifests/20261202_125732"
+            }
+          ],
+          "indexed": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "authentik",
+      "name": "authentik",
+      "wave": "C",
+      "source": "https://docs.goauthentik.io/install-config/install/kubernetes/",
+      "task": "Sign into a test application and verify recovery access, database and worker privileges.",
+      "charts": [
+        {
+          "name": "authentik",
+          "version": "2026.11.0",
+          "archiveDigest": "sha256:7717d892931d6fa94026e5b175efdfed37c502a5edacd9854d503eb0326ef360",
+          "images": [
+            {
+              "ref": "ghcr.io/goauthentik/server:2026.11.0",
+              "indexDigest": "sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/goauthentik/server/manifests/2026.11.0"
+            }
+          ],
+          "indexed": "2026-12-04"
+        }
+      ]
+    },
+    {
+      "id": "authelia",
+      "name": "Authelia",
+      "wave": "C",
+      "source": "https://github.com/authelia/chartrepo",
+      "task": "Protect one test route and recover an administrator account without a lockout.",
+      "charts": [
+        {
+          "name": "authelia",
+          "version": "0.11.23",
+          "archiveDigest": "sha256:df65cfeab39768fdc0d2ad7492389a95f1fb48296f3a7d94c3768e72e8d0cb3b",
+          "images": [
+            {
+              "ref": "ghcr.io/authelia/authelia:4.39.24",
+              "indexDigest": "sha256:8f428b06bb07bb978c10477527634f19ef3b049c9c87321fda14e24d8fc4c535",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://ghcr.io/v2/authelia/authelia/manifests/4.39.24"
+            }
+          ],
+          "indexed": "2026-11-29"
+        }
+      ]
+    },
+    {
+      "id": "netdata",
+      "name": "Netdata",
+      "wave": "C",
+      "source": "https://github.com/netdata/helmchart",
+      "task": "Observe a test node, review host access and pin the floating helper image.",
+      "charts": [
+        {
+          "name": "netdata",
+          "version": "3.7.185",
+          "archiveDigest": "sha256:abe505cd7fcc924759bb8927f8fe74667970dce0b93d826a089bd340aaa4ccdf",
+          "images": [
+            {
+              "ref": "alpine:latest",
+              "indexDigest": "sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/library/alpine/tags/latest"
+            },
+            {
+              "ref": "netdata/netdata:v2.13.0",
+              "indexDigest": "sha256:2da5100232978bcae211f78e7fe33a7032d75333b5235412bfab743ed1e0c002",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/netdata/netdata/tags/v2.13.0"
+            }
+          ],
+          "indexed": "2026-12-08"
+        }
+      ]
+    },
+    {
+      "id": "seaweedfs",
+      "name": "SeaweedFS",
+      "wave": "C",
+      "source": "https://seaweedfs.github.io/seaweedfs/helm/index.yaml",
+      "task": "Recover a stored file by checksum and review topology and permissions.",
+      "charts": [
+        {
+          "name": "seaweedfs",
+          "version": "4.58.0",
+          "archiveDigest": "sha256:4a6791b0a6b2e269a68d3b6504665aed77de51673f1b5cf71c881339f3b5d33b",
+          "images": [
+            {
+              "ref": "chrislusf/seaweedfs:4.58",
+              "indexDigest": "sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168",
+              "architectures": [
+                "amd64",
+                "arm64"
+              ],
+              "source": "https://hub.docker.com/v2/repositories/chrislusf/seaweedfs/tags/4.58"
+            }
+          ],
+          "indexed": "2026-12-15"
+        }
+      ]
+    }
+  ]
+}

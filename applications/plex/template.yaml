@@ -3,13 +3,14 @@
   "kind": "ApplicationTemplate",
   "metadata": {
     "id": "plex",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "title": "Plex Media Server",
     "description": "Mount a read-only library on a private Plex server.",
     "categories": [
       "Media"
     ],
-    "documentation": "https://github.com/plexinc/pms-docker/tree/master/charts/plex-media-server"
+    "documentation": "https://github.com/plexinc/pms-docker/tree/master/charts/plex-media-server",
+    "website": "https://www.plex.tv/your-media/"
   },
   "spec": {
     "distribution": {
