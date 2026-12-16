@@ -8,12 +8,13 @@
       "web": "cluster"
     },
     "answers": {
-      "config": "settings"
+      "config": "settings",
+      "media": "library"
     }
   },
   "policy": {
     "revision": "fixture",
-    "packageDigest": "sha256:83bde42d330852423f738099cbb41eb861591093a5f1146d2e88f93f0b0c36ab",
+    "packageDigest": "sha256:364111dd47a050cf5034a4f4688bb8d66f580cbfadeca1d29cd0d60887d99ee3",
     "namespace": "media",
     "allow": true,
     "requiredImages": [
@@ -25,7 +26,8 @@
     "reconciler": "k3s",
     "facts": {
       "scope": {
-        "state": "unknown"
+        "state": "satisfied",
+        "identity": "fixture"
       },
       "placement": {
         "state": "satisfied"
@@ -60,13 +62,28 @@
       },
       "network/web/internal/TCP/32400": {
         "state": "satisfied"
+      },
+      "binding/media/library": {
+        "state": "satisfied",
+        "identity": "uid-library"
       }
     },
     "rendered": {
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 32400,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
       "resources": [
-        "statefulsets.apps",
+        "serviceaccounts",
         "services",
-        "serviceaccounts"
+        "statefulsets.apps"
       ],
       "elevated": [],
       "runtimeAPI": false,
@@ -82,23 +99,18 @@
           "purpose": "settings",
           "mount": "/config",
           "readOnly": false
+        },
+        {
+          "input": "media",
+          "purpose": "library",
+          "mount": "/media",
+          "readOnly": true
         }
       ],
       "images": [
         "index.docker.io/plexinc/pms-docker:1.43.3.10896-cb3ebc72d@sha256:83a425ae9e133b1cb2cc3b809556e01c61cd8ff65c582e41b4374bc2210bac9e"
       ],
-      "digest": "sha256:d0be224ffec0ea93199cbfe54ca52729685d13c7aa236597aa54fba48a21e692",
-      "ports": [
-        {
-          "endpoint": "web",
-          "transport": "TCP",
-          "port": 32400,
-          "audience": "cluster",
-          "serviceType": "ClusterIP",
-          "route": "none",
-          "tls": "offInternal"
-        }
-      ]
+      "digest": "sha256:f99efe99f6df9a1885a725d964a4c1ddd825ce569f005484dc9c76b815881436"
     }
   }
 }

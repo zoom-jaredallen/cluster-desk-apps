@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: ba97a47e8ba21c5f8f086bf2652b2a6b24cc45c8
+          ref: 00b2ebad40145d0a7053cec5c2c6c81f29464d8a
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
@@ -41,7 +41,7 @@ jobs:
           echo "$(jq -r '.schemaDigest | split(":")[1]' schema.lock)  kit/api/application-template.schema.json" | sha256sum -c -
           (cd kit && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$RUNNER_TEMP/deskapp" ./cmd/deskapp)
           python3 -I scripts/candidates.py --kit "$RUNNER_TEMP/deskapp"
-      - name: Render private pilot with pinned Helm
+      - name: Render private pilot candidates with pinned Helm
         run: |
           curl -fsSL --proto '=https' https://get.helm.sh/helm-v3.19.0-linux-amd64.tar.gz -o "$RUNNER_TEMP/helm.tgz"
           echo "a7f81ce08007091b86d8bd696eb4d86b8d0f2e1b9f6c714be62f82f96a594496  $RUNNER_TEMP/helm.tgz" | sha256sum -c -
@@ -51,3 +51,7 @@ jobs:
           cp applications/jellyfin/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/pilot/"
           curl -fsSL --proto '=https' https://github.com/jellyfin/jellyfin-helm/releases/download/jellyfin-3.7.0/jellyfin-3.7.0.tgz -o "$RUNNER_TEMP/pilot/chart.tgz"
           "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/pilot" "$RUNNER_TEMP/simulation.json"
+          mkdir "$RUNNER_TEMP/plex"
+          cp applications/plex/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/plex/"
+          curl -fsSL --proto '=https' https://github.com/plexinc/pms-docker/releases/download/helm-chart-1.9.0/plex-media-server-1.9.0.tgz -o "$RUNNER_TEMP/plex/chart.tgz"
+          "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/plex" "$RUNNER_TEMP/plex-simulation.json"

@@ -3,9 +3,9 @@
   "kind": "ApplicationTemplate",
   "metadata": {
     "id": "plex",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "title": "Plex Media Server",
-    "description": "Configure a private Plex server before attaching a library.",
+    "description": "Mount a read-only library on a private Plex server.",
     "categories": [
       "Media"
     ],
@@ -52,6 +52,12 @@
               "purpose": "settings",
               "mount": "/config",
               "readOnly": false
+            },
+            {
+              "input": "media",
+              "purpose": "library",
+              "mount": "/media",
+              "readOnly": true
             }
           ],
           "configuration": {
@@ -66,12 +72,49 @@
                   "pms",
                   "configExistingClaim"
                 ]
+              },
+              {
+                "id": "media",
+                "label": "Media library",
+                "help": "Choose a separate volume to mount read-only.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "extraVolumes",
+                  "0",
+                  "persistentVolumeClaim",
+                  "claimName"
+                ]
               }
             ],
-            "distinctInputs": [],
+            "distinctInputs": [
+              [
+                "config",
+                "media"
+              ]
+            ],
             "fixedValues": {
               "image": {
                 "tag": "1.43.3.10896-cb3ebc72d@sha256:83a425ae9e133b1cb2cc3b809556e01c61cd8ff65c582e41b4374bc2210bac9e"
+              },
+              "extraVolumes": [
+                {
+                  "name": "media",
+                  "persistentVolumeClaim": {
+                    "readOnly": true
+                  }
+                }
+              ],
+              "extraVolumeMounts": [
+                {
+                  "name": "media",
+                  "mountPath": "/media",
+                  "readOnly": true
+                }
+              ],
+              "serviceAccount": {
+                "create": true,
+                "automountServiceAccountToken": false
               }
             }
           },
@@ -142,7 +185,8 @@
           },
           "lifecycle": {
             "retainExistingClaims": [
-              "config"
+              "config",
+              "media"
             ],
             "backupInputs": [
               "config"

@@ -6,7 +6,7 @@ Review-only recipes for Kubernetes home labs. **No stable packages or installati
 | --- | --- | --- |
 | [Jellyfin](applications/jellyfin/README.md) | Offline rendering with writable configuration and read-only media | Direct play, restart and restore on both architectures |
 | [Homarr](applications/homarr/README.md) | Chart-managed database and an existing encryption Secret | Claim ownership, account restrictions and paired recovery |
-| [Plex](applications/plex/README.md) | Private configuration StatefulSet | Library binding, private setup and playback after restart |
+| [Plex](applications/plex/README.md) | StatefulSet with writable configuration and read-only media | Private setup and playback after restart |
 
 ## Reproduce from this checkout
 

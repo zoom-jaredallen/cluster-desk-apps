@@ -24,7 +24,7 @@ def identity(path):
 def stage(directory, revision, packages, key):
     rows = []
     for name, content in sorted(packages.items()):
-        rows.append(dict(id=name, title=name, version="1.0.0", kind="application",
+        rows.append(dict(id=name, title=name, version=json.loads(content)["files"]["template.yaml"]["metadata"]["version"], kind="application",
                          architectures=["amd64", "arm64"], minHost="1.5.0",
                          dependencies=[], permissions=[], cpuM=0, memoryMiB=0,
                          artifact="https://example.invalid/" + name + ".json",

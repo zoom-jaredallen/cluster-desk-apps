@@ -1,6 +1,6 @@
 # Plex Media Server
 
-Candidate for offline review only. Only configuration storage is modeled. A reviewed array binding for read-only media, private claim flow and post-restart playback are still required.
+Candidate for offline review only. The private StatefulSet uses separate existing volumes for writable configuration and read-only media. The service account disables token mounting. Private claiming, controller behavior, native playback and remount after restart remain unverified.
 
 ## First useful task
 

@@ -8,5 +8,5 @@
   "signature": "unverified",
   "nativeTests": [],
   "acceptance": "Claim the server privately and test direct play on a TV. Separate config from read-only media.",
-  "blocker": "Only configuration storage is modeled. A reviewed array binding for read-only media, private claim flow and post-restart playback are still required."
+  "blocker": "Private claiming, controller behavior, native playback and remount after restart remain unverified."
 }
