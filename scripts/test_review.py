@@ -182,3 +182,32 @@ class RetainedInputs(unittest.TestCase):
                 self.assertEqual(fixed["auth"]["aclUsers"]["default"]["permissions"],
                                  "~desk:* +get +set +ping")
                 self.assertIn("appendonly yes", fixed["extraConfig"])
+
+
+class BrokerConfiguration(unittest.TestCase):
+    def test_dashboard_password_only_from_required_secret(self):
+        from review import broker_config
+        password = "EMQX_DASHBOARD__DEFAULT_PASSWORD"
+        config = {"kind": "ConfigMap", "metadata": {"name": "mqtt-env"}, "data": {}}
+        refs = [{"configMapRef": {"name": "mqtt-env"}}, {"secretRef": {"name": "emqx-dashboard"}}]
+        container = {"name": "emqx", "envFrom": refs}
+        workload = {"kind": "StatefulSet", "spec": {"template": {"spec": {"containers": [container]}}}}
+        broker_config([config, workload])
+        for case in ("public", "shadow", "optional", "wrong", "prefix", "missing"):
+            cm, app = deepcopy([config, workload])
+            target = app["spec"]["template"]["spec"]["containers"][0]
+            sources = target["envFrom"]
+            if case == "public":
+                cm["data"][password] = "fixture"
+            if case == "shadow":
+                target["env"] = [{"name": password, "value": "fixture"}]
+            if case == "optional":
+                sources[1]["secretRef"]["optional"] = True
+            if case == "wrong":
+                sources[1]["secretRef"]["name"] = "other"
+            if case == "prefix":
+                sources[1]["prefix"] = "OTHER_"
+            if case == "missing":
+                sources.pop()
+            with self.subTest(case=case), self.assertRaises(ValueError):
+                broker_config([cm, app])

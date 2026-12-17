@@ -99,6 +99,7 @@
         "createdSecrets": 0,
         "externalInputs": [
           "PersistentVolumeClaim/settings",
+          "Secret/emqx-dashboard",
           "ServiceAccount/emqx-private"
         ],
         "externalServices": 0,
@@ -115,15 +116,13 @@
           "TCP/18083",
           "TCP/1883",
           "TCP/4370",
-          "TCP/8083",
-          "TCP/8084",
           "TCP/8883"
         ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:a9eded26d494a0aeb447d2c20f08caa49ac47e3aa2f97596d41f90f843dfb21e"
+    "digest": "sha256:f87e7a5829af8eeba99deb20f86a2c5c6f844d2bcf2b5fdd67c7087155cf27b9"
   },
   "gitea": {
     "charts": {

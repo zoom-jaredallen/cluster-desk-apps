@@ -46,7 +46,8 @@ The lock distinguishes chart-created claims and Secrets from external Pod refere
 | --- | --- |
 | Gitea | SQLite, rootless containers, an existing admin Secret and a separate TLS mount. The loopback hostname is for a fixture. Check both exposed ports. |
 | SeaweedFS and Netdata | Three SeaweedFS claim templates replace host paths and the chart no longer creates cluster RBAC. Netdata still exposes host mounts and requires separate privilege review. |
-| Zigbee2MQTT, Beszel and EMQX | Validate a new settings claim, separate hub and agent bindings, or an external broker account. Inspect actual device and network access before use. |
+| Zigbee2MQTT and Beszel | Validate a new settings claim and separate hub and agent bindings. Inspect actual device and network access before use. |
+| EMQX | Remove the chart password from the ConfigMap and require an external dashboard Secret. Check its single key, tokenless account and dashboard login before testing MQTT authentication separately. Omitting WebSocket Service ports does not disable broker listeners. |
 | authentik, Authelia and Immich | Check server and worker resources independently. Authelia and Immich still stop at the schema boundary. |
 
 A project leaves review only when a candidate directory replaces it and all catalog checks pass. Moving to the candidate channel still requires separate evidence for release qualification.

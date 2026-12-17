@@ -3,8 +3,8 @@
   "id": "emqx",
   "state": "blocked",
   "namespace": "emqx",
-  "requires": "Single broker license, existing settings claim and pre-created tokenless emqx-private account",
-  "review": "Verify the external account UID and automount policy, generated configuration, all broker and dashboard ports, access control and retained messages.",
+  "requires": "Single broker license, existing settings claim, tokenless emqx-private account and immutable emqx-dashboard Secret containing only EMQX_DASHBOARD__DEFAULT_PASSWORD",
+  "review": "Verify the account UID, token policy and dashboard Secret. Test dashboard login separately from MQTT authentication, listener isolation and message retention.",
   "task": "Exchange authenticated MQTT messages. Review single-node licensing, TCP exposure and persistence.",
   "charts": [
     {
@@ -13,6 +13,13 @@
       "source": "https://repos.emqx.io/charts/emqx-enterprise-6.3.3.tgz",
       "archiveDigest": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9",
       "values": {
+        "emqxConfig": {
+          "EMQX_DASHBOARD__DEFAULT_PASSWORD": ""
+        },
+        "envFromSecret": "emqx-dashboard",
+        "service": {
+          "wsEnabled": false
+        },
         "persistence": {
           "enabled": true,
           "existingClaim": "settings"

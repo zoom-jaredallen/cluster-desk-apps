@@ -127,6 +127,24 @@ def inventory(objects, expected):
                 mutableImages=sum(not re.search("@sha256:[0-9a-f]{64}$", i) for i in images))
 
 
+def broker_config(objects):
+    """Prevent a dashboard password from reverting to the public chart default."""
+    maps = [o for o in objects if o and o["kind"] == "ConfigMap"]
+    apps = [o for o in objects if o and o["kind"] == "StatefulSet"]
+    require(len(maps) == len(apps) == 1, "unexpected broker configuration")
+    password = "EMQX_DASHBOARD__DEFAULT_PASSWORD"
+    require(password not in maps[0].get("data", {}) and not maps[0].get("binaryData"),
+            "dashboard password in ConfigMap")
+    containers = apps[0]["spec"]["template"]["spec"]["containers"]
+    require(len(containers) == 1 and containers[0]["name"] == "emqx", "unexpected broker process")
+    broker = containers[0]
+    require(all(e["name"] != password for e in broker.get("env", []))
+            and broker.get("envFrom") == [
+                {"configMapRef": {"name": maps[0]["metadata"]["name"]}},
+                {"secretRef": {"name": "emqx-dashboard"}}],
+            "broker requires an unprefixed dashboard Secret without overrides")
+
+
 def inspect(raw, chart):
     import yaml
     refs = {i["ref"] for i in chart["images"]}
@@ -134,7 +152,11 @@ def inspect(raw, chart):
     # Record exactly those unresolved references. This fixture cannot install.
     if chart["name"] == "nextcloud-aio-helm-chart":
         refs = {ref.split("@")[0] for ref in refs}
-    return inventory(yaml.safe_load_all(raw), refs)
+    objects = yaml.safe_load_all(raw)
+    if chart["name"] == "emqx-enterprise":
+        objects = list(objects)
+        broker_config(objects)
+    return inventory(objects, refs)
 
 
 def schema_report(raw):
@@ -190,7 +212,7 @@ REQUIRED_INPUTS = {
     "authentik": {"ServiceAccount/authentik-private"},
     "beszel-agent": {"Secret/beszel-agent"},
     "beszel-hub": {"PersistentVolumeClaim/settings"},
-    "emqx-enterprise": {"PersistentVolumeClaim/settings", "ServiceAccount/emqx-private"},
+    "emqx-enterprise": {"PersistentVolumeClaim/settings", "ServiceAccount/emqx-private", "Secret/emqx-dashboard"},
     "gitea": {"PersistentVolumeClaim/settings", "Secret/admin", "Secret/gitea-tls"},
     "renovate": {"Secret/renovate-config"},
     "rustfs": {"PersistentVolumeClaim/logs", "PersistentVolumeClaim/settings", "Secret/rustfs"},
