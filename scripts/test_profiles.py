@@ -137,8 +137,9 @@ class Profiles(unittest.TestCase):
         self.assertNotIn("proof", row)
 
     def test_native_controller_comes_from_the_reviewed_recipe(self):
-        from compare import native_controller
         from copy import deepcopy
+
+        from compare import native_controller
 
         template = read(ROOT / "applications/seerr/template.yaml")
         scenario = read(ROOT / "applications/seerr/scenario.json")
@@ -151,3 +152,20 @@ class Profiles(unittest.TestCase):
         scenario["snapshot"]["reconciler"] = "flux"
         with self.assertRaises(ValueError):
             native_controller(template, scenario)
+
+    def test_scoped_enrollment_rejects_unknown_profiles(self):
+        import os
+        from unittest.mock import patch
+
+        from watch import enrollment, scan
+
+        for app in ["plex", "unknown", "../seerr"]:
+            with (
+                patch.dict(os.environ, {"PROFILE": app}),
+                self.assertRaisesRegex(ValueError, "unknown profile"),
+            ):
+                enrollment()
+        with patch.dict(os.environ, {"PROFILE": "seerr", "ENROLL": "false"}):
+            self.assertEqual(enrollment(), ("seerr",))
+            with self.assertRaisesRegex(ValueError, "rehearsal or enrollment"):
+                scan(False, ROOT)

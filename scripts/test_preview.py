@@ -47,3 +47,36 @@ class PreviewTests(unittest.TestCase):
             build(ROOT, [], None, False)
         with self.assertRaises(ValueError):
             build(ROOT, [], None, True)
+
+    def test_controller_transition_cannot_substitute_a_chart(self):
+        from copy import deepcopy
+
+        from preview import verify_transition
+
+        current = {
+            "template": {
+                "metadata": {"version": "1.0.0"},
+                "spec": {
+                    "compatibility": {"reconcilers": ["flux"]},
+                    "distribution": {"version": "3.11.1"},
+                    "deployment": {"storage": "settings"},
+                },
+            },
+            "lock": {"archiveDigest": "foo"},
+        }
+        candidate = deepcopy(current)
+        candidate["template"]["metadata"]["version"] = "1.0.1"
+        candidate["template"]["spec"]["compatibility"]["reconcilers"] = ["k3s"]
+        verify_transition(current, candidate)
+        for key, value in [
+            ("distribution", {"version": "4.0.0"}),
+            ("deployment", {"storage": "other"}),
+            ("compatibility", {"reconcilers": ["flux"]}),
+        ]:
+            changed = deepcopy(candidate)
+            changed["template"]["spec"][key] = value
+            with self.assertRaises(ValueError):
+                verify_transition(current, changed)
+        candidate["template"]["metadata"]["version"] = "1.0.0"
+        with self.assertRaises(ValueError):
+            verify_transition(current, candidate)

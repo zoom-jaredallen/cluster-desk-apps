@@ -1,6 +1,7 @@
 """Build an immutable Preview snapshot. No cluster, local approvals or signing key required."""
 
 import base64
+import copy
 import json
 import os
 import shutil
@@ -106,9 +107,29 @@ def package(app, work, report, version):
     return outputs[0]
 
 
+def verify_transition(current, candidate):
+    # A change of controller needs its own package version and its own pair of
+    # native jobs. It must never count as a compatible automatic chart update.
+    before = copy.deepcopy(current["template"])
+    after = candidate["template"]
+    major, minor, patch = number(before["metadata"]["version"])
+    require(
+        number(after["metadata"]["version"]) == (major, minor, patch + 1)
+        and before["spec"]["compatibility"]["reconcilers"] == ["flux"],
+        "unexpected controller transition",
+    )
+    before["metadata"]["version"] = after["metadata"]["version"]
+    before["spec"]["compatibility"]["reconcilers"] = ["k3s"]
+    require(
+        before == after and current["lock"] == candidate["lock"],
+        "changed chart or deployment",
+    )
+
+
 def build(directory, jobs, previous, bootstrap):
     offers = read(ROOT / "preview/offers.json")
     pins = read(ROOT / "packages.lock")
+    transitions = read(ROOT / "preview/transitions.json")
     require(set(offers) == set(pins), "missing decision")
     files, profiles, listings, cards = {}, {}, [], []
     prior = {}
@@ -149,9 +170,21 @@ def build(directory, jobs, previous, bootstrap):
         meta = json.loads(initial)["template"]["metadata"]
         require(meta["id"] == app, "wrong application")
         versions = []
+        transition = False
         if app in prior:
-            versions = prior[app]["versions"]
-            require(versions[-1]["digest"] == pins[app], "changed baseline")
+            versions = list(prior[app]["versions"])
+            if versions[-1]["digest"] != pins[app]:
+                require(
+                    transitions.get(app)
+                    == {"from": versions[-1]["digest"], "to": pins[app]},
+                    "changed baseline",
+                )
+                transition = len(versions) == 1
+                if not transition:
+                    require(
+                        versions[-2]["digest"] == pins[app],
+                        "unverified controller history",
+                    )
             for v in versions:
                 pin = v["digest"]
                 require(
@@ -176,10 +209,28 @@ def build(directory, jobs, previous, bootstrap):
                 report["version"],
                 report["archive"],
             )
+            if transition:
+                require(
+                    report["state"] == "baseline"
+                    and not changed
+                    and os.getenv("ENROLL") == "true"
+                    and os.getenv("PROFILE") == app,
+                    "controller change requires explicit native enrollment",
+                )
+                verify_transition(current, json.loads(initial))
+                # Preserve the historical package, but retire its old Flux proof.
+                retired = profiles.pop(head["digest"])
+                for field in ("archive", "values", "render"):
+                    key = retired[field]
+                    if not any(key in p.values() for p in profiles.values()):
+                        files.pop("blobs/sha256/" + key[7:], None)
+                changed = True
             if changed or head["digest"] not in profiles:
                 major, minor, patch = number(head["version"])
                 version = f"{major}.{minor}.{patch + int(changed)}"
                 payload = package(app, work, report, version)
+                if transition:
+                    require(payload == initial, "unreviewed controller package")
                 pin = add(payload)
                 if changed:
                     require(len(versions) < 12, "history limit")
