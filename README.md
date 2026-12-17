@@ -28,6 +28,12 @@ Run `python3 scripts/review.py` to verify coverage, component identities and inp
 
 A project leaves review only when a candidate directory replaces it and all catalog checks pass. Moving to the candidate channel still requires separate evidence for release qualification.
 
+## Run the gates
+
+- `make validate` checks the input locks, screening, coverage and offline tests.
+- `make render KIT=/path/to/deskapp ARCHIVES=/path/to/charts` uses the trusted developer kit, Helm 3.19.0 and PyYAML 6. Supply archives named `<chart-name>.tgz`. Use the same isolated environment as the blocked review checks. Each eligible package must reproduce byte for byte. Each candidate must reject incompatible placement and withhold approval for denied authorization and missing image evidence.
+- `make qualify` reads signed observations from isolated targets using `EVIDENCE`, `PUBLIC_KEY`, `HOST` and `POLICY` as documented in [qualification](QUALIFICATION.md). It does not run workloads. `make verify-catalog` also enforces the 20-application threshold.
+
 ## Reproduce from this checkout
 
 Use Python 3.11 or newer and OpenSSL 3 for the optional local signing exercise. The repository uses JSON syntax for its YAML documents. No chart archives, logos, cluster credentials or private keys are distributed.
