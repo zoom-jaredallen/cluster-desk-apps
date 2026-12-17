@@ -68,6 +68,30 @@
       "qualified": false,
       "expectedSimulation": "eligible",
       "expectedChecks": []
+    },
+    {
+      "id": "valkey",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
+    },
+    {
+      "id": "rustfs",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
+    },
+    {
+      "id": "renovate",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
     }
   ],
   "maintenance": "personal"

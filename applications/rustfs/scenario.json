@@ -1,0 +1,142 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "s3": "cluster"
+    },
+    "answers": {
+      "config": "settings",
+      "logs": "logs",
+      "keys": "rustfs"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:3b4959280fcfb8eab98b4f2c61f73f1efa2c7aed898b467918e33b0b2ceb31f7",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "busybox:stable@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+      "rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "network/s3/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/s3/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/s3/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/s3/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/s3/internal/TCP/9000": {
+        "state": "satisfied"
+      },
+      "network/s3/internal/TCP/9001": {
+        "state": "satisfied"
+      },
+      "binding/logs/logs": {
+        "state": "satisfied",
+        "identity": "uid-logs"
+      },
+      "binding/keys/rustfs": {
+        "state": "satisfied",
+        "identity": "uid-keys"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "s3",
+          "transport": "TCP",
+          "port": 9000,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        },
+        {
+          "endpoint": "s3",
+          "transport": "TCP",
+          "port": 9001,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "configmaps",
+        "deployments.apps",
+        "serviceaccounts",
+        "services"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "data",
+          "mount": "/data",
+          "readOnly": false
+        },
+        {
+          "input": "logs",
+          "purpose": "logs",
+          "mount": "/mnt/rustfs",
+          "readOnly": false
+        },
+        {
+          "input": "logs",
+          "purpose": "logs",
+          "mount": "/logs",
+          "subPath": "logs",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "busybox:stable@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662",
+        "rustfs/rustfs:1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+      ],
+      "digest": "sha256:1fc5f2cefe0ac44313f65549bbc7db063447cba23ad6b2d84a99aa9dd1f7d7f6"
+    }
+  }
+}

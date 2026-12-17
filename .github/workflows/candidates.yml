@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: 1c0d138406735eb9dd9c7a38ff779f803b9283a0
+          ref: f7882de1773471b7b036c8867a0ab3b4a272daec
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
@@ -60,5 +60,8 @@ jobs:
           grep -Fx "Digest: $(jq -r .spec.distribution.manifestDigest applications/seerr/template.yaml)" "$RUNNER_TEMP/seerr-pull.log"
           mv "$RUNNER_TEMP/seerr-chart-3.11.1.tgz" "$RUNNER_TEMP/charts/seerr-chart.tgz"
           curl -fsSL --proto '=https' https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-metrics-single-0.53.0/victoria-metrics-single-0.53.0.tgz -o "$RUNNER_TEMP/charts/victoria-metrics-single.tgz"
+          curl -fsSL --proto '=https' https://github.com/valkey-io/valkey-helm/releases/download/valkey-1.1.1/valkey-1.1.1.tgz -o "$RUNNER_TEMP/charts/valkey.tgz"
+          curl -fsSL --proto '=https' https://charts.rustfs.com/rustfs-1.0.7.tgz -o "$RUNNER_TEMP/charts/rustfs.tgz"
+          curl -fsSL --proto '=https' https://github.com/renovatebot/helm-charts/releases/download/renovate-47.31.1/renovate-47.31.1.tgz -o "$RUNNER_TEMP/charts/renovate.tgz"
           curl -fsSL --proto '=https' https://helm.openwebui.com/open-webui-19.0.0.tgz -o "$RUNNER_TEMP/charts/open-webui.tgz"
           python3 -B scripts/fixtures.py --kit "$RUNNER_TEMP/deskapp" --archives "$RUNNER_TEMP/charts"

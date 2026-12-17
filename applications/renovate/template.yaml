@@ -1,0 +1,182 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "renovate",
+    "version": "1.0.0",
+    "title": "Renovate",
+    "description": "Check project dependencies for available updates. This profile installs a suspended schedule configured for dry runs.",
+    "categories": [
+      "Development"
+    ],
+    "documentation": "https://github.com/renovatebot/helm-charts",
+    "website": "https://www.mend.io/renovate/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://docs.renovatebot.com/helm-charts/",
+      "name": "renovate",
+      "version": "47.31.1",
+      "archiveDigest": "sha256:4a21d811b12a7a0a4fec2a66910c8ff79ac74330db467b5dc07918402de52198"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "renovate",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One suspended CronJob · 0 1 * * *",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [],
+          "configuration": {
+            "inputs": [],
+            "distinctInputs": [],
+            "fixedValues": {
+              "renovate": {
+                "existingConfigFile": "/etc/renovate/config.json"
+              },
+              "image": {
+                "tag": "45.35.1@sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+              },
+              "serviceAccount": {
+                "create": true,
+                "automountServiceAccountToken": false
+              },
+              "automountServiceAccountToken": false,
+              "cronjob": {
+                "suspend": true,
+                "concurrencyPolicy": "Forbid",
+                "activeDeadlineSeconds": 300,
+                "jobBackoffLimit": 0
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                }
+              },
+              "extraVolumes": [
+                {
+                  "name": "configuration",
+                  "secret": {
+                    "items": [
+                      {
+                        "key": "config.json",
+                        "path": "config.json"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "extraVolumeMounts": [
+                {
+                  "name": "configuration",
+                  "mountPath": "/etc/renovate",
+                  "readOnly": true
+                }
+              ],
+              "env": {
+                "RENOVATE_DRY_RUN": "full",
+                "RENOVATE_AUTODISCOVER": "false"
+              }
+            }
+          },
+          "credentials": [
+            {
+              "id": "repository",
+              "purpose": "Repository configuration",
+              "sources": [
+                "existingSecret"
+              ],
+              "requiredKeys": [
+                "config.json"
+              ],
+              "secretNamePath": [
+                "extraVolumes",
+                "0",
+                "secret",
+                "secretName"
+              ],
+              "retainOnUninstall": true,
+              "rotation": "Reapprove the updated Secret before any run."
+            }
+          ],
+          "dependencies": [],
+          "networking": {
+            "endpoints": []
+          },
+          "tls": [],
+          "permissions": {
+            "hostReads": [
+              "secrets",
+              "cronjobs.batch"
+            ],
+            "installerResources": [
+              "cronjobs.batch",
+              "serviceaccounts"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "CronJob",
+                "count": 1,
+                "schedule": "0 1 * * *"
+              }
+            ],
+            "checks": [
+              {
+                "type": "jobSuccess"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [],
+            "backupInputs": []
+          },
+          "experience": {
+            "destinations": [],
+            "onboarding": [
+              "Review the repository allowlist and read-only credentials",
+              "Verify the dry run in a disposable repository before enabling the schedule"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "restricted-dry-run",
+              "zero-writes"
+            ],
+            "exclusions": [
+              "active-schedule",
+              "repository-writes"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

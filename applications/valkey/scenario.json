@@ -1,0 +1,110 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "database": "cluster"
+    },
+    "answers": {
+      "config": "settings",
+      "acl": "credentials"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:6c901ac321249bfa900ce8079ca315dc075d94b53036082cdc763f854084ced5",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "docker.io/valkey/valkey:9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "network/database/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/database/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/database/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/database/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/database/internal/TCP/6379": {
+        "state": "satisfied"
+      },
+      "binding/acl/credentials": {
+        "state": "satisfied",
+        "identity": "uid-credentials"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "database",
+          "transport": "TCP",
+          "port": 6379,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "configmaps",
+        "deployments.apps",
+        "serviceaccounts",
+        "services"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "data",
+          "mount": "/data",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "docker.io/valkey/valkey:9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+      ],
+      "digest": "sha256:234e8b62ac389febb818ce61859b7b1e85a48ddc68f53986f6ebe32c408107cb"
+    }
+  }
+}

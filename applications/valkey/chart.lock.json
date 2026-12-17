@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:89b798eca9e9aac3a7cd5e168bd4c79131210fbcffb10a8548f8ac46665bf106",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "docker.io/valkey/valkey:9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91",
+      "platforms": {
+        "amd64": "sha256:818fea220fdbaccee35349beeaa36d8def5b6183a43cac431c34b9386e14caeb",
+        "arm64": "sha256:4ee861433f97b007e0aa3b9aee8c8f3c1aa57b290dcd4af0da96849a7b2f6f4d"
+      }
+    }
+  ]
+}

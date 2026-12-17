@@ -235,64 +235,6 @@
     },
     "digest": "sha256:60c1aa5edb7bd760679456eafbbc898c3ccc3cbde1dff0a1d6f1396144ebe611"
   },
-  "renovate": {
-    "charts": {
-      "renovate": {
-        "activeSchedules": 0,
-        "createdClaims": 0,
-        "createdSecrets": 0,
-        "externalInputs": [
-          "Secret/renovate-config"
-        ],
-        "externalServices": 0,
-        "hooks": 0,
-        "hostAccess": 0,
-        "kinds": [
-          "CronJob",
-          "ServiceAccount"
-        ],
-        "mutableImages": 0,
-        "repeatable": true,
-        "servicePorts": [],
-        "testImagesOutsideLock": 0,
-        "unverifiedAccounts": 0
-      }
-    },
-    "digest": "sha256:070273cc8fc6f75e85d092c59c476162029f4e8bff6409c633851dd7a09faa7e"
-  },
-  "rustfs": {
-    "charts": {
-      "rustfs": {
-        "activeSchedules": 0,
-        "createdClaims": 0,
-        "createdSecrets": 0,
-        "externalInputs": [
-          "PersistentVolumeClaim/logs",
-          "PersistentVolumeClaim/settings",
-          "Secret/rustfs"
-        ],
-        "externalServices": 0,
-        "hooks": 1,
-        "hostAccess": 0,
-        "kinds": [
-          "ConfigMap",
-          "Deployment",
-          "Pod",
-          "Service",
-          "ServiceAccount"
-        ],
-        "mutableImages": 0,
-        "repeatable": true,
-        "servicePorts": [
-          "TCP/9000",
-          "TCP/9001"
-        ],
-        "testImagesOutsideLock": 0,
-        "unverifiedAccounts": 0
-      }
-    },
-    "digest": "sha256:e191d6e6a5301a07b8ac1cc4a282a50348adaed1b64a117adf633e3f82b4d1d2"
-  },
   "seaweedfs": {
     "charts": {
       "seaweedfs": {
@@ -327,37 +269,6 @@
       }
     },
     "digest": "sha256:8a5cb795d6538d82d7bcfbdf0decbb32e5b120fc73352b736c5178cf137af11b"
-  },
-  "valkey": {
-    "charts": {
-      "valkey": {
-        "activeSchedules": 0,
-        "createdClaims": 0,
-        "createdSecrets": 0,
-        "externalInputs": [
-          "PersistentVolumeClaim/settings",
-          "Secret/credentials"
-        ],
-        "externalServices": 0,
-        "hooks": 1,
-        "hostAccess": 0,
-        "kinds": [
-          "ConfigMap",
-          "Deployment",
-          "Pod",
-          "Service",
-          "ServiceAccount"
-        ],
-        "mutableImages": 0,
-        "repeatable": true,
-        "servicePorts": [
-          "TCP/6379"
-        ],
-        "testImagesOutsideLock": 0,
-        "unverifiedAccounts": 0
-      }
-    },
-    "digest": "sha256:1320252c0194d298698df284a0b3cb873e42b73b5665da131cca5c244fe53ab4"
   },
   "zigbee2mqtt": {
     "charts": {

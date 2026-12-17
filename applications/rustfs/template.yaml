@@ -1,0 +1,270 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "rustfs",
+    "version": "1.0.0",
+    "title": "RustFS",
+    "description": "Store and retrieve objects using an S3 client. This single-server profile keeps data and logs on separate volumes.",
+    "categories": [
+      "Data"
+    ],
+    "documentation": "https://github.com/rustfs/rustfs/tree/main/helm",
+    "website": "https://rustfs.com/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://charts.rustfs.com",
+      "name": "rustfs",
+      "version": "1.0.7",
+      "archiveDigest": "sha256:f4ae63a21922549300fb4ed8a5f60c3068860ab1bb2b26f89e191b898c2dcbe5"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "rustfs",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "data",
+              "mount": "/data",
+              "readOnly": false
+            },
+            {
+              "input": "logs",
+              "purpose": "logs",
+              "mount": "/mnt/rustfs",
+              "readOnly": false
+            },
+            {
+              "input": "logs",
+              "purpose": "logs",
+              "mount": "/logs",
+              "subPath": "logs",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "RustFS data",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "mode",
+                  "standalone",
+                  "existingClaim",
+                  "dataClaim"
+                ]
+              },
+              {
+                "id": "logs",
+                "label": "RustFS logs",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "mode",
+                  "standalone",
+                  "existingClaim",
+                  "logsClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [
+              [
+                "config",
+                "logs"
+              ]
+            ],
+            "fixedValues": {
+              "ingress": {
+                "enabled": false
+              },
+              "mode": {
+                "standalone": {
+                  "enabled": true
+                },
+                "distributed": {
+                  "enabled": false
+                }
+              },
+              "replicaCount": 1,
+              "image": {
+                "rustfs": {
+                  "tag": "1.0.7@sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+                },
+                "initImage": {
+                  "tag": "stable@sha256:73aaf090f3d85aa34ee199857f03fa3a95c8ede2ffd4cc2cdb5b94e566b11662"
+                }
+              },
+              "serviceAccount": {
+                "automount": false
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                }
+              },
+              "config": {
+                "rustfs": {
+                  "console_enable": "false"
+                }
+              }
+            }
+          },
+          "credentials": [
+            {
+              "id": "keys",
+              "purpose": "S3 access keys",
+              "sources": [
+                "existingSecret"
+              ],
+              "requiredKeys": [
+                "RUSTFS_ACCESS_KEY",
+                "RUSTFS_SECRET_KEY"
+              ],
+              "secretNamePath": [
+                "secret",
+                "existingSecret"
+              ],
+              "retainOnUninstall": true,
+              "rotation": "Replace the Secret and restart with a new approval."
+            }
+          ],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "s3",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "endpoint",
+                    "servicePort": 9000,
+                    "transport": "TCP"
+                  },
+                  {
+                    "servicePortName": "console",
+                    "servicePort": 9001,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "configmaps",
+              "secrets",
+              "persistentvolumeclaims",
+              "services",
+              "deployments.apps"
+            ],
+            "installerResources": [
+              "configmaps",
+              "deployments.apps",
+              "serviceaccounts",
+              "services"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "Deployment",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "s3",
+                "type": "http",
+                "path": "/health/ready"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config",
+              "logs"
+            ],
+            "backupInputs": [
+              "config",
+              "logs"
+            ]
+          },
+          "experience": {
+            "destinations": [],
+            "onboarding": [
+              "Connect an S3 client on port 9000 over a trusted network",
+              "Create a bucket and verify a signed upload",
+              "Keep the console port blocked"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "signed-object",
+              "anonymous-denial",
+              "restore"
+            ],
+            "exclusions": [
+              "external-access",
+              "console",
+              "tls"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

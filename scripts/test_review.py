@@ -125,7 +125,7 @@ class ProfileRequirements(unittest.TestCase):
     def test_review_refresh_cannot_waive_the_data_boundary(self):
         from review import profile_check
         lock = read(ROOT / "review.lock")
-        for app in ("valkey", "rustfs", "gitea", "renovate", "emqx", "seaweedfs"):
+        for app in ("gitea", "emqx", "seaweedfs"):
             chart = next(iter(lock[app]["charts"]))
             facts = lock[app]["charts"][chart]
             profile_check(chart, facts)
@@ -148,3 +148,37 @@ class ProfileRequirements(unittest.TestCase):
         for raw in [b'{"$ref":true}', b'{"$ref":"foo","$ref":"#"}']:
             with self.assertRaises(ValueError):
                 schema_report(raw)
+
+
+class RetainedInputs(unittest.TestCase):
+    def test_packaged_references_and_retention(self):
+        for name, key, source, required in (
+                ("valkey", "acl", "credentials", ["default"]),
+                ("rustfs", "keys", "rustfs", ["RUSTFS_ACCESS_KEY", "RUSTFS_SECRET_KEY"]),
+                ("renovate", "repository", "renovate-config", ["config.json"])):
+            base = ROOT / "applications" / name
+            profile, = read(base / "template.yaml")["spec"]["deployment"]["profiles"]
+            case = read(base / "scenario.json")
+            credential, = profile["credentials"]
+            self.assertEqual(credential["id"], key)
+            self.assertEqual(credential["requiredKeys"], required)
+            self.assertEqual(credential["sources"], ["existingSecret"])
+            self.assertTrue(credential["retainOnUninstall"])
+            self.assertEqual(case["intent"]["answers"][key], source)
+            self.assertEqual(case["snapshot"]["facts"][f"binding/{key}/{source}"]["state"],
+                             "satisfied")
+            self.assertNotIn("secrets", profile["permissions"]["installerResources"])
+            self.assertEqual({m["input"] for m in profile["storage"]},
+                             set(profile["lifecycle"]["retainExistingClaims"]))
+            fixed = profile["configuration"]["fixedValues"]
+            if name == "renovate":
+                self.assertIs(fixed["cronjob"]["suspend"], True)
+                self.assertEqual(fixed["env"]["RENOVATE_DRY_RUN"], "full")
+                self.assertEqual(profile["networking"]["endpoints"], [])
+            elif name == "rustfs":
+                self.assertEqual(fixed["config"]["rustfs"]["console_enable"], "false")
+                self.assertEqual(profile["configuration"]["distinctInputs"], [["config", "logs"]])
+            else:
+                self.assertEqual(fixed["auth"]["aclUsers"]["default"]["permissions"],
+                                 "~desk:* +get +set +ping")
+                self.assertIn("appendonly yes", fixed["extraConfig"])

@@ -1,0 +1,70 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {},
+    "answers": {
+      "repository": "renovate-config"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:9c265e7b7ee2a59f0097c4a063f2ce4037c7b567e14475021ff1063e9c457045",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "ghcr.io/renovatebot/renovate:45.35.1@sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/repository/renovate-config": {
+        "state": "satisfied",
+        "identity": "uid-config"
+      }
+    },
+    "rendered": {
+      "ports": [],
+      "resources": [
+        "cronjobs.batch",
+        "serviceaccounts"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "CronJob",
+          "count": 1,
+          "schedule": "0 1 * * *"
+        }
+      ],
+      "mounts": [],
+      "images": [
+        "ghcr.io/renovatebot/renovate:45.35.1@sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+      ],
+      "digest": "sha256:c7f3483bd65691462cc9a6801d28927670e800d9897a0da946a2528866d79278"
+    }
+  }
+}

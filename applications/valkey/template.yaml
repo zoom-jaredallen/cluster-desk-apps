@@ -1,0 +1,226 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "valkey",
+    "version": "1.0.0",
+    "title": "Valkey",
+    "description": "Store and retrieve keys on a private Valkey server. This profile keeps an append-only log on a dedicated volume.",
+    "categories": [
+      "Data"
+    ],
+    "documentation": "https://github.com/valkey-io/valkey-helm",
+    "website": "https://valkey.io/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://valkey.io/valkey-helm/",
+      "name": "valkey",
+      "version": "1.1.1",
+      "archiveDigest": "sha256:89b798eca9e9aac3a7cd5e168bd4c79131210fbcffb10a8548f8ac46665bf106"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "valkey",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "data",
+              "mount": "/data",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "Valkey data",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "persistence",
+                  "existingClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [],
+            "fixedValues": {
+              "auth": {
+                "enabled": true,
+                "aclUsers": {
+                  "default": {
+                    "permissions": "~desk:* +get +set +ping",
+                    "passwordKey": "default"
+                  }
+                }
+              },
+              "persistence": {
+                "enabled": true
+              },
+              "image": {
+                "tag": "9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "512Mi"
+                }
+              },
+              "initResources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "512Mi"
+                }
+              },
+              "extraConfig": "appendonly yes\nappendfsync everysec"
+            }
+          },
+          "credentials": [
+            {
+              "id": "acl",
+              "purpose": "Valkey password",
+              "sources": [
+                "existingSecret"
+              ],
+              "requiredKeys": [
+                "default"
+              ],
+              "secretNamePath": [
+                "auth",
+                "usersExistingSecret"
+              ],
+              "retainOnUninstall": true,
+              "rotation": "Replace the Secret and restart with a new approval."
+            }
+          ],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "database",
+                "applicationProtocol": "tcp",
+                "ports": [
+                  {
+                    "servicePortName": "tcp",
+                    "servicePort": 6379,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "configmaps",
+              "secrets",
+              "persistentvolumeclaims",
+              "services",
+              "deployments.apps"
+            ],
+            "installerResources": [
+              "configmaps",
+              "deployments.apps",
+              "serviceaccounts",
+              "services"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "Deployment",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "database",
+                "type": "tcp"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config"
+            ],
+            "backupInputs": [
+              "config"
+            ]
+          },
+          "experience": {
+            "destinations": [],
+            "onboarding": [
+              "Connect over a trusted private network on port 6379",
+              "Authenticate as default",
+              "Set and read a key under desk:*"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "authenticated-access",
+              "acl-denial",
+              "append-only-recovery"
+            ],
+            "exclusions": [
+              "external-access",
+              "replication",
+              "tls"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

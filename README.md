@@ -1,6 +1,6 @@
 # Cluster Desk application candidates
 
-Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The eight fixtures use synthetic references. Never deploy a source bundle.
+Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The eleven fixtures use synthetic references. Never deploy a source bundle.
 
 | Application | Private review scope | What still needs proof |
 | --- | --- | --- |
@@ -12,6 +12,9 @@ Review-only recipes for Kubernetes home labs. **No stable packages or installati
 | [Seerr](applications/seerr/README.md) | Direct Flux delivery from a pinned OCI repository with existing settings | Media integration, request approval and recovery |
 | [VictoriaMetrics](applications/victoria-metrics-single/README.md) | Single server with an existing data claim and a vendored template library | Restrict access and verify durable ingestion and restore |
 | [Open WebUI](applications/open-webui/README.md) | One dedicated volume for the initializer and chat data, bundled applications disabled | Private model integration, session key continuity and chat recovery |
+| [Valkey](applications/valkey/README.md) | Private authenticated TCP, append-only log, restricted key prefix | Credential rotation and independent recovery evidence |
+| [RustFS](applications/rustfs/README.md) | Signed S3 requests, dedicated data and log volumes | Recheck console isolation, rotation and recovery |
+| [Renovate](applications/renovate/README.md) | Suspended schedule and an existing configuration Secret | Scheduled dry run with limited repository credentials and independent zero-write verification |
 
 ## Screening and native checks
 
@@ -23,6 +26,8 @@ On 17 December 2026 disposable native AMD64 tests with the pilot chart and image
 
 Guided trials installed the unchanged Seerr and Open WebUI packages on native ARM64 and AMD64 using direct Flux and K3s respectively. The operator signed a target-specific placement on the reserved worker. Earlier tests with repackaged overrides have different hashes and remain separate. Temporary trust, test data and private HTTP probes establish controller delivery only. Application tasks, recovery, release authority and independent evidence remain open.
 
+Valkey, RustFS and Renovate passed the signed browser installation flow on K3s with temporary trust on ARM64 and AMD64. Valkey rejected anonymous requests, keys outside the permitted prefix and deletion. RustFS passed a signed object round trip, denied anonymous access and failed to connect on the isolated console port. Both recovered the saved data after Pod replacement. Renovate remained suspended. A separate local dry run on each architecture used synthetic Git data without a repository token. No scheduled execution was tested.
+
 ### Recheck both Linux architectures
 
 Run `python3 -B scripts/images.py --metadata /path/to/metadata` with independently collected registry metadata outside Git. For each of the 30 screened image references, save the original index bytes, both Linux child manifests and their two configuration blobs as `<sha256 hex>.json`. Use the digest from the parent descriptor when retrieving each child. Preserve raw bytes. Keep registry credentials, response headers, configuration contents and metadata files private.
@@ -31,18 +36,16 @@ The checker verifies parent and child digests, descriptor sizes, media types, CP
 
 ## Blocked applications
 
-[Review inputs](review/) cover the other 13 projects and 14 component charts. Each records the upstream archive, exact image index and Linux platform digests, synthetic values, prerequisites and acceptance task. The values exercise the chart for review. They can produce Secrets, external Services, privileged roles or workloads with mutable image references. Never install these inputs. They are excluded from candidate packaging and qualification.
+[Review inputs](review/) cover the other 10 projects and 11 component charts. Each records the upstream archive, exact image index and Linux platform digests, synthetic values, prerequisites and acceptance task. The values exercise the chart for review. They can produce Secrets, external Services, privileged roles or workloads with mutable image references. Never install these inputs. They are excluded from candidate packaging and qualification.
 
-Run `python3 scripts/review.py` to verify coverage, component identities and input hashes. For a fresh comparison, place each independently verified archive under `<chart-name>.tgz` in a local directory. In an isolated, unprivileged environment with no network or credentials, Helm 3.19.0 and PyYAML 6, run `python3 scripts/review.py --archives "$DIRECTORY"`. The command checks schema references before Helm runs. It renders self-contained charts twice and compares aggregate results to [review.lock](review.lock). It keeps rendered values and generated secrets out of the repository. Twelve charts reproduce offline. Authelia and Immich depend on remote JSON Schema definitions. Require self-contained upstream archives before accepting these two renders. Authelia uses a pre-existing Secret reference, authentik disables managed outposts and the Renovate schedule is suspended. The checker compares exact active container references with the review inventory, including initializers. Twelve projects have image pins in their review settings. Ten of those projects independently reproduced all active images offline. Nextcloud AIO hardcodes an external Service and still uses six mutable images. Standalone Helm test Pods are reported separately and are outside these runtime checks. A clean report does not establish that referenced credentials exist or that an application is safe to install.
+Run `python3 scripts/review.py` to verify coverage, component identities and input hashes. For a fresh comparison, place each independently verified archive under `<chart-name>.tgz` in a local directory. In an isolated, unprivileged environment with no network or credentials, Helm 3.19.0 and PyYAML 6, run `python3 scripts/review.py --archives "$DIRECTORY"`. The command checks schema references before Helm runs. It renders self-contained charts twice and compares aggregate results to [review.lock](review.lock). It keeps rendered values and generated secrets out of the repository. Nine charts reproduce offline. Authelia and Immich depend on remote JSON Schema definitions. Require self-contained upstream archives before accepting these two renders. Authelia uses a pre-existing Secret reference and authentik disables managed outposts. The checker compares exact active container references with the review inventory, including initializers. Nine projects have image pins in their review settings. Seven of those projects independently reproduced all active images offline. Nextcloud AIO hardcodes an external Service and still uses six mutable images. Standalone Helm test Pods are reported separately and are outside these runtime checks. A clean report does not establish that referenced credentials exist or that an application is safe to install.
 
 The lock distinguishes chart-created claims and Secrets from external Pod references. It lists Service ports and references by name without recording Secret keys or values. An optional reference may still appear. A port in a Service does not prove a process listens. The checker rejects a refresh that omits a required mount or exceeds the reviewed limits. The schema blockers include the count and digest of external references. Nothing fetches those references during review.
 
 | Area | What the review exercises |
 | --- | --- |
-| Valkey and RustFS | A restricted key prefix with append-only persistence, or separate settings and log claims with the RustFS console disabled. Both still need Secret and ConfigMap handling. |
 | Gitea | SQLite, rootless containers, an existing admin Secret and a separate TLS mount. The loopback hostname is for a fixture. Check both exposed ports. |
 | SeaweedFS and Netdata | Three SeaweedFS claim templates replace host paths and the chart no longer creates cluster RBAC. Netdata still exposes host mounts and requires separate privilege review. |
-| Renovate | Suspended schedule, bounded runtime, explicit dry run and a read-only configuration file from an existing Secret. Restrict repository privileges independently. |
 | Zigbee2MQTT, Beszel and EMQX | Validate a new settings claim, separate hub and agent bindings, or an external broker account. Inspect actual device and network access before use. |
 | authentik, Authelia and Immich | Check server and worker resources independently. Authelia and Immich still stop at the schema boundary. |
 

@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-17",
+  "upstream": "https://github.com/renovatebot/helm-charts",
+  "chartRelease": "2026-12-14",
+  "archive": "https://github.com/renovatebot/helm-charts/releases/download/renovate-47.31.1/renovate-47.31.1.tgz",
+  "registry": "https://ghcr.io/v2/renovatebot/renovate/manifests/45.35.1",
+  "license": "pending review",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Run a scheduled dry run against a fixture repository with limited credentials.",
+  "blocker": "Install suspended only. Require a retained immutable Opaque Secret containing config.json, limited to an approved disposable repository. Confirm dry-run behavior, egress restrictions and zero repository writes independently. The schedule must stay suspended until separately reviewed."
+}
