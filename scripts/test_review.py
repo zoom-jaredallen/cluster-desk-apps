@@ -82,3 +82,13 @@ class ScreenedPackages(unittest.TestCase):
             app["charts"][0]["images"][0][key] = value
             with self.assertRaises(ValueError):
                 check(copy, packages)
+
+
+class SchemaAccess(unittest.TestCase):
+    def test_schema_must_be_local(self):
+        from review import local_schema
+        self.assertTrue(local_schema(b'{"properties":{"x":{"$ref":"#/definitions/x"}}}'))
+        for raw in [b'{"oneOf":[{"$ref":"https://example.org/defs.json"}]}',
+                    b'{"$ref":"local.json"}', b'{"$ref":"file:///fixture"}',
+                    b'{"$ref":"https://example.org","$ref":"#/local"}', b'{"$ref":true}']:
+            self.assertFalse(local_schema(raw))

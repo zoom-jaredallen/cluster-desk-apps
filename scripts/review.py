@@ -6,9 +6,10 @@ from pathlib import Path
 import re
 import subprocess
 import tempfile
+import tarfile
 from urllib.parse import urlsplit
 
-from candidates import ROOT, HEX, build, digest, encode, read, require
+from candidates import ROOT, HEX, build, digest, encode, read, require, unique
 from screening import check
 
 
@@ -94,10 +95,45 @@ def inspect(raw, chart):
     return inventory(yaml.safe_load_all(raw), refs)
 
 
+def local_schema(raw):
+    """Helm may dereference remote URLs even with a local archive."""
+    def local(value):
+        if isinstance(value, list):
+            return all(local(child) for child in value)
+        if isinstance(value, dict):
+            for key, child in value.items():
+                if key in ("$ref", "$dynamicRef", "$recursiveRef"):
+                    if not isinstance(child, str) or not child.startswith("#"):
+                        return False
+                if not local(child):
+                    return False
+        return True
+
+    try:
+        doc = json.loads(raw, object_pairs_hook=unique)
+        return isinstance(doc, dict) and local(doc)
+    except (ValueError, RecursionError):
+        return False
+
+
+def self_contained(archive):
+    total = 0
+    with tarfile.open(archive, "r|gz") as chart:
+        for n, member in enumerate(chart):
+            total += member.size
+            require(n < 4096 and total <= 32 << 20 and member.isfile(), "unsupported chart member")
+            if member.name.split("/")[-1] == "values.schema.json":
+                if member.size > 1048576 or not local_schema(chart.extractfile(member).read()):
+                    return False
+    return True
+
+
 def inspect_chart(c, folder):
     archive = folder / (c["name"] + ".tgz")
     require(not archive.is_symlink() and archive.is_file() and archive.stat().st_size <= 8 << 20
             and digest(archive.read_bytes()) == c["archiveDigest"], "review archive mismatch")
+    if not self_contained(archive):
+        return {"blocked": "schema-not-self-contained"}
     with tempfile.TemporaryDirectory() as tmp:
         env = {"PATH": os.environ["PATH"], "HOME": tmp, "KUBECONFIG": os.devnull,
                "HELM_PLUGINS": tmp + "/empty"}
@@ -145,8 +181,10 @@ def review(folder=None, refresh=False):
         lock.write_text(json.dumps(current, indent=2, sort_keys=True) + "\n")
     else:
         require(current == previous, "review inputs or observations changed")
-    print(len(current), "blocked projects,", sum(len(r["charts"]) for r in current.values()),
-          "components,", "double renders verified" if folder else "input hashes verified")
+    charts = [c for r in current.values() for c in r["charts"].values()]
+    blocked = sum("blocked" in c for c in charts)
+    print(len(current), "blocked projects,", len(charts), "components,", blocked, "schema blocks,",
+          f"{len(charts) - blocked} double renders verified" if folder else "input hashes verified")
 
 
 if __name__ == "__main__":

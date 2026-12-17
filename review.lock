@@ -2,22 +2,10 @@
   "authelia": {
     "charts": {
       "authelia": {
-        "activeSchedules": 0,
-        "externalServices": 0,
-        "hooks": 0,
-        "hostAccess": 0,
-        "kinds": [
-          "ConfigMap",
-          "Deployment",
-          "Service"
-        ],
-        "mutableImages": 0,
-        "repeatable": true,
-        "testImagesOutsideLock": 0,
-        "unverifiedAccounts": 1
+        "blocked": "schema-not-self-contained"
       }
     },
-    "digest": "sha256:720e6759ab7dff16c62fd5e639498bee8d010b9ecb7ba0e06521c78ff9ea918d"
+    "digest": "sha256:acd8a9f3c4e52e6adad371efa337bf88e4bc1fdb088a13b3a47e9f5c8683f9d8"
   },
   "authentik": {
     "charts": {
@@ -120,22 +108,10 @@
   "immich": {
     "charts": {
       "immich": {
-        "activeSchedules": 0,
-        "externalServices": 0,
-        "hooks": 0,
-        "hostAccess": 0,
-        "kinds": [
-          "Deployment",
-          "Service",
-          "ServiceAccount"
-        ],
-        "mutableImages": 0,
-        "repeatable": true,
-        "testImagesOutsideLock": 0,
-        "unverifiedAccounts": 0
+        "blocked": "schema-not-self-contained"
       }
     },
-    "digest": "sha256:1982fed89f6da00256e7b254a4bd62a25237a73792a33a172085e395d14735ae"
+    "digest": "sha256:c66f6fc60d80e3b950519b9fc52ba887052d020c38319fb875f600a6aecb3c24"
   },
   "netdata": {
     "charts": {

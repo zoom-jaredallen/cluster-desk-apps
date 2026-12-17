@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "authelia",
   "requires": "Dedicated session, storage and signing secrets",
-  "review": "Provision and rotate the referenced Secret separately. Verify token isolation, route bypass and account recovery.",
+  "review": "Require a self-contained values schema before offline rendering. Provision and rotate the referenced Secret separately. Verify token isolation, route bypass and account recovery.",
   "task": "Protect one test route and recover an administrator account without a lockout.",
   "charts": [
     {

@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "immich",
   "requires": "Library volume, external PostgreSQL with supported extensions and cache",
-  "review": "Verify all subcharts, database roles and linked services. Back up the library and database together.",
+  "review": "Require a self-contained values schema before offline rendering. Verify all subcharts, database roles and linked services. Back up the library and database together.",
   "task": "Upload and restore a photo with its metadata. Verify external database extensions, cache and library.",
   "charts": [
     {
