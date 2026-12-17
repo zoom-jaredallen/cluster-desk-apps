@@ -1,0 +1,56 @@
+name: Helm candidate checks
+on:
+  schedule:
+    - cron: '17 2 * * *'
+  workflow_dispatch:
+    inputs:
+      rehearse:
+        description: Exercise current pilots without promotion
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: helm-watch-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  discover:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      jobs: ${{ steps.scan.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: scripts/helm.sh
+      - run: python3 -I scripts/candidates.py && python3 -B -m unittest discover -s scripts
+      - id: scan
+        env:
+          MODE: ${{ inputs.rehearse }}
+        run: |
+          args=()
+          if [[ "$MODE" == true ]]; then args+=(--rehearse); fi
+          python3 -B scripts/watch.py "${args[@]}" "$RUNNER_TEMP/results"
+  native:
+    needs: discover
+    if: needs.discover.outputs.jobs != '[]'
+    name: verify ${{ matrix.app }} ${{ matrix.arch }} ${{ matrix.proof }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.discover.outputs.jobs) }}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - run: scripts/helm.sh
+      - run: scripts/native.sh
+        env:
+          APP: ${{ matrix.app }}
+          ARCH: ${{ matrix.arch }}
+          PROOF: ${{ matrix.proof }}
+          MODE: ${{ inputs.rehearse }}
