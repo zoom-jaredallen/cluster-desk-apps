@@ -17,7 +17,7 @@ on:
         default: false
 env:
   BOOTSTRAP: 'false'
-  ENROLL: ${{ inputs.enroll || github.event_name == 'push' }}
+  ENROLL: ${{ inputs.enroll || false }}
 permissions:
   contents: read
 concurrency:

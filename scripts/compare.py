@@ -53,6 +53,20 @@ def values(template, scenario):
     return encode(settings)
 
 
+def verified_checksums(raw):
+    # Valkey hashes each entire ConfigMap, including the chart version label.
+    # Recompute these two annotations before comparing the full ConfigMaps.
+    for key, filename in (("initconfig", "init_config"), ("config", "configmap")):
+        header = f"---\n# Source: valkey/templates/{filename}.yaml\n".encode()
+        require(raw.count(header) == 1, "missing Valkey config")
+        document = raw.split(header)[1].split(b"\n---\n", 1)[0]
+        checksum = digest(b"\n" + document + b"\n")[7:39]
+        line = f'\n        checksum/{key}: "{checksum}"\n'.encode()
+        require(raw.count(line) == 1, "unverified Valkey checksum")
+        raw = raw.replace(line, f"\n        checksum/{key}: <verified>\n".encode())
+    return raw
+
+
 def render(app, path, chart, lock, version):
     import yaml
 
@@ -117,6 +131,8 @@ def render(app, path, chart, lock, version):
             "unverified images",
         )
     chart_name = approved["template"]["spec"]["distribution"]["name"]
+    if app == "valkey":
+        raw = verified_checksums(raw)
     return raw.replace(
         ("helm.sh/chart: " + chart_name + "-" + version).encode(),
         b"helm.sh/chart: <verified>",

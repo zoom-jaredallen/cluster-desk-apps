@@ -246,6 +246,12 @@ def result(app, dist, version):
     return "candidate"
 
 
+class ChangedChart(ValueError):
+    def __init__(self, report, message):
+        super().__init__(message)
+        self.report = {**report, "state": "held", "reason": message}
+
+
 def evidence(app, dist, rehearsal=False, baseline=False):
     version, old, new, *manifest = feed(dist, (baseline or rehearsal) and app in PILOTS)
     require(digest(old) == dist["archiveDigest"], "approved release republished")
@@ -262,9 +268,11 @@ def evidence(app, dist, rehearsal=False, baseline=False):
         report["previousManifest"] = dist["manifestDigest"]
     if state in ("candidate", "rehearsal"):
         # Even a dormant template can become active with different cluster capabilities.
-        require(
-            previous == proposed, "chart contents or metadata changed beyond version"
-        )
+        if previous != proposed:
+            message = "chart contents or metadata changed beyond version"
+            if previous[0].get("appVersion") != proposed[0].get("appVersion"):
+                message = "application version changed, review images and chart"
+            raise ChangedChart(report, message)
         if proposed[0].get("dependencies"):
             require(
                 app in ("renovate", "open-webui", "victoria-metrics-single"),
@@ -319,6 +327,8 @@ def scan(rehearsal, directory):
                             runner="ubuntu-24.04" + ("-arm" if arch == "arm64" else ""),
                         )
                     )
+        except ChangedChart as change:
+            report = change.report
         except Exception as e:
             # Never echo raw registry errors or untrusted chart text to Actions.
             message = (

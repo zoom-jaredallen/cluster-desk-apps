@@ -5,10 +5,28 @@ Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/
 ## Promote an application
 
 1. Review the source, rights to redistribute chart contents, template, locked images, approved inputs and evidence. Reproduce the package with the pinned kit. Its digest must match `packages.lock`. Add the exact package under `preview/packages/` and its presentation and decision to [offers.json](preview/offers.json). Keep private credentials, real volumes, local keys and cluster identities out of Git.
-2. Use `pending` with a short blocker for an unavailable app, `local` for an app that requires exact site qualification or `withdrawn` to remove it. Only Headlamp, Jellyfin and Stirling PDF currently have a `preview` native test profile. Plex must remain pending. Any broader profile needs a reviewed change to both the policy and the native task.
+2. Use `pending` with a short blocker for an unavailable app, `local` for an app that requires exact site qualification or `withdrawn` to remove it. Ten apps have a `preview` native test profile. Plex must remain pending. Any broader profile needs a reviewed change to both the policy and the native task.
 3. Run candidate checks on a review branch. After merging a decision to main, the [workflow](.github/workflows/helm-watch.yml) evaluates the catalog. A normal manual dispatch can retry from a clean first attempt. A rehearsal never signs. Scheduled checks run daily at 02:17 UTC.
-4. For eligible minor and patch updates the job checks immutable sources, identical chart contents except version, locked images, deterministic rendering and matching resource scope. Both native K3s jobs must pass against the same input fingerprint. Assembly reconstructs the packages independently and compares the previous signed revision. Missing evidence, changed dependencies, scope drift, a major change or a different image requires review. A no-op issues no new revision.
+4. For eligible minor and patch updates the job checks immutable sources, identical chart contents except version, locked images, deterministic rendering and matching resource scope. Both native jobs must pass against the same input fingerprint. Seerr uses Flux on K3s. The other nine use the K3s Helm controller. Assembly reconstructs the packages independently and compares the previous signed revision. Missing evidence, changed dependencies, scope drift, a major change or a different image requires review. A no-op issues no new revision.
 5. Only the publisher job can access the main-only environment and the Preview key. It verifies its signature against [preview.pub](preview.pub), writes the revision to GHCR, verifies the layer digest and moves the Preview channel. It holds no cluster credentials. Hosts verify the artifact on startup and every six hours. They make their own authorization, storage and admission decisions.
+
+## Native Preview qualification
+
+[The first run](https://github.com/zoom-jaredallen/cluster-desk-apps/actions/runs/50024697797) qualified Headlamp, Jellyfin and Stirling PDF. [The second run](https://github.com/zoom-jaredallen/cluster-desk-apps/actions/runs/50031833391) passed all 14 additional native Linux jobs on disposable AMD64 and ARM64 runners.
+
+| Application | Pinned chart | Test in each environment |
+| --- | --- | --- |
+| EMQX | 6.3.3 | Deny anonymous and incorrect logins. Publish and retrieve a retained MQTT message. |
+| Open WebUI | 19.0.0 | Check the health endpoint in offline mode and verify a marker on the data volume. |
+| Renovate | 47.31.1 | Keep the schedule suspended. Run a bounded local dry run with egress denied and verify the Git fixture stays unchanged. |
+| RustFS | 1.0.7 | Write a signed S3 object, reject anonymous access and verify its SHA-256 digest on readback. |
+| Seerr | 3.11.1 | Reconcile the pinned OCI digest with Flux. Read public settings and verify a marker on the configuration volume. |
+| Valkey | 1.1.1 | Require authentication, deny unauthorized keys and deletion, and retrieve an allowed key. |
+| VictoriaMetrics Single | 0.53.0 | Import a sample, then query its value without using the query cache. |
+
+The tests exercise three Helm revisions, a restart for long-running workloads and controller removal. Existing claims must survive until namespace cleanup. During enrollment, K3s uses a repacked baseline fixture and Flux reconciles the same digest. A later update must exercise the original and proposed releases on both architectures before signing. These checks cover the listed tasks only. They do not establish full application recovery or Stable eligibility.
+
+Use the manual `enroll` input only to reproduce the seven pinned baseline checks. Ordinary scans compare upstream releases. A newer Renovate chart that changes the application version or defaults stays in review. The comparison verifies both Valkey ConfigMap checksums independently before comparing their contents. Secret values exist only on disposable runners. The public profiles contain references to synthetic resource names.
 
 ## Verify and recover
 
