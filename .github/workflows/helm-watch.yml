@@ -7,12 +7,17 @@ on:
     - cron: '17 2 * * *'
   workflow_dispatch:
     inputs:
+      enroll:
+        description: Qualify all seven additional pinned profiles on both architectures
+        type: boolean
+        default: false
       rehearse:
         description: Exercise current pilots without promotion
         type: boolean
         default: false
 env:
   BOOTSTRAP: 'false'
+  ENROLL: ${{ inputs.enroll || github.event_name == 'push' }}
 permissions:
   contents: read
 concurrency:

@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 [[ "${GITHUB_ACTIONS:-}" == true && "$RUNNER_ENVIRONMENT" == github-hosted ]]
-case "$APP" in headlamp|jellyfin|stirling-pdf) ;; *) exit 2;; esac
+case "$APP" in headlamp|jellyfin|stirling-pdf|emqx|open-webui|renovate|rustfs|seerr|valkey|victoria-metrics-single) ;; *) exit 2;; esac
 case "$ARCH/$(uname -m)" in amd64/x86_64|arm64/aarch64) ;; *) exit 2;; esac
 work=$(mktemp -d)
 id=
@@ -15,23 +15,26 @@ trap cleanup EXIT
 export KUBECONFIG="$work/config"
 unset HELM_KUBECONTEXT HELM_KUBEAPISERVER HELM_KUBETOKEN
 python3 - "$work" <<'PY'
-import os, sys
+import os, sys,json
 from pathlib import Path
 sys.path.insert(0,"scripts")
 from watch import prepare
 from compare import fixture
 report = prepare(os.environ["APP"],Path(sys.argv[1]),os.environ["MODE"]=="true", os.getenv("BOOTSTRAP")=="true")
+(Path(sys.argv[1])/"report").write_text(json.dumps(report))
 if report["state"]=="baseline":
     old=Path(sys.argv[1])/"old.tgz"
     old.write_bytes(fixture(old.read_bytes()))
 if report.get("proof") != "sha256:" + os.environ["PROOF"]:
     raise SystemExit("candidate changed between discovery and native test")
 PY
-image=$(jq -r '.images[0].ref' "applications/$APP/chart.lock.json")
-docker buildx imagetools inspect --raw "$image" >"$work/index"
-test "sha256:$(sha256sum "$work/index"|cut -d' ' -f1)" = "${image##*@}"
-child=$(jq -r --arg arch "$ARCH" '.images[0].platforms[$arch]' "applications/$APP/chart.lock.json")
-test "$(jq -r --arg arch "$ARCH" '.manifests[]|select(.platform.os=="linux" and .platform.architecture==$arch)|.digest' "$work/index")" = "$child"
+lock="applications/$APP/chart.lock.json"
+while read -r image child;do
+  docker buildx imagetools inspect --raw "$image" >"$work/index"
+  test "sha256:$(sha256sum "$work/index"|cut -d' ' -f1)" = "${image##*@}"
+  test "$(jq -r --arg arch "$ARCH" '.manifests[]|select(.platform.os=="linux" and .platform.architecture==$arch)|.digest' "$work/index")" = "$child"
+  echo "Verified $ARCH image $child"
+done < <(jq -r --arg arch "$ARCH" '.images[]|[.ref,.platforms[$arch]]|@tsv' "$lock")
 id=$(docker run -d --privileged --platform "linux/$ARCH" -p 127.0.0.1::6443 \
   rancher/k3s@sha256:fb940fd33b04fe6894e5c09ca1d976e25a5eb378e2ee49144401d660dd1d306f \
   server --disable=traefik,servicelb,metrics-server)
@@ -47,7 +50,17 @@ kubectl wait node --all --for=condition=Ready --timeout=120s
 test "$(kubectl get nodes -o jsonpath='{.items[*].status.nodeInfo.architecture}')" = "$ARCH"
 kubectl create ns "$APP"
 k(){ kubectl -n "$APP" "$@"; }
+source scripts/flux.sh
+python3 scripts/tasks.py "$work" init
+kind=deployment
 case "$APP" in
+  emqx) kind=statefulset; claims=(settings);;
+  open-webui) kind=statefulset; port=80; path=/health; pattern='true'; claims=(settings);dir=/app/backend/data;;
+  renovate) kind=cronjob;claims=();;
+  rustfs) claims=(settings logs);;
+  seerr) kind=statefulset; port=80;path=/api/v1/settings/public;pattern='initialized';claims=(settings);dir=/app/config;flux_setup;;
+  valkey) claims=(settings);;
+  victoria-metrics-single) kind=statefulset; claims=(settings);;
   headlamp) port=80; path=/; pattern='headlamp'; claims=();;
   jellyfin) port=8096; path=/System/Info/Public; pattern='ServerName'; claims=(settings library); dir=/config;;
   stirling-pdf) port=8080; path=/api/v1/info/status; pattern='UP'; claims=(settings); dir=/configs;;
@@ -63,10 +76,15 @@ done
 installer=docker.io/rancher/klipper-helm@sha256:e2289066485f0bd74730401d3fbd91f6918c5e5bd100943aa743b6f39dfc3019
 deploy(){
   local chart="$1" revision="$2"
+  echo "$APP on $ARCH, revision $revision"
+  if [[ $APP == seerr ]];then
+    flux_deploy "$chart" "$revision"
+  else
   jq -n --arg name "$APP" --arg job "$installer" --rawfile values "$work/values.json" \
-    --arg chart "$(base64 -w0 "$work/$chart.tgz")" \
+    --rawfile chart <(base64 -w0 "$work/$chart.tgz") \
     '{apiVersion:"helm.cattle.io/v1",kind:"HelmChart",metadata:{name:$name,namespace:$name},
-      spec:{targetNamespace:$name,chartContent:$chart,valuesContent:$values,driver:"secret",failurePolicy:"abort",jobImage:$job}}' | k apply -f -
+      spec:{targetNamespace:$name,chartContent:$chart,valuesContent:$values,driver:"secret",failurePolicy:"abort",jobImage:$job}}' | k apply --server-side --field-manager=marketplace-test -f -
+  fi
   for i in {1..120}; do
     if helm status "$APP" -n "$APP" -o json 2>/dev/null | jq -e --argjson r "$revision" '.version==$r and .info.status=="deployed"' >/dev/null; then
       return
@@ -78,9 +96,21 @@ deploy(){
 }
 probe(){
   local svc pod
-  k rollout status deployment --timeout=240s
+  if [[ $kind == cronjob ]];then
+    python3 scripts/tasks.py "$work" "$1"
+    return
+  fi
+  k rollout status "$kind" --timeout=360s
   svc=$(k get svc -o jsonpath='{.items[*].metadata.name}')
-  pod=$(k get pods -o json | jq -er --arg image "$image" '[.items[]|select(.metadata.deletionTimestamp==null and .spec.containers[0].image==$image and .status.containerStatuses[0].ready)]|select(length==1)|.[0].metadata.name')
+  pod=$(k get pods -o json | jq -er --slurpfile lock "$lock" '
+    [$lock[0].images[].ref] as $pins |
+    [.items[]|select(.metadata.deletionTimestamp==null and .status.containerStatuses[0].ready and
+     (([.spec.containers[].image,.spec.initContainers[]?.image]|unique)==($pins|unique)))]|select(length==1)|.[0].metadata.name')
+  case "$APP" in
+    emqx|valkey|rustfs|victoria-metrics-single)
+      python3 scripts/tasks.py "$work" "$1" "$pod"
+      return;;
+  esac
   for i in {1..30}; do
     if k get --raw "/api/v1/namespaces/$APP/services/$svc:$port/proxy$path" >"$work/http" && grep -iq "$pattern" "$work/http"; then
       if [[ -n "${dir:-}" ]]; then
@@ -93,16 +123,24 @@ probe(){
   done
   exit 1
 }
+trap 'echo "Failed at line $LINENO";k get pods,events --no-headers 2>/dev/null | tail -12 || true' ERR
 deploy old 1
 probe seed
 deploy new 2
 probe verify
-k rollout restart deployment
+if [[ $kind != cronjob ]];then
+  k rollout restart "$kind"
+fi
 probe verify
 deploy old 3
 probe verify
-k delete helmchart.helm.cattle.io "$APP" --timeout=180s
-test -z "$(k get deploy,svc -o name)"
+if [[ $APP == seerr ]];then
+  k delete helmrelease/seerr --timeout=180s
+  k delete ocirepository/verified --timeout=90s
+else
+  k delete helmchart.helm.cattle.io "$APP" --timeout=180s
+fi
+test -z "$(k get deploy,sts,cronjob,svc -o name)"
 for claim in "${claims[@]}"; do test "$(k get pvc "$claim" -o jsonpath='{.status.phase}')" = Bound; done
 kubectl delete ns "$APP" --timeout=180s
 echo "Passed $APP on $ARCH including controller cleanup"

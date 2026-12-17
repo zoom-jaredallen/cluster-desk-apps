@@ -71,6 +71,13 @@ def package(app, work, report, version):
     template["spec"]["distribution"].update(
         version=report["version"], archiveDigest=report["archive"]
     )
+    if "manifest" in report:
+        require(
+            template["spec"]["distribution"]["manifestDigest"]
+            == report["previousManifest"],
+            "wrong source manifest",
+        )
+        template["spec"]["distribution"]["manifestDigest"] = report["manifest"]
     lock["archiveDigest"] = report["archive"]
     scenario["policy"]["packageDigest"] = digest(encode(template))
     for name, obj in (

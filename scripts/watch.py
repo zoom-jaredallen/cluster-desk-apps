@@ -1,4 +1,5 @@
 """Read-only Helm feed monitor. No cluster credentials or signing material."""
+
 import argparse
 import gzip
 import io
@@ -12,11 +13,25 @@ from urllib.parse import urljoin, urlsplit
 
 from candidates import ROOT, HEX, digest, encode, read, require, unique
 
-PILOTS = ("headlamp", "jellyfin", "stirling-pdf")
-OWNERS = {"headlamp": "kubernetes-sigs/headlamp", "jellyfin": "jellyfin/jellyfin-helm",
-          "stirling-pdf-chart": "stirling-tools/stirling-pdf-chart",
-          "plex-media-server": "plexinc/pms-docker", "valkey": "valkey-io/valkey-helm",
-          "renovate": "renovatebot/helm-charts", "victoria-metrics-single": "victoriametrics/helm-charts"}
+ADDITIONS = (
+    "emqx",
+    "open-webui",
+    "renovate",
+    "rustfs",
+    "seerr",
+    "valkey",
+    "victoria-metrics-single",
+)
+PILOTS = ("headlamp", "jellyfin", "stirling-pdf") + ADDITIONS
+OWNERS = {
+    "headlamp": "kubernetes-sigs/headlamp",
+    "jellyfin": "jellyfin/jellyfin-helm",
+    "stirling-pdf-chart": "stirling-tools/stirling-pdf-chart",
+    "plex-media-server": "plexinc/pms-docker",
+    "valkey": "valkey-io/valkey-helm",
+    "renovate": "renovatebot/helm-charts",
+    "victoria-metrics-single": "victoriametrics/helm-charts",
+}
 VERSION = re.compile(r"(?:0|[1-9][0-9]{0,8})(?:\.(?:0|[1-9][0-9]{0,8})){2}")
 
 
@@ -40,20 +55,43 @@ def github_url(dist, path):
     url = urljoin(dist["repository"].rstrip("/") + "/", path)
     dest = urlsplit(url)
     owner = OWNERS.get(dist["name"])
-    require(dest.scheme == "https" and not dest.fragment and not dest.query
-            and re.fullmatch(r"/[A-Za-z0-9./_+-]+", dest.path) and ".." not in dest.path
-            and (dest.netloc == urlsplit(dist["repository"]).netloc
-                 or (owner and dest.netloc == "github.com"
-                     and dest.path.lower().startswith("/" + owner + "/releases/download/"))),
-            "unapproved chart origin")
+    require(
+        dest.scheme == "https"
+        and not dest.fragment
+        and not dest.query
+        and re.fullmatch(r"/[A-Za-z0-9./_+-]+", dest.path)
+        and ".." not in dest.path
+        and (
+            dest.netloc == urlsplit(dist["repository"]).netloc
+            or (
+                owner
+                and dest.netloc == "github.com"
+                and dest.path.lower().startswith("/" + owner + "/releases/download/")
+            )
+        ),
+        "unapproved chart origin",
+    )
     return url
 
 
 def get(url, limit=8 << 20, headers=None):
     # No netrc, cookies, ambient registry login or cross-host bearer redirects.
     for _ in range(5):
-        args = ["curl", "-q", "-fs", "--proto", "=https", "--max-time", "40",
-                "--retry", "2", "--max-filesize", str(limit), "-w", "\\n%{http_code} %{redirect_url}"]
+        args = [
+            "curl",
+            "-q",
+            "-fs",
+            "--proto",
+            "=https",
+            "--max-time",
+            "40",
+            "--retry",
+            "2",
+            "--max-filesize",
+            str(limit),
+            "-w",
+            "\\n%{http_code} %{redirect_url}",
+        ]
         for header in headers or []:
             args.extend(["-H", header])
         p = subprocess.run([*args, url], stdout=subprocess.PIPE, timeout=135)
@@ -63,63 +101,101 @@ def get(url, limit=8 << 20, headers=None):
         if code == "200":
             require(0 < len(data) <= limit, "invalid response size")
             return data
-        if (url, target) == ("https://stirling-tools.github.io/Stirling-PDF-chart/index.yaml",
-                              "http://docs.stirlingpdf.com/Stirling-PDF-chart/index.yaml"):
+        if (url, target) == (
+            "https://stirling-tools.github.io/Stirling-PDF-chart/index.yaml",
+            "http://docs.stirlingpdf.com/Stirling-PDF-chart/index.yaml",
+        ):
             url = "https://docs.stirlingpdf.com/Stirling-PDF-chart/index.yaml"
             continue
         dest = urlsplit(target)
-        require(code in ("301","302","303","307","308") and dest.scheme == "https"
-                and dest.netloc in ("release-assets.githubusercontent.com",
-                                    "objects.githubusercontent.com", "pkg-containers.githubusercontent.com",
-                                    urlsplit(url).netloc), "unapproved redirect or HTTP " + code)
+        require(
+            code in ("301", "302", "303", "307", "308")
+            and dest.scheme == "https"
+            and dest.netloc
+            in (
+                "release-assets.githubusercontent.com",
+                "objects.githubusercontent.com",
+                "pkg-containers.githubusercontent.com",
+                urlsplit(url).netloc,
+            ),
+            "unapproved redirect or HTTP " + code,
+        )
         headers, url = [], target
     raise ValueError("redirect loop")
 
 
 def load_yaml(raw):
     import yaml
+
     return yaml.load(raw, Loader=yaml.CSafeLoader)
 
 
-def oci(dist):
+def oci(dist, pinned=False):
     path = dist["repository"].removeprefix("oci://ghcr.io/") + "/" + dist["name"]
-    require(re.fullmatch(r"[a-z0-9.-]+/[a-z0-9.-]+/[a-z0-9.-]+", path), "unknown OCI registry")
-    token = json.loads(get("https://ghcr.io/token?service=ghcr.io&scope=repository:" +
-                           path + ":pull", 65536))["token"]
+    require(
+        re.fullmatch(r"[a-z0-9.-]+/[a-z0-9.-]+/[a-z0-9.-]+", path),
+        "unknown OCI registry",
+    )
+    token = json.loads(
+        get(
+            "https://ghcr.io/token?service=ghcr.io&scope=repository:" + path + ":pull",
+            65536,
+        )
+    )["token"]
     require(re.fullmatch(r"[a-zA-Z0-9._=+/-]+", token), "invalid token")
     auth = ["Authorization: Bearer " + token]
     base = "https://ghcr.io/v2/" + path
     versions = json.loads(get(base + "/tags/list?n=10000", headers=auth))["tags"]
     require(len(versions) < 10000, "incomplete tag list")
     version = choose(dist, versions)
+    if pinned:
+        version = dist["version"]
 
     def fetch(v):
-        raw = get(base + "/manifests/" + v, headers=auth + ["Accept: application/vnd.oci.image.manifest.v1+json"])
+        raw = get(
+            base + "/manifests/" + v,
+            headers=auth + ["Accept: application/vnd.oci.image.manifest.v1+json"],
+        )
         if v == dist["version"]:
             require(digest(raw) == dist["manifestDigest"], "republished OCI manifest")
         doc = json.loads(raw, object_pairs_hook=unique)
-        layer, = [x for x in doc["layers"] if x["mediaType"] == "application/vnd.cncf.helm.chart.content.v1.tar+gzip"]
+        (layer,) = [
+            x
+            for x in doc["layers"]
+            if x["mediaType"] == "application/vnd.cncf.helm.chart.content.v1.tar+gzip"
+        ]
         require(HEX.fullmatch(layer["digest"]), "invalid chart layer")
         data = get(base + "/blobs/" + layer["digest"], headers=auth)
-        require(digest(data) == layer["digest"] and len(data) == layer["size"], "OCI chart changed")
-        return data
-    old = fetch(dist["version"])
-    return version, old, old if version == dist["version"] else fetch(version)
+        require(
+            digest(data) == layer["digest"] and len(data) == layer["size"],
+            "OCI chart changed",
+        )
+        return data, digest(raw)
+
+    old, base = fetch(dist["version"])
+    new, manifest = (old, base) if version == dist["version"] else fetch(version)
+    return version, old, new, manifest
 
 
-def feed(dist):
+def feed(dist, pinned=False):
     if dist["repository"].startswith("oci://"):
-        return oci(dist)
+        return oci(dist, pinned)
     index = get(github_url(dist, "index.yaml"), 24 << 20)
     rows = load_yaml(index)["entries"][dist["name"]]
     versions = [r["version"] for r in rows if not r.get("deprecated")]
     latest = choose(dist, versions)
+    if pinned:
+        latest = dist["version"]
 
     def fetch(v):
-        row, = [r for r in rows if r["version"] == v]
+        (row,) = [r for r in rows if r["version"] == v]
         data = get(github_url(dist, row["urls"][0]))
-        require(digest(data) == "sha256:" + row["digest"].removeprefix("sha256:"), "chart hash mismatch")
+        require(
+            digest(data) == "sha256:" + row["digest"].removeprefix("sha256:"),
+            "chart hash mismatch",
+        )
         return data
+
     old = fetch(dist["version"])
     return latest, old, old if latest == dist["version"] else fetch(latest)
 
@@ -132,15 +208,34 @@ def unpack(raw, name, version):
     with tarfile.open(fileobj=io.BytesIO(buf), mode="r:") as archive:
         for row in archive:
             path = PurePosixPath(row.name)
-            require(row.isfile() and len(path.parts) > 1 and path.parts[0] == name and
-                    ".." not in path.parts and str(path) == row.name and row.name not in files
-                    and len(files) < 4096, "unsafe chart member")
+            require(
+                row.isfile()
+                and len(path.parts) > 1
+                and path.parts[0] == name
+                and ".." not in path.parts
+                and str(path) == row.name
+                and row.name not in files
+                and len(files) < 4096,
+                "unsafe chart member",
+            )
             files[row.name] = archive.extractfile(row).read()
     meta = load_yaml(files.pop(name + "/Chart.yaml"))
-    require(meta["version"] == version and meta["name"] == name and not meta.get("deprecated"),
-            "wrong chart identity")
+    require(
+        meta["version"] == version
+        and meta["name"] == name
+        and not meta.get("deprecated"),
+        "wrong chart identity",
+    )
     del meta["version"]
     return meta, files
+
+
+def name_has_vendored_dependencies(name, chart):
+    meta, files = chart
+    return all(
+        name + "/charts/" + d.get("alias", d["name"]) + "/Chart.yaml" in files
+        for d in meta["dependencies"]
+    )
 
 
 def result(app, dist, version):
@@ -151,19 +246,35 @@ def result(app, dist, version):
     return "candidate"
 
 
-def evidence(app, dist, rehearsal=False):
-    version, old, new = feed(dist)
+def evidence(app, dist, rehearsal=False, baseline=False):
+    version, old, new, *manifest = feed(dist, (baseline or rehearsal) and app in PILOTS)
     require(digest(old) == dist["archiveDigest"], "approved release republished")
     previous = unpack(old, dist["name"], dist["version"])
     proposed = unpack(new, dist["name"], version)
     state = result(app, dist, version)
     if rehearsal and app in PILOTS:
         version, new, proposed, state = dist["version"], old, previous, "rehearsal"
-    report = dict(app=app, version=version, base=dist["version"], archive=digest(new), state=state)
+    report = dict(
+        app=app, version=version, base=dist["version"], archive=digest(new), state=state
+    )
+    if manifest:
+        report["manifest"] = manifest[0]
+        report["previousManifest"] = dist["manifestDigest"]
     if state in ("candidate", "rehearsal"):
         # Even a dormant template can become active with different cluster capabilities.
-        require(previous == proposed, "chart contents or metadata changed beyond version")
-        require(not proposed[0].get("dependencies"), "dependencies need review")
+        require(
+            previous == proposed, "chart contents or metadata changed beyond version"
+        )
+        if proposed[0].get("dependencies"):
+            require(
+                app in ("renovate", "open-webui", "victoria-metrics-single"),
+                "dependencies need review",
+            )
+            # Both Chart.lock and every vendored byte were compared above.
+            require(
+                name_has_vendored_dependencies(dist["name"], proposed),
+                "missing vendored dependencies",
+            )
     return report, old, new
 
 
@@ -171,13 +282,18 @@ def prepare(app, path, rehearsal=False, bootstrap=False):
     base = ROOT / "applications" / app
     template = read(base / "template.yaml")
     dist = template["spec"]["distribution"]
-    report, old, new = evidence(app, dist, rehearsal)
-    if bootstrap and app in PILOTS:
-        require(not rehearsal and report["state"]=="current","bootstrap requires the exact baseline")
-        report["state"]="baseline"
-    if report["state"] not in ("candidate", "rehearsal","baseline"):
+    baseline = bootstrap or (os.getenv("ENROLL") == "true" and app in ADDITIONS)
+    report, old, new = evidence(app, dist, rehearsal, baseline)
+    if baseline and app in PILOTS:
+        require(
+            not rehearsal and report["state"] == "current",
+            "bootstrap requires the exact baseline",
+        )
+        report["state"] = "baseline"
+    if report["state"] not in ("candidate", "rehearsal", "baseline"):
         return report
     from compare import compare
+
     path.mkdir(parents=True, exist_ok=True)
     report["proof"] = compare(app, path, template, old, new, report)
     return report
@@ -187,26 +303,58 @@ def scan(rehearsal, directory):
     rows, jobs = [], []
     for row in read(ROOT / "catalog.yaml")["applications"]:
         app = row["id"]
+        if os.getenv("ENROLL") == "true" and app not in ADDITIONS:
+            continue
         try:
-            report = prepare(app, directory / app, rehearsal, os.getenv("BOOTSTRAP")=="true")
+            report = prepare(
+                app, directory / app, rehearsal, os.getenv("BOOTSTRAP") == "true"
+            )
             if "proof" in report:
                 for arch in ("amd64", "arm64"):
-                    jobs.append(dict(app=app, arch=arch, proof=report["proof"][7:],
-                                     runner="ubuntu-24.04" + ("-arm" if arch == "arm64" else "")))
+                    jobs.append(
+                        dict(
+                            app=app,
+                            arch=arch,
+                            proof=report["proof"][7:],
+                            runner="ubuntu-24.04" + ("-arm" if arch == "arm64" else ""),
+                        )
+                    )
         except Exception as e:
             # Never echo raw registry errors or untrusted chart text to Actions.
-            message = str(e) if type(e) is ValueError and re.fullmatch(r"[ \w().-]{1,100}", str(e)) else type(e).__name__
+            message = (
+                str(e)
+                if type(e) is ValueError and re.fullmatch(r"[ \w().-]{1,100}", str(e))
+                else type(e).__name__
+            )
             report = dict(app=app, state="held", reason=message)
         rows.append(report)
         print(encode(report).decode(), flush=True)
+    if os.getenv("ENROLL") == "true":
+        require(
+            sorted(j["app"] for j in jobs) == sorted(ADDITIONS * 2),
+            "incomplete baseline matrix",
+        )
     if os.getenv("GITHUB_OUTPUT"):
         with open(os.environ["GITHUB_OUTPUT"], "a") as out:
             print("jobs=" + encode(jobs).decode(), file=out)
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
-            print("### Official chart checks\n\nApp | Pinned | Observed | Decision\n---|---|---|---", file=out)
+            print(
+                "### Official chart checks\n\nApp | Pinned | Observed | Decision\n---|---|---|---",
+                file=out,
+            )
             for r in rows:
-                print(r["app"], r.get("base","—"), r.get("version","—"), r["state"] + " " + r.get("reason",""), sep=" | ", file=out)
-            print("\nReview requires a new scope assessment or native test profile. Rehearsals never promote.", file=out)
+                print(
+                    r["app"],
+                    r.get("base", "—"),
+                    r.get("version", "—"),
+                    r["state"] + " " + r.get("reason", ""),
+                    sep=" | ",
+                    file=out,
+                )
+            print(
+                "\nReview requires a new scope assessment or native test profile. Rehearsals never promote.",
+                file=out,
+            )
     return rows
 
 

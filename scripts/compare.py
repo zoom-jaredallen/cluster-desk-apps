@@ -1,4 +1,5 @@
 """Conservative profile comparison for chart-only updates on the same image."""
+
 import copy
 import io
 import subprocess
@@ -11,7 +12,10 @@ from watch import unpack
 def fixture(chart):
     # Force a different revision in rehearsal without fabricating a released version.
     target = io.BytesIO()
-    with tarfile.open(fileobj=io.BytesIO(chart)) as src, tarfile.open(fileobj=target, mode="w") as out:
+    with (
+        tarfile.open(fileobj=io.BytesIO(chart)) as src,
+        tarfile.open(fileobj=target, mode="w") as out,
+    ):
         for member in src:
             data = src.extractfile(member).read()
             if member.name.count("/") == 1 and member.name.endswith("/Chart.yaml"):
@@ -20,11 +24,12 @@ def fixture(chart):
             row.size = len(data)
             out.addfile(row, io.BytesIO(data))
     import gzip
+
     return gzip.compress(target.getvalue(), mtime=0)
 
 
 def values(template, scenario):
-    profile, = template["spec"]["deployment"]["profiles"]
+    (profile,) = template["spec"]["deployment"]["profiles"]
     require(profile["id"] == scenario["intent"]["profile"], "wrong profile")
     config = profile["configuration"]
     settings = copy.deepcopy(config["fixedValues"])
@@ -35,45 +40,107 @@ def values(template, scenario):
         for segment in parent:
             node = node.setdefault(segment, {})
         node[key] = scenario["intent"]["answers"][field["id"]]
+    for ref in profile.get("credentials", []):
+        require(ref["sources"] == ["existingSecret"], "unsupported credential source")
+        node = settings
+        *parents, leaf = ref["secretNamePath"]
+        for part in parents:
+            node = (
+                node[int(part)] if isinstance(node, list) else node.setdefault(part, {})
+            )
+        require(leaf not in node, "secret path collision")
+        node[leaf] = scenario["intent"]["answers"][ref["id"]]
     return encode(settings)
 
 
 def render(app, path, chart, lock, version):
     import yaml
-    cmd = ["helm", "template", app, str(path / chart), "-n", app, "--include-crds",
-           "--kube-version", lock["kubernetes"], "-f", str(path / "values.json")]
+
+    cmd = [
+        "helm",
+        "template",
+        app,
+        str(path / chart),
+        "-n",
+        app,
+        "--include-crds",
+        "--kube-version",
+        lock["kubernetes"],
+        "-f",
+        str(path / "values.json"),
+    ]
     raw = subprocess.check_output(cmd, timeout=45)
     require(raw == subprocess.check_output(cmd, timeout=45), "nondeterministic chart")
-    if chart=="new.tgz":
-        (path/"render.yaml").write_bytes(raw)
+    if chart == "new.tgz":
+        (path / "render.yaml").write_bytes(raw)
     docs = [doc for doc in yaml.safe_load_all(raw) if doc]
-    require(sorted(doc["kind"] for doc in docs) == ["Deployment","Service","ServiceAccount"],
-            "resource inventory changed")
-    deployment, = [doc for doc in docs if doc["kind"] == "Deployment"]
-    pod = deployment["spec"]["template"]["spec"]
-    image, = lock["images"]
-    container, = pod["containers"]
-    require(container["image"] == image["ref"] and HEX.fullmatch(image["ref"].split("@")[-1])
-            and not pod.get("initContainers") and set(image["platforms"]) == {"amd64","arm64"}
-            and all(HEX.fullmatch(pin) for pin in image["platforms"].values()), "unverified images")
-    for doc in docs + [deployment["spec"]["template"]]:
-        labels = doc["metadata"].get("labels", {})
-        tag = labels.get("helm.sh/chart", "")
-        if tag.endswith("-" + version):
-            labels["helm.sh/chart"] = tag[:-len(version)]
-    return encode(docs)
+    # The separately pinned baseline defines the complete inventory. Test-only
+    # hooks stay in the render comparison but are never executed by a controller.
+    approved = read(ROOT / "preview/packages" / (app + ".json"))
+    require(
+        digest((ROOT / "preview/packages" / (app + ".json")).read_bytes())
+        == read(ROOT / "packages.lock")[app],
+        "unreviewed inventory",
+    )
+    expected = sorted(obj.split("/")[0] for obj in approved["report"]["objects"])
+    actual = []
+    pods = []
+    for doc in docs:
+        hook = doc["metadata"].get("annotations", {}).get("helm.sh/hook")
+        if hook:
+            require(
+                doc["kind"] == "Pod"
+                and hook == "test"
+                and app in ("valkey", "rustfs", "seerr"),
+                "unexpected hook",
+            )
+            continue
+        actual.append(doc["kind"])
+        if doc["kind"] in ("StatefulSet", "Deployment"):
+            pods.append(doc["spec"]["template"]["spec"])
+        elif doc["kind"] == "CronJob":
+            require(
+                app == "renovate" and doc["spec"]["suspend"] is True, "unsafe schedule"
+            )
+            pods.append(doc["spec"]["jobTemplate"]["spec"]["template"]["spec"])
+    require(sorted(actual) == expected and len(pods) == 1, "resource inventory changed")
+    pod = pods[0]
+    images = {c["image"] for c in pod["containers"] + pod.get("initContainers", [])}
+    require(
+        images == {img["ref"] for img in lock["images"]}, "unexpected runtime image"
+    )
+    for image in lock["images"]:
+        require(
+            HEX.fullmatch(image["ref"].split("@")[-1])
+            and set(image["platforms"]) == {"amd64", "arm64"}
+            and all(HEX.fullmatch(pin) for pin in image["platforms"].values()),
+            "unverified images",
+        )
+    chart_name = approved["template"]["spec"]["distribution"]["name"]
+    return raw.replace(
+        ("helm.sh/chart: " + chart_name + "-" + version).encode(),
+        b"helm.sh/chart: <verified>",
+    )
 
 
 def compare(app, path, template, old, new, report):
     root = ROOT / "applications" / app
     lock = read(root / "chart.lock.json")
     require(lock["archiveDigest"] == digest(old), "unreviewed baseline")
-    require(subprocess.check_output(["helm","version","--template","{{.Version}}"], text=True)
-            == lock["helm"], "wrong Helm version")
+    require(
+        subprocess.check_output(
+            ["helm", "version", "--template", "{{.Version}}"], text=True
+        )
+        == lock["helm"],
+        "wrong Helm version",
+    )
     if report["state"] == "rehearsal":
         new = fixture(old)
         name = template["spec"]["distribution"]["name"]
-        require(unpack(old,name,report["base"]) == unpack(new,name,report["version"]), "fixture changed")
+        require(
+            unpack(old, name, report["base"]) == unpack(new, name, report["version"]),
+            "fixture changed",
+        )
     settings = values(template, read(root / "scenario.json"))
     (path / "old.tgz").write_bytes(old)
     (path / "new.tgz").write_bytes(new)
@@ -82,5 +149,20 @@ def compare(app, path, template, old, new, report):
     after = render(app, path, "new.tgz", lock, report["version"])
     require(before == after, "rendered scope changed")
     # The git revision pins the workflow, controller image and task definitions.
-    return digest(encode([report, digest(new) if report["state"] != "rehearsal" else "rehearsal", lock, template, digest(settings),
-                          read(ROOT / "packages.lock")[app], digest(after), "k3s"]))
+    return digest(
+        encode(
+            [
+                report,
+                digest(new) if report["state"] != "rehearsal" else "rehearsal",
+                lock,
+                template,
+                digest(settings),
+                read(ROOT / "packages.lock")[app],
+                digest(after),
+                "flux" if app == "seerr" else "k3s",
+                digest((ROOT / "scripts/native.sh").read_bytes()),
+                digest((ROOT / "scripts/tasks.py").read_bytes()),
+                digest((ROOT / "scripts/flux.sh").read_bytes()),
+            ]
+        )
+    )

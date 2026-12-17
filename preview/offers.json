@@ -4,7 +4,7 @@
     "tags": [
       "IoT"
     ],
-    "state": "local"
+    "state": "preview"
   },
   "headlamp": {
     "description": "Inspect Kubernetes resources and troubleshoot workloads in a browser.",
@@ -25,7 +25,7 @@
     "tags": [
       "AI"
     ],
-    "state": "local"
+    "state": "preview"
   },
   "plex": {
     "description": "Organize your library and stream movies, shows and music.",
@@ -40,21 +40,21 @@
     "tags": [
       "Automation"
     ],
-    "state": "local"
+    "state": "preview"
   },
   "rustfs": {
     "description": "Store and retrieve files with S3-compatible object storage.",
     "tags": [
       "Storage"
     ],
-    "state": "local"
+    "state": "preview"
   },
   "seerr": {
     "description": "Discover movies and shows and request additions to your media library.",
     "tags": [
       "Entertainment"
     ],
-    "state": "local"
+    "state": "preview"
   },
   "stirling-pdf": {
     "description": "Merge, split and organize PDFs on your own server.",
@@ -68,13 +68,13 @@
     "tags": [
       "Developer"
     ],
-    "state": "local"
+    "state": "preview"
   },
   "victoria-metrics-single": {
     "description": "Collect, store and query time series from lab services and devices.",
     "tags": [
       "Developer"
     ],
-    "state": "local"
+    "state": "preview"
   }
 }

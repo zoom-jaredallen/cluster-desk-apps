@@ -26,7 +26,7 @@ class WatchTests(unittest.TestCase):
                 github_url(self.dist, url)
 
     def test_eligibility(self):
-        for app,version in (("plex","1.2.1"),("headlamp","2.0.0"),("seerr","1.3.0")):
+        for app,version in (("plex","1.2.1"),("headlamp","2.0.0"),("homarr","1.3.0")):
             self.assertEqual(result(app,self.dist,version),"review")
         self.assertEqual(result("headlamp",self.dist,"1.2.1"),"candidate")
         self.assertEqual(result("headlamp",self.dist,"1.2.0"),"current")
