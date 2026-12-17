@@ -43,6 +43,8 @@ jobs:
           test "$(git -C kit rev-parse HEAD)" = "$(jq -r .kitRevision schema.lock)"
           echo "$(jq -r '.schemaDigest | split(":")[1]' schema.lock)  kit/api/application-template.schema.json" | sha256sum -c -
           (cd kit && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$RUNNER_TEMP/deskapp" ./cmd/deskapp)
+          sha256sum "$RUNNER_TEMP/deskapp"
+          go version -m "$RUNNER_TEMP/deskapp" | grep -E '^/|[[:space:]]build[[:space:]]'
           python3 -I scripts/candidates.py --kit "$RUNNER_TEMP/deskapp"
       - name: Render private pilot candidates with pinned Helm
         run: |
