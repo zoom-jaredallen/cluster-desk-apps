@@ -13,7 +13,7 @@ python3 -B scripts/screening.py --require-qualified \
   --host "$HOST_COMMIT" --policy "$POLICY_SHA256"
 ```
 
-The counter verifies the candidate lock and checked-out catalog commit, the host commit, policy digest and detached signature. Without a review, the count is zero. The command with `--require-qualified` fails below twenty distinct screened projects. Operators are excluded. This does not publish an index or create an installation grant.
+The counter requires the exact unsigned kit package bytes pinned in [packages.lock](packages.lock). A signed report for a different build is rejected even when its template and chart lock match. The counter verifies the candidate lock and checked-out catalog commit, the host commit, policy digest and detached signature. Without a review, the count is zero. The command with `--require-qualified` fails below twenty distinct screened projects. Operators are excluded. This does not publish an index or create an installation grant.
 
 ## Evidence files
 

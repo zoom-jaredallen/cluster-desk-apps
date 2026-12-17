@@ -6,7 +6,7 @@ import re
 import subprocess
 import tempfile
 
-from candidates import HEX, digest, require, unique
+from candidates import HEX, digest, package_pins, require, unique
 
 CHECKS = {"signed-install", "positive-plan", "negative-plan", "admission", "controller-inputs",
           "ownership", "access", "application-task", "restart", "update", "recovery",
@@ -69,6 +69,7 @@ def verify(folder, public, host, catalog, policy, screening, bundles, today):
             and (review["host"], review["catalog"], review["policy"]) == (host, catalog, policy),
             "wrong release scope")
     projects = {item["id"]: item for item in screening["applications"]}
+    pins = package_pins()
     verified = set()
     for name, item in review["applications"].items():
         require(name in bundles and name in projects and item["source"] == digest(bundles[name]),
@@ -80,6 +81,7 @@ def verify(folder, public, host, catalog, policy, screening, bundles, today):
         require(0 <= (today - reviewed).days <= 90, "expired or future review")
         raw = load(folder / (name + ".package.json"), 4194304)
         require(item["package"] == digest(raw), "package digest mismatch")
+        require(item["package"] == pins.get(name), "evidence differs from the reviewed package")
         pkg = json.loads(raw, object_pairs_hook=unique)
         source = json.loads(bundles[name], object_pairs_hook=unique)["files"]
         require(pkg["template"] == source["template.yaml"] and pkg["lock"] == source["chart.lock.json"]

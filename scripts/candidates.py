@@ -94,6 +94,16 @@ def bundle(item, schema, kit=None, links=False):
     return encode({"format": "candidate-source-v1", "files": docs})
 
 
+def package_pins():
+    rows = read(ROOT / "catalog.yaml")["applications"]
+    eligible = {row["id"] for row in rows if row["expectedSimulation"] == "eligible"}
+    pins = read(ROOT / "packages.lock")
+    require(isinstance(pins, dict) and set(pins) == eligible and
+            all(isinstance(h, str) and HEX.fullmatch(h) for h in pins.values()),
+            "expected exactly one reviewed package digest per eligible application")
+    return pins
+
+
 def build(kit=None, links=False):
     catalog, schema = read(ROOT / "catalog.yaml"), read(ROOT / "schema.lock")
     require(catalog["format"] == 1 and catalog["channel"] == "candidate" and
@@ -101,6 +111,7 @@ def build(kit=None, links=False):
     if kit:
         require(digest(Path(kit).read_bytes()) in schema["kitDigests"].values(),
                 "unexpected kit binary, verify the local trust pin separately")
+    package_pins()
     packages = {}
     for item in catalog["applications"]:
         name = item["id"]

@@ -5,6 +5,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from candidates import ROOT, build, digest, encode, read
 from qualification import matrix, verify, CHECKS, REVIEW
@@ -28,6 +29,7 @@ class Qualification(unittest.TestCase):
         raw = encode({"template": self.template, "lock": files["chart.lock.json"],
                       "simulation": {"status": "eligible"}})
         (self.path / (self.id + ".package.json")).write_bytes(raw)
+        self.package_pin = digest(raw)
         self.item = dict(source=digest(self.inputs[self.id]), package=digest(raw),
                          task=self.app["task"], reviewed="2026-12-16", checks=sorted(REVIEW), runs=[])
         for row in sorted(matrix(self.template)):
@@ -51,8 +53,16 @@ class Qualification(unittest.TestCase):
                      "-out", self.path / "review.sig")
 
     def check(self):
-        return verify(self.path, self.public, "1"*40, "2"*40, digest(b"test"),
-                      self.data, self.inputs, self.now)
+        # Other report tests use the temporary package as their trusted baseline.
+        with patch("qualification.package_pins", return_value={self.id: self.package_pin}):
+            return verify(self.path, self.public, "1"*40, "2"*40, digest(b"test"),
+                          self.data, self.inputs, self.now)
+
+    def test_signed_substitute_package(self):
+        # Consistent signatures and runs for a synthetic package must not count.
+        with self.assertRaisesRegex(ValueError, "reviewed package"):
+            verify(self.path, self.public, "1"*40, "2"*40, digest(b"test"),
+                   self.data, self.inputs, self.now)
 
     def test_matrix(self):
         self.assertEqual(self.check(), {self.id})

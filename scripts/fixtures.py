@@ -5,7 +5,7 @@ from pathlib import Path
 import subprocess
 from tempfile import TemporaryDirectory
 
-from candidates import ROOT, build, digest, encode, read, require
+from candidates import ROOT, build, digest, encode, package_pins, read, require
 
 
 def check_negative(kit, base, original):
@@ -42,6 +42,7 @@ def render(kit, base, archive, template):
 
 def run(kit, archives):
     sources = build(str(kit))
+    pins = package_pins()
     require(read(ROOT / "candidates.lock") == {k: digest(v) for k, v in sources.items()},
             "unreviewed input change")
     for row in read(ROOT / "catalog.yaml")["applications"]:
@@ -60,6 +61,7 @@ def run(kit, archives):
             result = row["expectedSimulation"]
             if archives and result == "eligible":
                 result = render(kit, base, archives, template)
+                require(result == pins[name], f"{name} differs from the reviewed package")
             print(name, "three negative decisions verified", result)
 
 

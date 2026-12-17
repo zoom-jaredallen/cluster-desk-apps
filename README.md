@@ -34,7 +34,7 @@ A project leaves review only when a candidate directory replaces it and all cata
 ## Run the gates
 
 - `make validate` checks the input locks, screening, coverage and offline tests.
-- `make render KIT=/path/to/deskapp ARCHIVES=/path/to/charts` uses the trusted developer kit, Helm 3.19.0 and PyYAML 6. Supply archives named `<chart-name>.tgz`. Use the same isolated environment as the blocked review checks. Each eligible package must reproduce byte for byte. Each candidate must reject incompatible placement and withhold approval for denied authorization and missing image evidence.
+- `make render KIT=/path/to/deskapp ARCHIVES=/path/to/charts` uses the trusted developer kit, Helm 3.19.0 and PyYAML 6. Supply archives named `<chart-name>.tgz`. Use the same isolated environment as the blocked review checks. Each eligible package must reproduce byte for byte and match [packages.lock](packages.lock). CI runs the same double build on Linux AMD64. Review any digest change against an independent clean build before updating the lock. A placement override needs its own trial and cannot qualify the unchanged package. Each candidate must reject incompatible placement and withhold approval for denied authorization and missing image evidence.
 - `make qualify` reads signed observations from isolated targets using `EVIDENCE`, `PUBLIC_KEY`, `HOST` and `POLICY` as documented in [qualification](QUALIFICATION.md). It does not run workloads. `make verify-catalog` also enforces the 20-application threshold.
 
 ## Reproduce from this checkout
