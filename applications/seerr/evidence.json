@@ -8,5 +8,5 @@
   "signature": "unverified",
   "nativeTests": [],
   "acceptance": "Connect a media server and approve a test request. Verify OCI package retrieval.",
-  "blocker": "Flux only. Use an existing settings claim. Tests are disabled because the chart ships a test Pod with an unpinned image. Verify request handling, restart and restore before qualification."
+  "blocker": "Use an existing settings claim with native K3s Helm. Verify real media integration, request handling and restore before Stable."
 }

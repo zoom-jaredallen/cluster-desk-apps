@@ -13,7 +13,7 @@
   },
   "policy": {
     "revision": "fixture",
-    "packageDigest": "sha256:0242c8b8d88ad9d72a60d3faaf58cb78d708734330574ea6a3736a6d3aa74de0",
+    "packageDigest": "sha256:882ef26f0101f1b4c4f0f434ec00cac5b786289d894bb0dd91ffcce1b5c01c55",
     "namespace": "media",
     "allow": true,
     "requiredImages": [
@@ -22,7 +22,7 @@
   },
   "snapshot": {
     "namespaceUID": "fixture",
-    "reconciler": "flux",
+    "reconciler": "k3s",
     "facts": {
       "scope": {
         "state": "satisfied"

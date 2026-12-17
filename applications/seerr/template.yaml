@@ -3,7 +3,7 @@
   "kind": "ApplicationTemplate",
   "metadata": {
     "id": "seerr",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "title": "Seerr",
     "description": "Find movies and shows and request additions to a home media library.",
     "categories": [
@@ -27,7 +27,7 @@
         "amd64"
       ],
       "reconcilers": [
-        "flux"
+        "k3s"
       ]
     },
     "deployment": {

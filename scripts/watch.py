@@ -286,11 +286,17 @@ def evidence(app, dist, rehearsal=False, baseline=False):
     return report, old, new
 
 
+def enrollment():
+    selected = os.getenv("PROFILE")
+    require(not selected or selected in PILOTS, "unknown profile")
+    return (selected,) if selected else ADDITIONS
+
+
 def prepare(app, path, rehearsal=False, bootstrap=False):
     base = ROOT / "applications" / app
     template = read(base / "template.yaml")
     dist = template["spec"]["distribution"]
-    baseline = bootstrap or (os.getenv("ENROLL") == "true" and app in ADDITIONS)
+    baseline = bootstrap or (os.getenv("ENROLL") == "true" and app in enrollment())
     report, old, new = evidence(app, dist, rehearsal, baseline)
     if baseline and app in PILOTS:
         require(
@@ -309,9 +315,15 @@ def prepare(app, path, rehearsal=False, bootstrap=False):
 
 def scan(rehearsal, directory):
     rows, jobs = [], []
+    selected = enrollment()
+    enroll = os.getenv("ENROLL") == "true"
+    require(
+        not os.getenv("PROFILE") or enroll or rehearsal,
+        "select a profile only for rehearsal or enrollment",
+    )
     for row in read(ROOT / "catalog.yaml")["applications"]:
         app = row["id"]
-        if os.getenv("ENROLL") == "true" and app not in ADDITIONS:
+        if (enroll or os.getenv("PROFILE")) and app not in selected:
             continue
         try:
             report = prepare(
@@ -339,9 +351,9 @@ def scan(rehearsal, directory):
             report = dict(app=app, state="held", reason=message)
         rows.append(report)
         print(encode(report).decode(), flush=True)
-    if os.getenv("ENROLL") == "true":
+    if enroll or os.getenv("PROFILE"):
         require(
-            sorted(j["app"] for j in jobs) == sorted(ADDITIONS * 2),
+            sorted(j["app"] for j in jobs) == sorted(selected * 2),
             "incomplete baseline matrix",
         )
     if os.getenv("GITHUB_OUTPUT"):

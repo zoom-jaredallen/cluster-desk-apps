@@ -139,6 +139,16 @@ def render(app, path, chart, lock, version):
     )
 
 
+def native_controller(template, scenario):
+    controller = scenario["snapshot"]["reconciler"]
+    require(
+        controller == "k3s"
+        and controller in template["spec"]["compatibility"]["reconcilers"],
+        "native qualification requires a reviewed K3s scenario",
+    )
+    return controller
+
+
 def compare(app, path, template, old, new, report):
     root = ROOT / "applications" / app
     lock = read(root / "chart.lock.json")
@@ -157,7 +167,13 @@ def compare(app, path, template, old, new, report):
             unpack(old, name, report["base"]) == unpack(new, name, report["version"]),
             "fixture changed",
         )
-    settings = values(template, read(root / "scenario.json"))
+    scenario = read(root / "scenario.json")
+    controller = native_controller(template, scenario)
+    require(
+        template == read(ROOT / "preview/packages" / (app + ".json"))["template"],
+        "unreviewed recipe",
+    )
+    settings = values(template, scenario)
     (path / "old.tgz").write_bytes(old)
     (path / "new.tgz").write_bytes(new)
     (path / "values.json").write_bytes(settings)
@@ -175,10 +191,9 @@ def compare(app, path, template, old, new, report):
                 digest(settings),
                 read(ROOT / "packages.lock")[app],
                 digest(after),
-                "flux" if app == "seerr" else "k3s",
+                controller,
                 digest((ROOT / "scripts/native.sh").read_bytes()),
                 digest((ROOT / "scripts/tasks.py").read_bytes()),
-                digest((ROOT / "scripts/flux.sh").read_bytes()),
             ]
         )
     )

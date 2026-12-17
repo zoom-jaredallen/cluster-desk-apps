@@ -135,3 +135,19 @@ class Profiles(unittest.TestCase):
             (row["state"], row["base"], row["version"]), ("held", "1.0.0", "1.0.1")
         )
         self.assertNotIn("proof", row)
+
+    def test_native_controller_comes_from_the_reviewed_recipe(self):
+        from compare import native_controller
+        from copy import deepcopy
+
+        template = read(ROOT / "applications/seerr/template.yaml")
+        scenario = read(ROOT / "applications/seerr/scenario.json")
+        self.assertEqual(native_controller(template, scenario), "k3s")
+        for controllers in (["flux"], []):
+            other = deepcopy(template)
+            other["spec"]["compatibility"]["reconcilers"] = controllers
+            with self.assertRaises(ValueError):
+                native_controller(other, scenario)
+        scenario["snapshot"]["reconciler"] = "flux"
+        with self.assertRaises(ValueError):
+            native_controller(template, scenario)

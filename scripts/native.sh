@@ -50,7 +50,11 @@ kubectl wait node --all --for=condition=Ready --timeout=120s
 test "$(kubectl get nodes -o jsonpath='{.items[*].status.nodeInfo.architecture}')" = "$ARCH"
 kubectl create ns "$APP"
 k(){ kubectl -n "$APP" "$@"; }
-source scripts/flux.sh
+# Never install a second reconciler. The reviewed scenario and native proof
+# must both select the built-in Helm controller.
+test "$(jq -r .snapshot.reconciler "applications/$APP/scenario.json")" = k3s
+kubectl get crd helmcharts.helm.cattle.io -o name
+kubectl get crd -o json | jq -e 'all(.items[]; .spec.group != "helm.toolkit.fluxcd.io" and .spec.group != "source.toolkit.fluxcd.io")' >/dev/null
 python3 scripts/tasks.py "$work" init
 kind=deployment
 case "$APP" in
@@ -58,7 +62,7 @@ case "$APP" in
   open-webui) kind=statefulset; port=80; path=/health; pattern='true'; claims=(settings);dir=/app/backend/data;;
   renovate) kind=cronjob;claims=();;
   rustfs) claims=(settings logs);;
-  seerr) kind=statefulset; port=80;path=/api/v1/settings/public;pattern='initialized';claims=(settings);dir=/app/config;flux_setup;;
+  seerr) kind=statefulset; port=80;path=/api/v1/settings/public;pattern='initialized';claims=(settings);dir=/app/config;;
   valkey) claims=(settings);;
   victoria-metrics-single) kind=statefulset; claims=(settings);;
   headlamp) port=80; path=/; pattern='headlamp'; claims=();;
@@ -77,14 +81,10 @@ installer=docker.io/rancher/klipper-helm@sha256:e2289066485f0bd74730401d3fbd91f6
 deploy(){
   local chart="$1" revision="$2"
   echo "$APP on $ARCH, revision $revision"
-  if [[ $APP == seerr ]];then
-    flux_deploy "$chart" "$revision"
-  else
   jq -n --arg name "$APP" --arg job "$installer" --rawfile values "$work/values.json" \
     --rawfile chart <(base64 -w0 "$work/$chart.tgz") \
     '{apiVersion:"helm.cattle.io/v1",kind:"HelmChart",metadata:{name:$name,namespace:$name},
       spec:{targetNamespace:$name,chartContent:$chart,valuesContent:$values,driver:"secret",failurePolicy:"abort",jobImage:$job}}' | k apply --server-side --field-manager=marketplace-test -f -
-  fi
   for i in {1..120}; do
     if helm status "$APP" -n "$APP" -o json 2>/dev/null | jq -e --argjson r "$revision" '.version==$r and .info.status=="deployed"' >/dev/null; then
       return
@@ -101,6 +101,8 @@ probe(){
     return
   fi
   k rollout status "$kind" --timeout=360s
+  # helm test is opt-in. Fail if a chart test Pod ran during installation.
+  k get pods -o json | jq -e 'all(.items[]; .metadata.annotations["helm.sh/hook"] == null)' >/dev/null
   svc=$(k get svc -o jsonpath='{.items[*].metadata.name}')
   pod=$(k get pods -o json | jq -er --slurpfile lock "$lock" '
     [$lock[0].images[].ref] as $pins |
@@ -134,12 +136,7 @@ fi
 probe verify
 deploy old 3
 probe verify
-if [[ $APP == seerr ]];then
-  k delete helmrelease/seerr --timeout=180s
-  k delete ocirepository/verified --timeout=90s
-else
-  k delete helmchart.helm.cattle.io "$APP" --timeout=180s
-fi
+k delete helmchart.helm.cattle.io "$APP" --timeout=180s
 test -z "$(k get deploy,sts,cronjob,svc -o name)"
 for claim in "${claims[@]}"; do test "$(k get pvc "$claim" -o jsonpath='{.status.phase}')" = Bound; done
 kubectl delete ns "$APP" --timeout=180s
