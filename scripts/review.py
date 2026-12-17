@@ -39,26 +39,59 @@ def validate(app, item):
                     and all(HEX.fullmatch(v) for v in pair.values()), "image platform mismatch")
 
 
-def inspect(raw):
-    import yaml
-    kinds, images = set(), set()
-    external = hooks = 0
-    for obj in yaml.safe_load_all(raw):
+def inventory(objects, expected):
+    """Compare exact active images. Report standalone Helm test Pods separately."""
+    kinds, images, tests = set(), set(), set()
+    external = hooks = hosts = accounts = schedules = 0
+    disabled = set()
+    pods = []
+    for obj in objects:
         if not obj:
             continue
         kind = obj["kind"]
         kinds.add(kind)
-        hooks += int("helm.sh/hook" in (obj["metadata"].get("annotations") or {}))
+        meta = obj["metadata"]
+        annotations = meta.get("annotations") or {}
+        hooks += int("helm.sh/hook" in annotations)
+        if kind == "ServiceAccount" and obj.get("automountServiceAccountToken") is False:
+            disabled.add((meta.get("namespace", ""), meta["name"]))
         spec = obj.get("spec") or {}
-        external += int(kind == "Service" and spec.get("type", "ClusterIP") != "ClusterIP")
+        external += int(kind == "Service" and (spec.get("type", "ClusterIP") != "ClusterIP"
+                        or bool(spec.get("externalIPs")) or bool(spec.get("externalName"))))
         if kind == "CronJob":
+            schedules += int(spec.get("suspend") is not True)
             spec = spec["jobTemplate"]["spec"]
         pod = spec if kind == "Pod" else (spec.get("template") or {}).get("spec", {})
+        if not pod:
+            continue
+        test = kind == "Pod" and annotations.get("helm.sh/hook") in ("test", "test-success")
+        if not test:
+            pods.append((meta.get("namespace", ""), pod))
+            hosts += int(any(pod.get(k) for k in ("hostNetwork", "hostPID", "hostIPC"))
+                         or any("hostPath" in v for v in pod.get("volumes") or []))
         for key in ("containers", "initContainers", "ephemeralContainers"):
             for container in pod.get(key) or []:
-                images.add(container["image"])
+                (tests if test else images).add(container["image"])
+    for ns, pod in pods:
+        name = pod.get("serviceAccountName")
+        if not name or name == "default" or pod.get("automountServiceAccountToken",
+                                                      (ns, name) not in disabled) is not False:
+            accounts += 1
+    require(images and images == expected, "active images differ from reviewed references")
     return dict(kinds=sorted(kinds), hooks=hooks, externalServices=external,
+                activeSchedules=schedules, hostAccess=hosts, unverifiedAccounts=accounts,
+                testImagesOutsideLock=len(tests - expected),
                 mutableImages=sum(not re.search("@sha256:[0-9a-f]{64}$", i) for i in images))
+
+
+def inspect(raw, chart):
+    import yaml
+    refs = {i["ref"] for i in chart["images"]}
+    # AIO currently hardcodes mutable image tags and a public-facing Service.
+    # Record exactly those unresolved references. This fixture cannot install.
+    if chart["name"] == "nextcloud-aio-helm-chart":
+        refs = {ref.split("@")[0] for ref in refs}
+    return inventory(yaml.safe_load_all(raw), refs)
 
 
 def inspect_chart(c, folder):
@@ -80,9 +113,10 @@ def inspect_chart(c, folder):
                 require(result.returncode == 0 and 0 < output.tell() <= 8 << 20, "render failed")
                 output.seek(0)
                 results.append(output.read())
-        report = inspect(results[0])
-        require(report == inspect(results[1]), "render inventory changed")
+        report = inspect(results[0], c)
+        require(report == inspect(results[1], c), "render inventory changed")
         report["repeatable"] = results[0] == results[1]
+        require(report["repeatable"], "variable render, check generated data")
         return report
 
 

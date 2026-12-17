@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "authentik",
   "requires": "Dedicated database and stable signing material",
-  "review": "Review cluster RBAC and prevent unapproved outpost writes. Verify both worker and server access with a separate recovery identity.",
+  "review": "Use an existing tokenless account without outpost management. Verify Secret sources, database access, worker operation and recovery.",
   "task": "Sign into a test application and verify recovery access, database and worker privileges.",
   "charts": [
     {
@@ -12,7 +12,24 @@
       "version": "2026.11.0",
       "source": "https://github.com/goauthentik/helm/releases/download/authentik-2026.11.0/authentik-2026.11.0.tgz",
       "archiveDigest": "sha256:7717d892931d6fa94026e5b175efdfed37c502a5edacd9854d503eb0326ef360",
-      "values": {},
+      "values": {
+        "serviceAccount": {
+          "create": false
+        },
+        "server": {
+          "serviceAccountName": "authentik-private",
+          "automountServiceAccountToken": false
+        },
+        "worker": {
+          "serviceAccountName": "authentik-private",
+          "automountServiceAccountToken": false
+        },
+        "global": {
+          "image": {
+            "tag": "2026.11.0@sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398"
+          }
+        }
+      },
       "images": [
         {
           "ref": "ghcr.io/goauthentik/server:2026.11.0@sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398",

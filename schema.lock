@@ -1,13 +1,13 @@
 {
   "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
   "kitSource": "https://github.com/zoom-jaredallen/cluster-desk",
-  "kitRevision": "cb134ac2654f63deb392114bf0ddcaac37581de8",
+  "kitRevision": "0be7e817de254d170b6906c52cf4bc2ddccdd65f",
   "kitPublished": false,
   "schemaDigest": "sha256:bf02611eb9d801e2dc4e241ab6858aad8d4424385ece4704547a5371de8b4855",
   "helm": "v3.19.0",
   "kubernetes": "1.34.0",
   "kitDigests": {
-    "darwin-arm64": "sha256:65c16510486bd9f072333663bf25904206c2183c5c1c184b82ec571c1ee1cf21",
-    "linux-amd64": "sha256:3a62feba0e6ca3410ff9c3a7647ecf3f2e00f70a426ab5a0bb63f9ce9c7006ed"
+    "darwin-arm64": "sha256:e96b7e42d89de1812b72aa9039dbcddd2fe2e9aef5c256f3d61e963b92dbcff5",
+    "linux-amd64": "sha256:b8d8fe67e8c6a1836c8c2021a92fdc4b1be37a636f563eee06eee1056d250f8d"
   }
 }

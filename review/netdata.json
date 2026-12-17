@@ -15,6 +15,15 @@
       "values": {
         "ingress": {
           "enabled": false
+        },
+        "image": {
+          "tag": "v2.13.0@sha256:2da5100232978bcae211f78e7fe33a7032d75333b5235412bfab743ed1e0c002"
+        },
+        "initContainersImage": {
+          "tag": "latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
+        },
+        "child": {
+          "hostNetwork": false
         }
       },
       "images": [

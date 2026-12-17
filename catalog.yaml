@@ -60,6 +60,14 @@
       "qualified": false,
       "expectedSimulation": "eligible",
       "expectedChecks": []
+    },
+    {
+      "id": "open-webui",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
     }
   ],
   "maintenance": "personal"

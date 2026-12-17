@@ -1,0 +1,110 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "web": "cluster"
+    },
+    "answers": {
+      "config": "settings"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:11514f0307d91032c6378534185f460d4ea0cec9a0eefee498c977596cbc5fa0",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "ghcr.io/open-webui/open-webui:0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "network/web/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/web/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/web/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/web/internal/TCP/80": {
+        "state": "satisfied"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 80,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "serviceaccounts",
+        "services",
+        "statefulsets.apps"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "StatefulSet",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "settings",
+          "mount": "/app/backend/data",
+          "readOnly": false
+        },
+        {
+          "input": "config",
+          "purpose": "settings",
+          "mount": "/tmp/app-data",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "ghcr.io/open-webui/open-webui:0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+      ],
+      "digest": "sha256:bc2671a08bdebf51406aebf90771a0fb33550ee934e4fca04b0f9d6c714c0cf4"
+    }
+  }
+}

@@ -1,0 +1,251 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "open-webui",
+    "version": "1.0.0",
+    "title": "Open WebUI",
+    "description": "Chat with models hosted on your network and keep conversations on a dedicated volume.",
+    "categories": [
+      "Productivity"
+    ],
+    "documentation": "https://docs.openwebui.com/deployment/kubernetes/",
+    "website": "https://openwebui.com/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://helm.openwebui.com",
+      "name": "open-webui",
+      "version": "19.0.0",
+      "archiveDigest": "sha256:7fcd078bb6bd4259725f866b8c2adbea4c3b06b0ef23681313f111b5555027dc"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "open-webui",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "settings",
+              "mount": "/app/backend/data",
+              "readOnly": false
+            },
+            {
+              "input": "config",
+              "purpose": "settings",
+              "mount": "/tmp/app-data",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "Open WebUI data",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "persistence",
+                  "existingClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [],
+            "fixedValues": {
+              "ollama": {
+                "enabled": false
+              },
+              "pipelines": {
+                "enabled": false
+              },
+              "tika": {
+                "enabled": false
+              },
+              "terminals": {
+                "enabled": false
+              },
+              "websocket": {
+                "enabled": false
+              },
+              "image": {
+                "tag": "0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+              },
+              "serviceAccount": {
+                "enable": true,
+                "automountServiceAccountToken": false
+              },
+              "enableOpenaiApi": false,
+              "openaiApiKey": "",
+              "openaiBaseApiUrl": "",
+              "extraEnvVars": [
+                {
+                  "name": "OFFLINE_MODE",
+                  "value": "true"
+                },
+                {
+                  "name": "HF_HUB_OFFLINE",
+                  "value": "1"
+                },
+                {
+                  "name": "ENABLE_VERSION_UPDATE_CHECK",
+                  "value": "false"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1500m",
+                  "memory": "3Gi",
+                  "ephemeral-storage": "4Gi"
+                },
+                "requests": {
+                  "cpu": "500m",
+                  "memory": "1Gi"
+                }
+              },
+              "copyAppData": {
+                "resources": {
+                  "limits": {
+                    "cpu": "250m",
+                    "memory": "256Mi"
+                  }
+                }
+              },
+              "readinessProbe": {
+                "httpGet": {
+                  "port": "http",
+                  "path": "/health"
+                },
+                "periodSeconds": 5,
+                "timeoutSeconds": 3,
+                "failureThreshold": 30
+              }
+            }
+          },
+          "credentials": [],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "web",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "http",
+                    "servicePort": 80,
+                    "targetPort": 8080,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "persistentvolumeclaims",
+              "services",
+              "statefulsets.apps"
+            ],
+            "installerResources": [
+              "serviceaccounts",
+              "services",
+              "statefulsets.apps"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "StatefulSet",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "web",
+                "type": "http",
+                "path": "/health"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config"
+            ],
+            "backupInputs": [
+              "config"
+            ]
+          },
+          "experience": {
+            "destinations": [
+              {
+                "id": "open",
+                "endpoint": "web",
+                "path": "/",
+                "audienceRole": "user"
+              }
+            ],
+            "onboarding": [
+              "Restrict initial access to the owner",
+              "Create the administrator account",
+              "Connect a private model endpoint"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "private-access",
+              "chat-recovery",
+              "restart"
+            ],
+            "exclusions": [
+              "external-access",
+              "bundled-models"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

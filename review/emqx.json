@@ -14,7 +14,11 @@
       "archiveDigest": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9",
       "values": {
         "persistence": {
-          "enabled": true
+          "enabled": true,
+          "existingClaim": "settings"
+        },
+        "image": {
+          "tag": "6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
         }
       },
       "images": [

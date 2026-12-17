@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-17",
+  "upstream": "https://docs.openwebui.com/deployment/kubernetes/",
+  "chartRelease": "2026-12-13",
+  "archive": "https://helm.openwebui.com/open-webui-19.0.0.tgz",
+  "registry": "https://ghcr.io/v2/open-webui/open-webui/manifests/0.14.0",
+  "license": "pending review",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Use an existing model endpoint and reopen a chat. Disable unqualified bundled services.",
+  "blocker": "Keep the unclaimed endpoint isolated. Verify the session key survives Pod replacement, approve a private model destination, test chat recovery and restore a fresh claim before enabling installation."
+}

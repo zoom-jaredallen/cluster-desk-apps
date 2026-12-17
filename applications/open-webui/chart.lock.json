@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:7fcd078bb6bd4259725f866b8c2adbea4c3b06b0ef23681313f111b5555027dc",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "ghcr.io/open-webui/open-webui:0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10",
+      "platforms": {
+        "amd64": "sha256:701dac4f0be2877a5a5907d65f0a04b68e4b9ad2238ab088c295af626df65af5",
+        "arm64": "sha256:266fc862fb22aaafd20f452f498d50a2069dfec962fac0fe2c558702ef7a9f27"
+      }
+    }
+  ]
+}

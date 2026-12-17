@@ -35,6 +35,12 @@
         "persistence": {
           "create": false,
           "claimName": "settings"
+        },
+        "image": {
+          "fullOverride": "docker.gitea.com/gitea:1.27.0-rootless@sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        },
+        "test": {
+          "enabled": false
         }
       },
       "images": [

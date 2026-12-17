@@ -63,6 +63,9 @@ def check(data, packages, verified=frozenset()):
             if name in packages:
                 lock = read(ROOT / "applications" / name / "chart.lock.json")
                 require(lock["archiveDigest"] == chart["archiveDigest"], "recheck candidate archive")
+                require(sorted(image["ref"] for image in lock["images"]) ==
+                        sorted(image["ref"] + "@" + image["indexDigest"] for image in chart["images"]),
+                        "candidate images differ from screened references")
             for link in [app["source"], *(i["source"] for i in chart["images"])]:
                 url = urlsplit(link)
                 require(url.scheme == "https" and url.hostname and not url.username and

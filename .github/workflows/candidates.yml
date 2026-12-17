@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: cb134ac2654f63deb392114bf0ddcaac37581de8
+          ref: 0be7e817de254d170b6906c52cf4bc2ddccdd65f
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
@@ -78,3 +78,7 @@ jobs:
           cp applications/victoria-metrics-single/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/victoria-metrics-single/"
           curl -fsSL --proto '=https' https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-metrics-single-0.53.0/victoria-metrics-single-0.53.0.tgz -o "$RUNNER_TEMP/victoria-metrics-single/chart.tgz"
           "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/victoria-metrics-single" "$RUNNER_TEMP/victoria-metrics-single-simulation.json"
+          mkdir "$RUNNER_TEMP/open-webui"
+          cp applications/open-webui/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/open-webui/"
+          curl -fsSL --proto '=https' https://helm.openwebui.com/open-webui-19.0.0.tgz -o "$RUNNER_TEMP/open-webui/chart.tgz"
+          "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/open-webui" "$RUNNER_TEMP/open-webui-simulation.json"

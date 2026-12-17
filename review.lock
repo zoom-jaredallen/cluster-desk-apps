@@ -2,125 +2,148 @@
   "authelia": {
     "charts": {
       "authelia": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
           "ConfigMap",
-          "DaemonSet",
-          "Secret",
+          "Deployment",
           "Service"
         ],
-        "mutableImages": 1,
-        "repeatable": false
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:3b378e28b1a2b8e68680009ba9c0d2603c97095fc1c4ee616972a0885b73f0c5"
+    "digest": "sha256:720e6759ab7dff16c62fd5e639498bee8d010b9ecb7ba0e06521c78ff9ea918d"
   },
   "authentik": {
     "charts": {
       "authentik": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
-          "ClusterRole",
-          "ClusterRoleBinding",
           "Deployment",
-          "Role",
-          "RoleBinding",
           "Secret",
-          "Service",
-          "ServiceAccount"
+          "Service"
         ],
-        "mutableImages": 1,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:6a1a00601f15ac53c0e75850a08df0efeb81faa25107b2e8d1f6bb3ac1fc543d"
+    "digest": "sha256:6776d8bda9a13508c9034bfd7ca1b5e827bfe190ccb6cad4699cee102f2ba3c4"
   },
   "beszel": {
     "charts": {
       "beszel-agent": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 1,
+        "hostAccess": 0,
         "kinds": [
           "DaemonSet",
           "Pod",
           "Service",
           "ServiceAccount"
         ],
-        "mutableImages": 2,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 1,
+        "unverifiedAccounts": 0
       },
       "beszel-hub": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 1,
+        "hostAccess": 0,
         "kinds": [
           "Deployment",
           "Pod",
           "Service"
         ],
-        "mutableImages": 2,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 1,
+        "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:566f88c8916163caa683d4ca0fbba287c01ff47478fb1e9e4603988be90a39af"
+    "digest": "sha256:e247bfd1e121a0a0ef8d7830376dba1f65e2932433120778f726ce917f69a56b"
   },
   "emqx": {
     "charts": {
       "emqx-enterprise": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
           "ConfigMap",
           "Service",
           "ServiceAccount",
           "StatefulSet"
         ],
-        "mutableImages": 1,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:f4b21528f2535cf65cfe17326254b11a6069f3ca0ff534ad92c363255ceb8369"
+    "digest": "sha256:8c5b6daf04fc470910411b72ce926ca9921b9af6c06f6851bcb46ead0233eb53"
   },
   "gitea": {
     "charts": {
       "gitea": {
+        "activeSchedules": 0,
         "externalServices": 0,
-        "hooks": 1,
+        "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
           "Deployment",
-          "Pod",
           "Secret",
           "Service",
           "ServiceAccount"
         ],
-        "mutableImages": 2,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:4d3c5eeedfb0653bc143e0257072081ce5208f24a80bd6c014c4e2e7a7005271"
+    "digest": "sha256:4e0fe3506341ccf824417c2979fb8b59bfc89e55088a01608d37784cf5c574c5"
   },
   "immich": {
     "charts": {
       "immich": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
           "Deployment",
           "Service",
           "ServiceAccount"
         ],
-        "mutableImages": 2,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:87f1e3fd417c249ecfbb8e76ab2fabfbc07162d6bbb41c70c9b2f12f6ff66f27"
+    "digest": "sha256:1982fed89f6da00256e7b254a4bd62a25237a73792a33a172085e395d14735ae"
   },
   "netdata": {
     "charts": {
       "netdata": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 3,
         "kinds": [
           "ClusterRole",
           "ClusterRoleBinding",
@@ -131,63 +154,61 @@
           "Service",
           "ServiceAccount"
         ],
-        "mutableImages": 2,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 3
       }
     },
-    "digest": "sha256:c529741e7541950169315324e1859c021c70a55b5ec60c279444bc76e2763363"
+    "digest": "sha256:fe8f13459569b9a51763e72df11a52c974ea09e64820cb2f861e0dbb14df653c"
   },
   "nextcloud-aio": {
     "charts": {
       "nextcloud-aio-helm-chart": {
+        "activeSchedules": 0,
         "externalServices": 1,
         "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
           "Deployment",
+          "Namespace",
           "PersistentVolumeClaim",
           "Service"
         ],
         "mutableImages": 6,
-        "repeatable": true
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 5
       }
     },
-    "digest": "sha256:ba5e16b439048b207e10fb81b3fc72684661bed116009736811626d579c8d11c"
-  },
-  "open-webui": {
-    "charts": {
-      "open-webui": {
-        "externalServices": 0,
-        "hooks": 0,
-        "kinds": [
-          "Service",
-          "ServiceAccount",
-          "StatefulSet"
-        ],
-        "mutableImages": 1,
-        "repeatable": true
-      }
-    },
-    "digest": "sha256:6193df799566310f98d700870cb5a84a14fd0d4e9a64249c90778fc8e0c782f6"
+    "digest": "sha256:60c1aa5edb7bd760679456eafbbc898c3ccc3cbde1dff0a1d6f1396144ebe611"
   },
   "renovate": {
     "charts": {
       "renovate": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
-          "CronJob"
+          "CronJob",
+          "ServiceAccount"
         ],
-        "mutableImages": 1,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:0321c9a265af6f312a94c2f4b6d3235dbd0ca47bbaee1439059e0bd3a425f9de"
+    "digest": "sha256:226fb5e5f3fc14aaa2a3dc053fcaec8dafbfa8d101f05caeee73e9fbd1811e50"
   },
   "rustfs": {
     "charts": {
       "rustfs": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 1,
+        "hostAccess": 0,
         "kinds": [
           "ConfigMap",
           "Deployment",
@@ -196,17 +217,21 @@
           "Service",
           "ServiceAccount"
         ],
-        "mutableImages": 2,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:96d6d1dd4307d00f62f6656d00160ef978a195dac1c95fc6496c69ee5bfa9d55"
+    "digest": "sha256:de83795c9e87966810ccef4d1390dcaae722f6b5f82c3984d1584594cd711853"
   },
   "seaweedfs": {
     "charts": {
       "seaweedfs": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 3,
         "kinds": [
           "ClusterRole",
           "ClusterRoleBinding",
@@ -215,17 +240,21 @@
           "ServiceAccount",
           "StatefulSet"
         ],
-        "mutableImages": 1,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:9654c75fd229a1431659f005f852d9e0bf16be1950c36cd358b284819389583d"
+    "digest": "sha256:eabf1bd9088c48e3af0946397728da17f9c612a0cbdc720a1b2f1d5c4dddd56b"
   },
   "valkey": {
     "charts": {
       "valkey": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 1,
+        "hostAccess": 0,
         "kinds": [
           "ConfigMap",
           "Deployment",
@@ -233,26 +262,32 @@
           "Service",
           "ServiceAccount"
         ],
-        "mutableImages": 1,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:c80410ddd3d4a3566e1d43e13530642fd0798034eeccbb0dadfcdc33e3a1788c"
+    "digest": "sha256:2ae965ff17a9b4eb0e8b21017482263800d4a7bef0f4221e0114f715f7e4c7ec"
   },
   "zigbee2mqtt": {
     "charts": {
       "zigbee2mqtt": {
+        "activeSchedules": 0,
         "externalServices": 0,
         "hooks": 0,
+        "hostAccess": 0,
         "kinds": [
           "ConfigMap",
           "Service",
           "StatefulSet"
         ],
-        "mutableImages": 2,
-        "repeatable": true
+        "mutableImages": 0,
+        "repeatable": true,
+        "testImagesOutsideLock": 0,
+        "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:41933f21e25258e7b58ccfd15a8aaf158075c1f7a08a6b68a021200cb97666a1"
+    "digest": "sha256:2a4804e4cdb723ae1dcaf32f7d1402d62aca88ae04b29c0c9a32cedcecb6cae6"
   }
 }

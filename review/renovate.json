@@ -15,6 +15,17 @@
       "values": {
         "renovate": {
           "existingConfigFile": "renovate-config"
+        },
+        "image": {
+          "tag": "45.35.1@sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+        },
+        "serviceAccount": {
+          "create": true,
+          "automountServiceAccountToken": false
+        },
+        "automountServiceAccountToken": false,
+        "cronjob": {
+          "suspend": true
         }
       },
       "images": [

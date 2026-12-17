@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "nextcloud-aio",
   "requires": "Dedicated hostname, data volumes and coordinated backup",
-  "review": "Resolve the external Service before admission. Verify all component pins, private credentials and independent restore into a fresh namespace.",
+  "review": "The Apache Service always requests LoadBalancer. Chart components render mutable tags. Require a verified private route and immutable images before deployment.",
   "task": "Sync a file between clients. Test TLS and load balancer conflicts, coordinated recovery and all image pins.",
   "charts": [
     {
@@ -12,7 +12,9 @@
       "version": "15.2.0",
       "source": "https://github.com/nextcloud/all-in-one/releases/download/helm-chart-15.2.0/nextcloud-aio-helm-chart-15.2.0.tgz",
       "archiveDigest": "sha256:c8a5def61e0886c683d38aeb9e6d2d97cbe5053208a0a985220c50d11dc851a3",
-      "values": {},
+      "values": {
+        "NAMESPACE": "fixture"
+      },
       "images": [
         {
           "ref": "ghcr.io/nextcloud-releases/aio-alpine:20261202_125732@sha256:3ef70b7ce7b94cc5ff6e62c22bf00cd28994989210a57a20f99b4cac791c1e8d",

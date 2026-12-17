@@ -77,7 +77,8 @@ def bundle(item, schema, kit=None, links=False):
         url = evidence[key]
         parsed = urlsplit(url)
         require(parsed.scheme == "https" and parsed.hostname in
-                {"github.com", "ghcr.io", "hub.docker.com", "docs.seerr.dev"} and not parsed.username
+                {"github.com", "ghcr.io", "hub.docker.com", "docs.seerr.dev",
+                 "docs.openwebui.com", "helm.openwebui.com"} and not parsed.username
                 and not parsed.query and not parsed.fragment and not parsed.port,
                 "unapproved evidence link")
         if links and key != "registry" and parsed.hostname != "ghcr.io":

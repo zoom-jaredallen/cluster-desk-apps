@@ -12,7 +12,16 @@
       "version": "4.58.0",
       "source": "https://seaweedfs.github.io/seaweedfs/helm/seaweedfs-4.58.0.tgz",
       "archiveDigest": "sha256:4a6791b0a6b2e269a68d3b6504665aed77de51673f1b5cf71c881339f3b5d33b",
-      "values": {},
+      "values": {
+        "image": {
+          "tag": "4.58@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168"
+        },
+        "global": {
+          "seaweedfs": {
+            "automountServiceAccountToken": false
+          }
+        }
+      },
       "images": [
         {
           "ref": "chrislusf/seaweedfs:4.58@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168",

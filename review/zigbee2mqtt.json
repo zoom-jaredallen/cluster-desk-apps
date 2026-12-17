@@ -15,6 +15,12 @@
       "values": {
         "service": {
           "type": "ClusterIP"
+        },
+        "image": {
+          "tag": "2.14.4@sha256:c8148d9f81561af71078b4d74515911748366c32ca6e8a722923b6d2e53ec76a"
+        },
+        "secretesMigratorContainer": {
+          "tag": "4.45.1@sha256:2c100efaca06e95ffe452cfe9bfc0048b493f0f3a072d5fe06f828c638d9462b"
         }
       },
       "images": [

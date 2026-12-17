@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "authelia",
   "requires": "Dedicated session, storage and signing secrets",
-  "review": "Replace generated secrets with approved references. Reject varying output and verify route bypass and recovery rules in isolation.",
+  "review": "Provision and rotate the referenced Secret separately. Verify token isolation, route bypass and account recovery.",
   "task": "Protect one test route and recover an administrator account without a lockout.",
   "charts": [
     {
@@ -15,6 +15,17 @@
       "values": {
         "ingress": {
           "enabled": false
+        },
+        "image": {
+          "tag": "4.39.24@sha256:8f428b06bb07bb978c10477527634f19ef3b049c9c87321fda14e24d8fc4c535"
+        },
+        "secret": {
+          "existingSecret": "authelia-credentials",
+          "disabled": true
+        },
+        "pod": {
+          "kind": "Deployment",
+          "replicas": 1
         }
       },
       "images": [
