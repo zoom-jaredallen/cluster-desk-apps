@@ -3,8 +3,8 @@
   "id": "gitea",
   "state": "blocked",
   "namespace": "gitea",
-  "requires": "Existing settings volume and administrator Secret",
-  "review": "Review bundled dependencies and generated Secrets. Restrict Git SSH and use a separate HTTPS route.",
+  "requires": "Settings claim, admin Secret and a mounted TLS key pair for the approved host",
+  "review": "Replace the loopback test hostname with the reviewed target and certificate. Verify the generated scripts, disable SSH, check that no SSH listener is reachable and restore the repository onto a new volume.",
   "task": "Push and clone over HTTPS. Test a single-instance SQLite profile with HA dependencies disabled.",
   "charts": [
     {
@@ -23,6 +23,20 @@
           "config": {
             "database": {
               "DB_TYPE": "sqlite3"
+            },
+            "server": {
+              "PROTOCOL": "https",
+              "ROOT_URL": "https://localhost:3000/",
+              "CERT_FILE": "/etc/git-tls/tls.crt",
+              "KEY_FILE": "/etc/git-tls/tls.key",
+              "DISABLE_SSH": true,
+              "START_SSH_SERVER": false
+            },
+            "service": {
+              "DISABLE_REGISTRATION": true
+            },
+            "actions": {
+              "ENABLED": false
             }
           },
           "admin": {
@@ -41,6 +55,43 @@
         },
         "test": {
           "enabled": false
+        },
+        "resources": {
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          }
+        },
+        "extraVolumes": [
+          {
+            "name": "certificate",
+            "secret": {
+              "secretName": "gitea-tls"
+            }
+          }
+        ],
+        "extraVolumeMounts": [
+          {
+            "name": "certificate",
+            "mountPath": "/etc/git-tls",
+            "readOnly": true
+          }
+        ],
+        "initContainers": {
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          }
         }
       },
       "images": [

@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "valkey",
   "requires": "ACL Secret and existing settings volume",
-  "review": "Review ConfigMap ownership and authenticated TCP readiness. Prove ACL restrictions and recovery with a fresh data claim.",
+  "review": "Verify the mounted ACL Secret, append-only persistence, both ConfigMaps and the test hook. Allow only GET and SET under desk:* plus PING. Restore onto a separate claim.",
   "task": "Set and retrieve a key privately. Explain cache and persistent modes.",
   "charts": [
     {
@@ -18,7 +18,7 @@
           "usersExistingSecret": "credentials",
           "aclUsers": {
             "default": {
-              "permissions": "~* &* +get +set +ping",
+              "permissions": "~desk:* +get +set +ping",
               "passwordKey": "default"
             }
           }
@@ -29,7 +29,28 @@
         },
         "image": {
           "tag": "9.2.2@sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
-        }
+        },
+        "resources": {
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          }
+        },
+        "initResources": {
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "limits": {
+            "cpu": "1",
+            "memory": "512Mi"
+          }
+        },
+        "extraConfig": "appendonly yes\nappendfsync everysec"
       },
       "images": [
         {

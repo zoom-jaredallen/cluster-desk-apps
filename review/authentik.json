@@ -18,11 +18,31 @@
         },
         "server": {
           "serviceAccountName": "authentik-private",
-          "automountServiceAccountToken": false
+          "automountServiceAccountToken": false,
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          }
         },
         "worker": {
           "serviceAccountName": "authentik-private",
-          "automountServiceAccountToken": false
+          "automountServiceAccountToken": false,
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          }
         },
         "global": {
           "image": {

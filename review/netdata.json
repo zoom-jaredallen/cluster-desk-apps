@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "netdata",
   "requires": "Isolated monitoring node and explicit data retention",
-  "review": "Resolve floating helper images and host access. Require an independently reviewed DaemonSet, RBAC, storage and egress profile.",
+  "review": "Review privileges and host mounts of parent and child, the cluster role and retention. The Kubernetes state collector is disabled for this node-focused check.",
   "task": "Observe a test node, review host access and pin the floating helper image.",
   "charts": [
     {
@@ -23,7 +23,32 @@
           "tag": "latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc"
         },
         "child": {
-          "hostNetwork": false
+          "hostNetwork": false,
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          }
+        },
+        "parent": {
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          }
+        },
+        "k8sState": {
+          "enabled": false
         }
       },
       "images": [

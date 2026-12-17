@@ -92,3 +92,59 @@ class SchemaAccess(unittest.TestCase):
                     b'{"$ref":"local.json"}', b'{"$ref":"file:///fixture"}',
                     b'{"$ref":"https://example.org","$ref":"#/local"}', b'{"$ref":true}']:
             self.assertFalse(local_schema(raw))
+
+
+class RuntimeBindings(unittest.TestCase):
+    def test_external_inputs_differ_from_chart_owned_resources(self):
+        from review import inventory
+        pod = {"serviceAccountName": "worker", "volumes": [
+            {"name": "media", "persistentVolumeClaim": {"claimName": "library"}},
+            {"name": "files", "secret": {"secretName": "credentials"}},
+            {"name": "cache", "persistentVolumeClaim": {"claimName": "cache"}},
+            {"name": "settings", "configMap": {"name": "config"}}],
+            "containers": [{"image": "worker:1", "envFrom": [{"secretRef": {"name": "inline"}}]}],
+            "initContainers": [{"image": "worker:1", "env": [
+                {"name": "key", "valueFrom": {"secretKeyRef": {"name": "setup", "key": "private"}}}]}]}
+        work = {"kind": "StatefulSet", "metadata": {}, "spec": {"template": {"spec": pod},
+                "volumeClaimTemplates": [{"metadata": {"name": "db"}}]}}
+        docs = [work, {"kind": "Secret", "metadata": {"name": "inline"}, "data": {"token": "sensitive"}},
+                {"kind": "PersistentVolumeClaim", "metadata": {"name": "cache"}},
+                {"kind": "Service", "metadata": {"name": "private"},
+                 "spec": {"ports": [{"port": 53, "protocol": "UDP"}, {"port": 8080}]}}]
+        facts = inventory(docs, {"worker:1"})
+        self.assertEqual(facts["externalInputs"], ["ConfigMap/config", "PersistentVolumeClaim/library",
+                                                   "Secret/credentials", "Secret/setup", "ServiceAccount/worker"])
+        self.assertEqual(facts["createdClaims"], 2)
+        self.assertEqual(facts["createdSecrets"], 1)
+        self.assertEqual(facts["servicePorts"], ["TCP/8080", "UDP/53"])
+        self.assertNotIn("sensitive", str(facts))
+        self.assertNotIn("token", str(facts))
+
+
+class ProfileRequirements(unittest.TestCase):
+    def test_review_refresh_cannot_waive_the_data_boundary(self):
+        from review import profile_check
+        lock = read(ROOT / "review.lock")
+        for app in ("valkey", "rustfs", "gitea", "renovate", "emqx", "seaweedfs"):
+            chart = next(iter(lock[app]["charts"]))
+            facts = lock[app]["charts"][chart]
+            profile_check(chart, facts)
+            for field, value in (("activeSchedules", 1), ("externalServices", 1),
+                                 ("mutableImages", 1), ("hostAccess", 1),
+                                 ("createdClaims", 4), ("createdSecrets", 5)):
+                with self.subTest(app=app, field=field), self.assertRaises(ValueError):
+                    profile_check(chart, {**facts, field: value})
+            if app != "seaweedfs":
+                with self.assertRaises(ValueError):
+                    profile_check(chart, {**facts, "externalInputs": []})
+        with self.assertRaises(ValueError):
+            profile_check("valkey", {"blocked": "schema-not-self-contained"})
+
+    def test_schema_references_classified_before_helm(self):
+        from review import schema_report
+        self.assertEqual(schema_report(b'{"$ref":"#/definitions/x"}'), set())
+        self.assertEqual(schema_report(b'{"$ref":"https://example.org/schema#/a","a":{"$ref":"https://example.org/schema#/b"}}'),
+                         {"https://example.org/schema#/a", "https://example.org/schema#/b"})
+        for raw in [b'{"$ref":true}', b'{"$ref":"foo","$ref":"#"}']:
+            with self.assertRaises(ValueError):
+                schema_report(raw)

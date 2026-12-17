@@ -3,8 +3,8 @@
   "id": "emqx",
   "state": "blocked",
   "namespace": "emqx",
-  "requires": "Single broker license and database storage",
-  "review": "Review generated configuration and each listening port. Verify retained messages and access control with two synthetic clients.",
+  "requires": "Single broker license, existing settings claim and pre-created tokenless emqx-private account",
+  "review": "Verify the external account UID and automount policy, generated configuration, all broker and dashboard ports, access control and retained messages.",
   "task": "Exchange authenticated MQTT messages. Review single-node licensing, TCP exposure and persistence.",
   "charts": [
     {
@@ -19,6 +19,20 @@
         },
         "image": {
           "tag": "6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+        },
+        "resources": {
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          }
+        },
+        "serviceAccount": {
+          "create": false,
+          "name": "emqx-private"
         }
       },
       "images": [

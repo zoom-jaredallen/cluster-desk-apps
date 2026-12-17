@@ -40,11 +40,41 @@ def validate(app, item):
                     and all(HEX.fullmatch(v) for v in pair.values()), "image platform mismatch")
 
 
+def pod_inputs(pod):
+    """Collect input names only. Never copy literal values, data or Secret keys."""
+    def refs(source):
+        for field, kind in (("secretRef", "Secret"), ("secretKeyRef", "Secret"),
+                            ("configMapRef", "ConfigMap"), ("configMapKeyRef", "ConfigMap")):
+            if source.get(field):
+                yield kind + "/" + source[field]["name"]
+
+    if pod.get("serviceAccountName"):
+        yield "ServiceAccount/" + pod["serviceAccountName"]
+    for ref in pod.get("imagePullSecrets") or []:
+        yield "Secret/" + ref["name"]
+    for volume in pod.get("volumes") or []:
+        for field, key, kind in (("secret", "secretName", "Secret"), ("configMap", "name", "ConfigMap"),
+                                 ("persistentVolumeClaim", "claimName", "PersistentVolumeClaim")):
+            if volume.get(field):
+                yield kind + "/" + volume[field][key]
+        for entry in (volume.get("projected") or {}).get("sources") or []:
+            for field, kind in (("secret", "Secret"), ("configMap", "ConfigMap")):
+                if entry.get(field):
+                    yield kind + "/" + entry[field]["name"]
+    for key in ("containers", "initContainers", "ephemeralContainers"):
+        for container in pod.get(key) or []:
+            for entry in container.get("env") or []:
+                yield from refs(entry.get("valueFrom") or {})
+            for entry in container.get("envFrom") or []:
+                yield from refs(entry)
+
+
 def inventory(objects, expected):
     """Compare exact active images. Report standalone Helm test Pods separately."""
     kinds, images, tests = set(), set(), set()
     external = hooks = hosts = accounts = schedules = 0
-    disabled = set()
+    disabled, owned, inputs, ports = set(), set(), set(), set()
+    claims = secrets = 0
     pods = []
     for obj in objects:
         if not obj:
@@ -55,8 +85,17 @@ def inventory(objects, expected):
         annotations = meta.get("annotations") or {}
         hooks += int("helm.sh/hook" in annotations)
         if kind == "ServiceAccount" and obj.get("automountServiceAccountToken") is False:
-            disabled.add((meta.get("namespace", ""), meta["name"]))
+            disabled.add((meta.get("namespace") or "fixture", meta["name"]))
         spec = obj.get("spec") or {}
+        # Helm uses the release namespace when metadata.namespace is omitted.
+        namespace = meta.get("namespace") or "fixture"
+        if meta.get("name") and not annotations.get("helm.sh/hook"):
+            owned.add((namespace, kind + "/" + meta["name"]))
+        claims += int(kind == "PersistentVolumeClaim") + len(spec.get("volumeClaimTemplates") or [])
+        secrets += int(kind == "Secret")
+        if kind == "Service":
+            for port in spec.get("ports") or []:
+                ports.add(f"{port.get('protocol', 'TCP')}/{port['port']}")
         external += int(kind == "Service" and (spec.get("type", "ClusterIP") != "ClusterIP"
                         or bool(spec.get("externalIPs")) or bool(spec.get("externalName"))))
         if kind == "CronJob":
@@ -67,7 +106,8 @@ def inventory(objects, expected):
             continue
         test = kind == "Pod" and annotations.get("helm.sh/hook") in ("test", "test-success")
         if not test:
-            pods.append((meta.get("namespace", ""), pod))
+            inputs.update((namespace, ref) for ref in pod_inputs(pod))
+            pods.append((namespace, pod))
             hosts += int(any(pod.get(k) for k in ("hostNetwork", "hostPID", "hostIPC"))
                          or any("hostPath" in v for v in pod.get("volumes") or []))
         for key in ("containers", "initContainers", "ephemeralContainers"):
@@ -80,6 +120,8 @@ def inventory(objects, expected):
             accounts += 1
     require(images and images == expected, "active images differ from reviewed references")
     return dict(kinds=sorted(kinds), hooks=hooks, externalServices=external,
+                externalInputs=sorted({ref for _, ref in inputs - owned}),
+                createdClaims=claims, createdSecrets=secrets, servicePorts=sorted(ports),
                 activeSchedules=schedules, hostAccess=hosts, unverifiedAccounts=accounts,
                 testImagesOutsideLock=len(tests - expected),
                 mutableImages=sum(not re.search("@sha256:[0-9a-f]{64}$", i) for i in images))
@@ -95,45 +137,98 @@ def inspect(raw, chart):
     return inventory(yaml.safe_load_all(raw), refs)
 
 
-def local_schema(raw):
-    """Helm may dereference remote URLs even with a local archive."""
-    def local(value):
+def schema_report(raw):
+    """Inspect schema references locally. Do not resolve a chart-provided URL."""
+    external = set()
+
+    def visit(value):
         if isinstance(value, list):
-            return all(local(child) for child in value)
-        if isinstance(value, dict):
+            for child in value:
+                visit(child)
+        elif isinstance(value, dict):
             for key, child in value.items():
                 if key in ("$ref", "$dynamicRef", "$recursiveRef"):
-                    if not isinstance(child, str) or not child.startswith("#"):
-                        return False
-                if not local(child):
-                    return False
-        return True
+                    require(isinstance(child, str) and child, "invalid schema reference")
+                    if not child.startswith("#"):
+                        external.add(child)
+                visit(child)
 
+    doc = json.loads(raw, object_pairs_hook=unique)
+    require(isinstance(doc, dict), "invalid schema")
+    visit(doc)
+    return external
+
+
+def local_schema(raw):
     try:
-        doc = json.loads(raw, object_pairs_hook=unique)
-        return isinstance(doc, dict) and local(doc)
+        return not schema_report(raw)
     except (ValueError, RecursionError):
         return False
 
 
-def self_contained(archive):
+def schema_block(archive):
     total = 0
+    refs = set()
     with tarfile.open(archive, "r|gz") as chart:
         for n, member in enumerate(chart):
             total += member.size
             require(n < 4096 and total <= 32 << 20 and member.isfile(), "unsupported chart member")
             if member.name.split("/")[-1] == "values.schema.json":
-                if member.size > 1048576 or not local_schema(chart.extractfile(member).read()):
-                    return False
-    return True
+                require(member.size <= 1048576, "oversized chart schema")
+                refs.update(schema_report(chart.extractfile(member).read()))
+    if refs:
+        # Retain counts and a digest, never publish arbitrary URL text from a chart.
+        return {"blocked": "schema-not-self-contained", "references": len(refs),
+                "documents": len({r.partition("#")[0] for r in refs}),
+                "referenceDigest": digest(encode(sorted(refs)))}
+
+
+# Minimum observable bindings. A lock refresh cannot make an ignored Helm
+# value count as a mounted credential or silently turn an existing PVC into
+# storage owned by the release.
+REQUIRED_INPUTS = {
+    "authentik": {"ServiceAccount/authentik-private"},
+    "beszel-agent": {"Secret/beszel-agent"},
+    "beszel-hub": {"PersistentVolumeClaim/settings"},
+    "emqx-enterprise": {"PersistentVolumeClaim/settings", "ServiceAccount/emqx-private"},
+    "gitea": {"PersistentVolumeClaim/settings", "Secret/admin", "Secret/gitea-tls"},
+    "renovate": {"Secret/renovate-config"},
+    "rustfs": {"PersistentVolumeClaim/logs", "PersistentVolumeClaim/settings", "Secret/rustfs"},
+    "valkey": {"PersistentVolumeClaim/settings", "Secret/credentials"},
+}
+
+
+def profile_check(chart, facts):
+    if "blocked" in facts:
+        require(chart in {"immich", "authelia"} and facts["blocked"] == "schema-not-self-contained"
+                and facts.get("references", 0) >= facts.get("documents", 0) > 0
+                and HEX.fullmatch(facts.get("referenceDigest", "")), "unexpected unresolved schema")
+        return
+    require(REQUIRED_INPUTS.get(chart, set()) <= set(facts["externalInputs"]),
+            f"{chart} omitted a reviewed runtime input")
+    # The exceptions document existing blockers. They never authorize installation.
+    aio = chart == "nextcloud-aio-helm-chart"
+    limits = {"externalServices": int(aio), "mutableImages": 6 if aio else 0, "activeSchedules": 0,
+              "hostAccess": 2 if chart == "netdata" else 0,
+              "createdSecrets": {"authentik": 1, "gitea": 3}.get(chart, 0),
+              "createdClaims": {"netdata": 2, "seaweedfs": 3, "zigbee2mqtt": 1,
+                                "nextcloud-aio-helm-chart": 7}.get(chart, 0)}
+    for field, ceiling in limits.items():
+        require(0 <= facts[field] <= ceiling, f"{chart} exceeds the reviewed {field} limit")
+    if chart in {"seaweedfs", "zigbee2mqtt"}:
+        require(facts["createdClaims"] == limits["createdClaims"], "missing persistent storage")
+    if chart == "seaweedfs":
+        require(not {"ClusterRole", "ClusterRoleBinding"}.intersection(facts["kinds"]),
+                "unexpected cluster access")
 
 
 def inspect_chart(c, folder):
     archive = folder / (c["name"] + ".tgz")
     require(not archive.is_symlink() and archive.is_file() and archive.stat().st_size <= 8 << 20
             and digest(archive.read_bytes()) == c["archiveDigest"], "review archive mismatch")
-    if not self_contained(archive):
-        return {"blocked": "schema-not-self-contained"}
+    block = schema_block(archive)
+    if block:
+        return block
     with tempfile.TemporaryDirectory() as tmp:
         env = {"PATH": os.environ["PATH"], "HOME": tmp, "KUBECONFIG": os.devnull,
                "HELM_PLUGINS": tmp + "/empty"}
@@ -175,6 +270,7 @@ def review(folder=None, refresh=False):
         for c in item["charts"]:
             key = c["name"]
             row["charts"][key] = (inspect_chart(c, folder) if folder else previous[name]["charts"][key])
+            profile_check(key, row["charts"][key])
         current[name] = row
     if refresh:
         require(folder is not None, "refresh needs local archives")

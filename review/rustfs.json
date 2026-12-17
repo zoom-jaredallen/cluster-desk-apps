@@ -3,8 +3,8 @@
   "id": "rustfs",
   "state": "blocked",
   "namespace": "rustfs",
-  "requires": "Existing object storage Secret and a dedicated data volume",
-  "review": "Verify single-node PVC retention, private console and S3 endpoints. Check initialization and test hooks independently.",
+  "requires": "Existing object storage Secret and separate data and log claims",
+  "review": "Console disabled. Check that the second Service port is unreachable, validate the Secret reference and both claims, and independently verify the initializer and test hook.",
   "task": "Retrieve a test object by checksum. Pin the helper, disable public ingress and explain single-node risk.",
   "charts": [
     {
@@ -21,7 +21,11 @@
         },
         "mode": {
           "standalone": {
-            "enabled": true
+            "enabled": true,
+            "existingClaim": {
+              "dataClaim": "settings",
+              "logsClaim": "logs"
+            }
           },
           "distributed": {
             "enabled": false
@@ -38,6 +42,21 @@
         },
         "serviceAccount": {
           "automount": false
+        },
+        "resources": {
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          }
+        },
+        "config": {
+          "rustfs": {
+            "console_enable": "false"
+          }
         }
       },
       "images": [

@@ -2,7 +2,10 @@
   "authelia": {
     "charts": {
       "authelia": {
-        "blocked": "schema-not-self-contained"
+        "blocked": "schema-not-self-contained",
+        "documents": 1,
+        "referenceDigest": "sha256:3e1f0f1bc81435b23650d2df7907e19db5e5bd4505fa11f79ff0afb72c1efab9",
+        "references": 5
       }
     },
     "digest": "sha256:acd8a9f3c4e52e6adad371efa337bf88e4bc1fdb088a13b3a47e9f5c8683f9d8"
@@ -11,6 +14,11 @@
     "charts": {
       "authentik": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 1,
+        "externalInputs": [
+          "ServiceAccount/authentik-private"
+        ],
         "externalServices": 0,
         "hooks": 0,
         "hostAccess": 0,
@@ -21,16 +29,25 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/443",
+          "TCP/80"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:6776d8bda9a13508c9034bfd7ca1b5e827bfe190ccb6cad4699cee102f2ba3c4"
+    "digest": "sha256:94a460d6677697a3ae15f993b23c94eda1e10cd6024646bca2430a06f2f0febb"
   },
   "beszel": {
     "charts": {
       "beszel-agent": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "Secret/beszel-agent"
+        ],
         "externalServices": 0,
         "hooks": 1,
         "hostAccess": 0,
@@ -42,11 +59,19 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/45876"
+        ],
         "testImagesOutsideLock": 1,
         "unverifiedAccounts": 0
       },
       "beszel-hub": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "PersistentVolumeClaim/settings"
+        ],
         "externalServices": 0,
         "hooks": 1,
         "hostAccess": 0,
@@ -57,37 +82,60 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/8090"
+        ],
         "testImagesOutsideLock": 1,
         "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:e247bfd1e121a0a0ef8d7830376dba1f65e2932433120778f726ce917f69a56b"
+    "digest": "sha256:81844b9715d8ac7330f857ddc7ca930da541dc7dea7942c7873ee2348f6e4cbb"
   },
   "emqx": {
     "charts": {
       "emqx-enterprise": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "PersistentVolumeClaim/settings",
+          "ServiceAccount/emqx-private"
+        ],
         "externalServices": 0,
         "hooks": 0,
         "hostAccess": 0,
         "kinds": [
           "ConfigMap",
           "Service",
-          "ServiceAccount",
           "StatefulSet"
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/18083",
+          "TCP/1883",
+          "TCP/4370",
+          "TCP/8083",
+          "TCP/8084",
+          "TCP/8883"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:8c5b6daf04fc470910411b72ce926ca9921b9af6c06f6851bcb46ead0233eb53"
+    "digest": "sha256:a9eded26d494a0aeb447d2c20f08caa49ac47e3aa2f97596d41f90f843dfb21e"
   },
   "gitea": {
     "charts": {
       "gitea": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 3,
+        "externalInputs": [
+          "PersistentVolumeClaim/settings",
+          "Secret/admin",
+          "Secret/gitea-tls"
+        ],
         "externalServices": 0,
         "hooks": 0,
         "hostAccess": 0,
@@ -99,16 +147,23 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/22",
+          "TCP/3000"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:4e0fe3506341ccf824417c2979fb8b59bfc89e55088a01608d37784cf5c574c5"
+    "digest": "sha256:6b6ef8ea21f29c1de9431028ad768d76b328c5b516c940e9527185030b98e0cb"
   },
   "immich": {
     "charts": {
       "immich": {
-        "blocked": "schema-not-self-contained"
+        "blocked": "schema-not-self-contained",
+        "documents": 1,
+        "referenceDigest": "sha256:98cfc1ee08243d79c2f0b2d3752b42fea1671b41b233c9e4a73cab9f26114d16",
+        "references": 1
       }
     },
     "digest": "sha256:c66f6fc60d80e3b950519b9fc52ba887052d020c38319fb875f600a6aecb3c24"
@@ -117,9 +172,15 @@
     "charts": {
       "netdata": {
         "activeSchedules": 0,
+        "createdClaims": 2,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "Secret/netdata-conf-child",
+          "Secret/netdata-conf-parent"
+        ],
         "externalServices": 0,
         "hooks": 0,
-        "hostAccess": 3,
+        "hostAccess": 2,
         "kinds": [
           "ClusterRole",
           "ClusterRoleBinding",
@@ -132,16 +193,22 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/19999"
+        ],
         "testImagesOutsideLock": 0,
-        "unverifiedAccounts": 3
+        "unverifiedAccounts": 2
       }
     },
-    "digest": "sha256:fe8f13459569b9a51763e72df11a52c974ea09e64820cb2f861e0dbb14df653c"
+    "digest": "sha256:b89d8fa8973b06d9d1664290bf7b242c0329d50252f4a2dbda0b2b8d07a88f7b"
   },
   "nextcloud-aio": {
     "charts": {
       "nextcloud-aio-helm-chart": {
         "activeSchedules": 0,
+        "createdClaims": 7,
+        "createdSecrets": 0,
+        "externalInputs": [],
         "externalServices": 1,
         "hooks": 0,
         "hostAccess": 0,
@@ -153,6 +220,15 @@
         ],
         "mutableImages": 6,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/443",
+          "TCP/5432",
+          "TCP/6379",
+          "TCP/7867",
+          "TCP/9000",
+          "TCP/9001",
+          "UDP/443"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 5
       }
@@ -163,6 +239,11 @@
     "charts": {
       "renovate": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "Secret/renovate-config"
+        ],
         "externalServices": 0,
         "hooks": 0,
         "hostAccess": 0,
@@ -172,45 +253,59 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:226fb5e5f3fc14aaa2a3dc053fcaec8dafbfa8d101f05caeee73e9fbd1811e50"
+    "digest": "sha256:070273cc8fc6f75e85d092c59c476162029f4e8bff6409c633851dd7a09faa7e"
   },
   "rustfs": {
     "charts": {
       "rustfs": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "PersistentVolumeClaim/logs",
+          "PersistentVolumeClaim/settings",
+          "Secret/rustfs"
+        ],
         "externalServices": 0,
         "hooks": 1,
         "hostAccess": 0,
         "kinds": [
           "ConfigMap",
           "Deployment",
-          "PersistentVolumeClaim",
           "Pod",
           "Service",
           "ServiceAccount"
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/9000",
+          "TCP/9001"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:de83795c9e87966810ccef4d1390dcaae722f6b5f82c3984d1584594cd711853"
+    "digest": "sha256:e191d6e6a5301a07b8ac1cc4a282a50348adaed1b64a117adf633e3f82b4d1d2"
   },
   "seaweedfs": {
     "charts": {
       "seaweedfs": {
         "activeSchedules": 0,
+        "createdClaims": 3,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "ConfigMap/test-seaweedfs-db-init-config"
+        ],
         "externalServices": 0,
         "hooks": 0,
-        "hostAccess": 3,
+        "hostAccess": 0,
         "kinds": [
-          "ClusterRole",
-          "ClusterRoleBinding",
           "ConfigMap",
           "Service",
           "ServiceAccount",
@@ -218,16 +313,31 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/18080",
+          "TCP/18888",
+          "TCP/19333",
+          "TCP/8080",
+          "TCP/8888",
+          "TCP/9327",
+          "TCP/9333"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:eabf1bd9088c48e3af0946397728da17f9c612a0cbdc720a1b2f1d5c4dddd56b"
+    "digest": "sha256:8a5cb795d6538d82d7bcfbdf0decbb32e5b120fc73352b736c5178cf137af11b"
   },
   "valkey": {
     "charts": {
       "valkey": {
         "activeSchedules": 0,
+        "createdClaims": 0,
+        "createdSecrets": 0,
+        "externalInputs": [
+          "PersistentVolumeClaim/settings",
+          "Secret/credentials"
+        ],
         "externalServices": 0,
         "hooks": 1,
         "hostAccess": 0,
@@ -240,16 +350,22 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/6379"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:2ae965ff17a9b4eb0e8b21017482263800d4a7bef0f4221e0114f715f7e4c7ec"
+    "digest": "sha256:1320252c0194d298698df284a0b3cb873e42b73b5665da131cca5c244fe53ab4"
   },
   "zigbee2mqtt": {
     "charts": {
       "zigbee2mqtt": {
         "activeSchedules": 0,
+        "createdClaims": 1,
+        "createdSecrets": 0,
+        "externalInputs": [],
         "externalServices": 0,
         "hooks": 0,
         "hostAccess": 0,
@@ -260,10 +376,13 @@
         ],
         "mutableImages": 0,
         "repeatable": true,
+        "servicePorts": [
+          "TCP/8080"
+        ],
         "testImagesOutsideLock": 0,
         "unverifiedAccounts": 1
       }
     },
-    "digest": "sha256:2a4804e4cdb723ae1dcaf32f7d1402d62aca88ae04b29c0c9a32cedcecb6cae6"
+    "digest": "sha256:35e53f9cd08ea2fdf4cd6433a92142b9351df25460ead29a3c87b879480dc386"
   }
 }

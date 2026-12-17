@@ -3,8 +3,8 @@
   "id": "seaweedfs",
   "state": "blocked",
   "namespace": "seaweedfs",
-  "requires": "Separate storage paths and documented replica topology",
-  "review": "Restrict discovery rights and verify filer, volume and master ownership. Exercise partial failure and restore before enabling writes.",
+  "requires": "Three persistent claim templates and a reviewed storage class",
+  "review": "Verify the master, volume and filer claim identities and retention together. Test recovery without access to the node filesystem.",
   "task": "Recover a stored file by checksum and review topology and permissions.",
   "charts": [
     {
@@ -18,7 +18,67 @@
         },
         "global": {
           "seaweedfs": {
-            "automountServiceAccountToken": false
+            "automountServiceAccountToken": false,
+            "createClusterRole": false
+          }
+        },
+        "master": {
+          "data": {
+            "type": "persistentVolumeClaim",
+            "size": "2Gi"
+          },
+          "logs": {
+            "type": "emptyDir"
+          },
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          },
+          "volumeSizeLimitMB": 1024
+        },
+        "filer": {
+          "data": {
+            "type": "persistentVolumeClaim",
+            "size": "2Gi"
+          },
+          "logs": {
+            "type": "emptyDir"
+          },
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
+          }
+        },
+        "volume": {
+          "dataDirs": [
+            {
+              "name": "data1",
+              "type": "persistentVolumeClaim",
+              "size": "10Gi",
+              "maxVolumes": 1
+            }
+          ],
+          "resources": {
+            "requests": {
+              "cpu": "100m",
+              "memory": "128Mi"
+            },
+            "limits": {
+              "cpu": "1",
+              "memory": "1Gi"
+            }
           }
         }
       },

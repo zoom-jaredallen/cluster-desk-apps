@@ -4,7 +4,7 @@
   "state": "blocked",
   "namespace": "renovate",
   "requires": "Existing restricted configuration Secret and disposable repository",
-  "review": "Inspect the CronJob schedule, job history, egress and token scope. Enforce dry run and verify zero repository writes.",
+  "review": "Review the mounted configuration and restricted token. Require a disposable repository, restricted egress and an independent check for zero writes before enabling the schedule.",
   "task": "Run a scheduled dry run against a fixture repository with limited credentials.",
   "charts": [
     {
@@ -14,7 +14,7 @@
       "archiveDigest": "sha256:4a21d811b12a7a0a4fec2a66910c8ff79ac74330db467b5dc07918402de52198",
       "values": {
         "renovate": {
-          "existingConfigFile": "renovate-config"
+          "existingConfigFile": "/etc/renovate/config.json"
         },
         "image": {
           "tag": "45.35.1@sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
@@ -25,7 +25,45 @@
         },
         "automountServiceAccountToken": false,
         "cronjob": {
-          "suspend": true
+          "suspend": true,
+          "concurrencyPolicy": "Forbid",
+          "activeDeadlineSeconds": 300,
+          "jobBackoffLimit": 0
+        },
+        "resources": {
+          "requests": {
+            "cpu": "100m",
+            "memory": "128Mi"
+          },
+          "limits": {
+            "cpu": "1",
+            "memory": "1Gi"
+          }
+        },
+        "extraVolumes": [
+          {
+            "name": "configuration",
+            "secret": {
+              "secretName": "renovate-config",
+              "items": [
+                {
+                  "key": "config.json",
+                  "path": "config.json"
+                }
+              ]
+            }
+          }
+        ],
+        "extraVolumeMounts": [
+          {
+            "name": "configuration",
+            "mountPath": "/etc/renovate",
+            "readOnly": true
+          }
+        ],
+        "env": {
+          "RENOVATE_DRY_RUN": "full",
+          "RENOVATE_AUTODISCOVER": "false"
         }
       },
       "images": [

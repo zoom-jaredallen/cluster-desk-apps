@@ -1,7 +1,7 @@
 {
   "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
   "kitSource": "https://github.com/zoom-jaredallen/cluster-desk",
-  "kitRevision": "246e8607fc5f475480d9f53663d256edc6e8b34b",
+  "kitRevision": "1c0d138406735eb9dd9c7a38ff779f803b9283a0",
   "kitPublished": false,
   "schemaDigest": "sha256:bf02611eb9d801e2dc4e241ab6858aad8d4424385ece4704547a5371de8b4855",
   "helm": "v3.19.0",
