@@ -73,6 +73,13 @@ def pod_inputs(pod):
                 yield from refs(entry)
 
 
+def elevated_container(container):
+    security = container.get("securityContext") or {}
+    added = (security.get("capabilities") or {}).get("add") or []
+    return bool(security.get("privileged")) or any(
+        cap.upper().removeprefix("CAP_") in {"ALL", "SYS_ADMIN"} for cap in added)
+
+
 def inventory(objects, expected):
     """Compare exact active images. Report standalone Helm test Pods separately."""
     kinds, images, tests = set(), set(), set()
@@ -112,7 +119,10 @@ def inventory(objects, expected):
         if not test:
             inputs.update((namespace, ref) for ref in pod_inputs(pod))
             pods.append((namespace, pod))
-            hosts += int(any(pod.get(k) for k in ("hostNetwork", "hostPID", "hostIPC"))
+            elevated = any(elevated_container(c)
+                           for key in ("containers", "initContainers", "ephemeralContainers")
+                           for c in pod.get(key) or [])
+            hosts += int(elevated or any(pod.get(k) for k in ("hostNetwork", "hostPID", "hostIPC"))
                          or any("hostPath" in v for v in pod.get("volumes") or []))
         for key in ("containers", "initContainers", "ephemeralContainers"):
             for container in pod.get(key) or []:

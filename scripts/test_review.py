@@ -67,6 +67,16 @@ class RenderInventory(unittest.TestCase):
         with self.assertRaises(ValueError):
             inventory([work, hook], {ref})
 
+    def test_privileged_containers_and_host_capabilities_require_review(self):
+        from review import inventory
+        for field in ("containers", "initContainers", "ephemeralContainers"):
+            for context in ({"privileged": True}, {"capabilities": {"add": ["SYS_ADMIN"]}},
+                            {"capabilities": {"add": ["ALL"]}}):
+                spec = {field: [{"image": "app", "securityContext": context}]}
+                obj = {"kind": "Pod", "metadata": {}, "spec": spec}
+                with self.subTest(field=field, context=context):
+                    self.assertEqual(inventory([obj], {"app"})["hostAccess"], 1)
+
     def test_host_access_and_cron_are_reported(self):
         from review import inventory
         spec = {"containers": [{"image": "job:v1"}], "hostNetwork": True,
@@ -205,9 +215,15 @@ class DatabaseDefaults(unittest.TestCase):
             {"kind": "Secret", "metadata": {"name": "test-postgresql"},
              "stringData": {"password": "synthetic"}},
             {"kind": "Secret", "metadata": {"name": "test-authentik"},
-             "stringData": {"AUTHENTIK_POSTGRESQL__HOST": "test-postgresql",
+             "stringData": {"AUTHENTIK_WEB__BASE_URL": "http://localhost:9000",
+                            "AUTHENTIK_POSTGRESQL__HOST": "test-postgresql",
                             "AUTHENTIK_POSTGRESQL__PASSWORD": "synthetic"}}]
         check_postgres(objects)
+        for url in ("", "https://other.invalid"):
+            altered = deepcopy(objects)
+            altered[-1]["stringData"]["AUTHENTIK_WEB__BASE_URL"] = url
+            with self.subTest(url=url), self.assertRaises(ValueError):
+                check_postgres(altered)
         for field in ("HOST", "PASSWORD"):
             altered = deepcopy(objects)
             altered[-1]["stringData"]["AUTHENTIK_POSTGRESQL__" + field] = "mismatch"

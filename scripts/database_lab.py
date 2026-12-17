@@ -24,6 +24,8 @@ def check_postgres(objects):
             return ref["stringData"][key]
         return base64.b64decode(ref["data"][key], validate=True).decode()
 
+    require(value("test-authentik", "AUTHENTIK_WEB__BASE_URL") == "http://localhost:9000",
+            "missing or unexpected lab base URL")
     host = value("test-authentik", "AUTHENTIK_POSTGRESQL__HOST")
     password = value("test-authentik", "AUTHENTIK_POSTGRESQL__PASSWORD")
     require(host == "test-postgresql" and host in services, "database host mismatch")
@@ -48,7 +50,8 @@ def compare(folder, metadata):
     # Supply synthetic inputs through stdin for this render only. Never install them.
     password = secrets.token_hex(24)
     chart["values"].update(
-        authentik={"secret_key": secrets.token_hex(32), "postgresql": {"password": password}},
+        authentik={"secret_key": secrets.token_hex(32), "postgresql": {"password": password},
+                   "web": {"base_url": "http://localhost:9000"}},
         postgresql={"enabled": True, "image": {"digest": pin},
                     "auth": {"password": password, "postgresPassword": secrets.token_hex(24)}})
     facts = inspect_chart(chart, folder, check_postgres)

@@ -41,7 +41,7 @@ Start with the upstream chart and its smallest supported persistent layout. Keep
 
 For a single Gitea instance, the SQLite profile stores its database on the existing data volume and explicitly disables the four PostgreSQL and Valkey subcharts. The upstream defaults enable PostgreSQL HA and a Valkey cluster. For authentik, the pinned 2026.11.0 chart includes PostgreSQL with `enabled: false`. The [upstream deployment guide](https://docs.goauthentik.io/install-config/install/kubernetes/) reserves the bundled database for demonstrations and tests. A separate lab comparison enables it with the chart's PostgreSQL version pinned by digest. The production review still requires a managed database.
 
-Run `python3 -B scripts/database_lab.py --archives "$DIRECTORY" --metadata "$METADATA"` with the two pinned review archives and the index, manifests and configurations named by [postgres-lab.lock](postgres-lab.lock). As with the other render checks, run offline. Omitting `--metadata` skips the additional registry verification. The comparison generates synthetic credentials in memory, renders twice, checks the generated database host and password wiring, and verifies the claim size. It does not install either chart or count a qualification.
+Run `python3 -B scripts/database_lab.py --archives "$DIRECTORY" --metadata "$METADATA"` with the two pinned review archives and the index, manifests and configurations named by [postgres-lab.lock](postgres-lab.lock). As with the other render checks, run offline. Omitting `--metadata` skips the additional registry verification. The comparison supplies a loopback base URL for the isolated authentik test, generates synthetic credentials in memory, renders twice, checks the generated database host and password wiring, and verifies the claim size. It does not install either chart or count a qualification.
 
 ## Blocked applications
 
@@ -57,6 +57,10 @@ The lock distinguishes chart-created claims and Secrets from external Pod refere
 | SeaweedFS and Netdata | Three SeaweedFS claim templates replace host paths and the chart no longer creates cluster RBAC. Netdata still exposes host mounts and requires separate privilege review. |
 | Zigbee2MQTT and Beszel | Validate a new settings claim and separate hub and agent bindings. Inspect actual device and network access before use. |
 | authentik, Authelia and Immich | Check server and worker resources independently. Authelia and Immich still stop at the schema boundary. |
+
+The network-only Zigbee2MQTT fixture removes privileged mode, disables privilege escalation and drops Linux capabilities for the app and migration helper. The render checker counts privileged containers and requests for SYS_ADMIN or ALL as host access, including in initialization containers. Pairing, persistent migration and a dedicated account remain open. No physical coordinator was connected.
+
+An isolated authentik trial showed that a successful first startup was insufficient. Without a base URL the server could fail on restart. The lab check now requires the chart to render the loopback URL in the application Secret. A deployed profile needs the actual verified URL, durable signing material and a tested recovery path.
 
 A project leaves review only when a candidate directory replaces it and all catalog checks pass. Moving to the candidate channel still requires separate evidence for release qualification.
 
