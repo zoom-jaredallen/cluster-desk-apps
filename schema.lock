@@ -7,7 +7,7 @@
   "helm": "v3.19.0",
   "kubernetes": "1.34.0",
   "kitDigests": {
-    "darwin-arm64": "sha256:2a9776c246c1b842826455389a9e697c3e8bb69c558db1047fd43693fd19eb80",
-    "linux-amd64": "sha256:d15edd2de63fdfd341b572cbb95b28cee16f4fdca07403411443a46e2aac42b8"
+    "darwin-arm64": "sha256:65c16510486bd9f072333663bf25904206c2183c5c1c184b82ec571c1ee1cf21",
+    "linux-amd64": "sha256:3a62feba0e6ca3410ff9c3a7647ecf3f2e00f70a426ab5a0bb63f9ce9c7006ed"
   }
 }
