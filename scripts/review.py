@@ -25,6 +25,10 @@ def validate(app, item):
                 and all(c[k] == src[k] for k in ("name", "archiveDigest", "version"))
                 and re.fullmatch("[a-z0-9-]+", c["name"]) and isinstance(c["values"], dict),
                 "review chart mismatch")
+        if name == "gitea":
+            require(all(c["values"].get(child, {}).get("enabled") is False
+                        for child in ("postgresql", "postgresql-ha", "valkey", "valkey-cluster")),
+                    "SQLite review requires four explicitly disabled dependencies")
         if "oci" in src:
             oci = src["oci"]
             require(c["source"] == oci["repository"] + "@" + oci["manifest"], "OCI drift")
@@ -244,7 +248,7 @@ def profile_check(chart, facts):
                 "unexpected cluster access")
 
 
-def inspect_chart(c, folder):
+def inspect_chart(c, folder, check_objects=None):
     archive = folder / (c["name"] + ".tgz")
     require(not archive.is_symlink() and archive.is_file() and archive.stat().st_size <= 8 << 20
             and digest(archive.read_bytes()) == c["archiveDigest"], "review archive mismatch")
@@ -270,6 +274,9 @@ def inspect_chart(c, folder):
         require(report == inspect(results[1], c), "render inventory changed")
         report["repeatable"] = results[0] == results[1]
         require(report["repeatable"], "variable render, check generated data")
+        if check_objects:
+            import yaml
+            check_objects(list(yaml.safe_load_all(results[0])))
         return report
 
 

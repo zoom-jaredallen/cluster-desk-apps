@@ -1,6 +1,6 @@
 # Cluster Desk application candidates
 
-Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The eleven fixtures use synthetic references. Never deploy a source bundle.
+Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The twelve fixtures use synthetic references. Never deploy a source bundle.
 
 | Application | Private review scope | What still needs proof |
 | --- | --- | --- |
@@ -15,6 +15,7 @@ Review-only recipes for Kubernetes home labs. **No stable packages or installati
 | [Valkey](applications/valkey/README.md) | Private authenticated TCP, append-only log, restricted key prefix | Credential rotation and independent recovery evidence |
 | [RustFS](applications/rustfs/README.md) | Signed S3 requests, dedicated data and log volumes | Recheck console isolation, rotation and recovery |
 | [Renovate](applications/renovate/README.md) | Suspended schedule and an existing configuration Secret | Scheduled dry run with limited repository credentials and independent zero-write verification |
+| [EMQX](applications/emqx/README.md) | Single MQTT broker, two private Services, dedicated account and separate dashboard and MQTT Secrets | Credential rotation, access isolation and independent storage restore |
 
 ## Screening and native checks
 
@@ -34,20 +35,27 @@ Run `python3 -B scripts/images.py --metadata /path/to/metadata` with independent
 
 The checker verifies parent and child digests, descriptor sizes, media types, CPU variants and the platform recorded inside each configuration. It rejects missing or ambiguous platforms. A successful check establishes metadata consistency only. Verify image selection in the rendered chart and run the installed workload on each architecture independently. In particular, the Nextcloud AIO chart still renders mutable references.
 
+## Choosing a home-lab default
+
+Start with the upstream chart and its smallest supported persistent layout. Keep credentials private, pin reviewed images, and explain changes to storage, exposure or permissions. Leave the other settings at their chart defaults. Do not make users configure database internals to install an application. Keep alternate database choices in advanced Helm values when the resulting profile has been tested. Switching databases on an existing installation requires a separate migration and recovery review.
+
+For a single Gitea instance, the SQLite profile stores its database on the existing data volume and explicitly disables the four PostgreSQL and Valkey subcharts. The upstream defaults enable PostgreSQL HA and a Valkey cluster. For authentik, the pinned 2026.11.0 chart includes PostgreSQL with `enabled: false`. The [upstream deployment guide](https://docs.goauthentik.io/install-config/install/kubernetes/) reserves the bundled database for demonstrations and tests. A separate lab comparison enables it with the chart's PostgreSQL version pinned by digest. The production review still requires a managed database.
+
+Run `python3 -B scripts/database_lab.py --archives "$DIRECTORY" --metadata "$METADATA"` with the two pinned review archives and the index, manifests and configurations named by [postgres-lab.lock](postgres-lab.lock). As with the other render checks, run offline. Omitting `--metadata` skips the additional registry verification. The comparison generates synthetic credentials in memory, renders twice, checks the generated database host and password wiring, and verifies the claim size. It does not install either chart or count a qualification.
+
 ## Blocked applications
 
-[Review inputs](review/) cover the other 10 projects and 11 component charts. Each records the upstream archive, exact image index and Linux platform digests, synthetic values, prerequisites and acceptance task. The values exercise the chart for review. They can produce Secrets, external Services, privileged roles or workloads with mutable image references. Never install these inputs. They are excluded from candidate packaging and qualification.
+[Review inputs](review/) cover the other nine projects and ten component charts. Each records the upstream archive, exact image index and Linux platform digests, synthetic values, prerequisites and acceptance task. The values exercise the chart for review. They can produce Secrets, external Services, privileged roles or workloads with mutable image references. Never install these inputs. They are excluded from candidate packaging and qualification.
 
-Run `python3 scripts/review.py` to verify coverage, component identities and input hashes. For a fresh comparison, place each independently verified archive under `<chart-name>.tgz` in a local directory. In an isolated, unprivileged environment with no network or credentials, Helm 3.19.0 and PyYAML 6, run `python3 scripts/review.py --archives "$DIRECTORY"`. The command checks schema references before Helm runs. It renders self-contained charts twice and compares aggregate results to [review.lock](review.lock). It keeps rendered values and generated secrets out of the repository. Nine charts reproduce offline. Authelia and Immich depend on remote JSON Schema definitions. Require self-contained upstream archives before accepting these two renders. Authelia uses a pre-existing Secret reference and authentik disables managed outposts. The checker compares exact active container references with the review inventory, including initializers. Nine projects have image pins in their review settings. Seven of those projects independently reproduced all active images offline. Nextcloud AIO hardcodes an external Service and still uses six mutable images. Standalone Helm test Pods are reported separately and are outside these runtime checks. A clean report does not establish that referenced credentials exist or that an application is safe to install.
+Run `python3 scripts/review.py` to verify coverage, component identities and input hashes. For a fresh comparison, place each independently verified archive under `<chart-name>.tgz` in a local directory. In an isolated, unprivileged environment with no network or credentials, Helm 3.19.0 and PyYAML 6, run `python3 scripts/review.py --archives "$DIRECTORY"`. The command checks schema references before Helm runs. It renders self-contained charts twice and compares aggregate results to [review.lock](review.lock). It keeps rendered values and generated secrets out of the repository. Eight charts reproduce offline. Authelia and Immich depend on remote JSON Schema definitions. Require self-contained upstream archives before accepting these two renders. Authelia uses a pre-existing Secret reference and authentik disables managed outposts. The checker compares exact active container references with the review inventory, including initializers. Eight projects have image pins in their review settings. Six of those projects independently reproduced all active images offline. Nextcloud AIO hardcodes an external Service and still uses six mutable images. Standalone Helm test Pods are reported separately and are outside these runtime checks. A clean report does not establish that referenced credentials exist or that an application is safe to install.
 
 The lock distinguishes chart-created claims and Secrets from external Pod references. It lists Service ports and references by name without recording Secret keys or values. An optional reference may still appear. A port in a Service does not prove a process listens. The checker rejects a refresh that omits a required mount or exceeds the reviewed limits. The schema blockers include the count and digest of external references. Nothing fetches those references during review.
 
 | Area | What the review exercises |
 | --- | --- |
-| Gitea | SQLite, rootless containers, an existing admin Secret and a separate TLS mount. The loopback hostname is for a fixture. Check both exposed ports. |
+| Gitea | SQLite on one existing volume, rootless containers, an existing admin Secret and a separate TLS mount. The loopback hostname is for a fixture. Check both exposed ports. |
 | SeaweedFS and Netdata | Three SeaweedFS claim templates replace host paths and the chart no longer creates cluster RBAC. Netdata still exposes host mounts and requires separate privilege review. |
 | Zigbee2MQTT and Beszel | Validate a new settings claim and separate hub and agent bindings. Inspect actual device and network access before use. |
-| EMQX | Remove the chart password from the ConfigMap and require an external dashboard Secret. Check its single key, tokenless account and dashboard login before testing MQTT authentication separately. Omitting WebSocket Service ports does not disable broker listeners. |
 | authentik, Authelia and Immich | Check server and worker resources independently. Authelia and Immich still stop at the schema boundary. |
 
 A project leaves review only when a candidate directory replaces it and all catalog checks pass. Moving to the candidate channel still requires separate evidence for release qualification.

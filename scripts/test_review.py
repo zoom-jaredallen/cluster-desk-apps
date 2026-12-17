@@ -6,6 +6,16 @@ from review import validate
 
 
 class BlockedInputs(unittest.TestCase):
+    def test_gitea_disables_every_database_and_cache_dependency(self):
+        app = next(row for row in read(ROOT / "screening.json")["applications"]
+                   if row["id"] == "gitea")
+        for child in ("postgresql", "postgresql-ha", "valkey", "valkey-cluster"):
+            for value in (None, True, "false"):
+                item = read(ROOT / "review/gitea.json")
+                item["charts"][0]["values"][child]["enabled"] = value
+                with self.subTest(child=child, value=value), self.assertRaises(ValueError):
+                    validate(app, item)
+
     def test_component_and_platform_drift(self):
         app = next(row for row in read(ROOT / "screening.json")["applications"]
                    if row["id"] == "beszel")
@@ -125,7 +135,7 @@ class ProfileRequirements(unittest.TestCase):
     def test_review_refresh_cannot_waive_the_data_boundary(self):
         from review import profile_check
         lock = read(ROOT / "review.lock")
-        for app in ("gitea", "emqx", "seaweedfs"):
+        for app in ("gitea", "seaweedfs"):
             chart = next(iter(lock[app]["charts"]))
             facts = lock[app]["charts"][chart]
             profile_check(chart, facts)
@@ -184,7 +194,47 @@ class RetainedInputs(unittest.TestCase):
                 self.assertIn("appendonly yes", fixed["extraConfig"])
 
 
+class DatabaseDefaults(unittest.TestCase):
+    def test_bundled_database_wiring(self):
+        from database_lab import check_postgres
+        objects = [
+            {"kind": "StatefulSet", "spec": {"volumeClaimTemplates": [
+                {"spec": {"resources": {"requests": {"storage": "8Gi"}}}}]}},
+            {"kind": "Service", "metadata": {"name": "test-postgresql"},
+             "spec": {"ports": [{"port": 5432}]}},
+            {"kind": "Secret", "metadata": {"name": "test-postgresql"},
+             "stringData": {"password": "synthetic"}},
+            {"kind": "Secret", "metadata": {"name": "test-authentik"},
+             "stringData": {"AUTHENTIK_POSTGRESQL__HOST": "test-postgresql",
+                            "AUTHENTIK_POSTGRESQL__PASSWORD": "synthetic"}}]
+        check_postgres(objects)
+        for field in ("HOST", "PASSWORD"):
+            altered = deepcopy(objects)
+            altered[-1]["stringData"]["AUTHENTIK_POSTGRESQL__" + field] = "mismatch"
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                check_postgres(altered)
+
+
 class BrokerConfiguration(unittest.TestCase):
+    def test_retained_broker_inputs(self):
+        base = ROOT / "applications/emqx"
+        profile, = read(base / "template.yaml")["spec"]["deployment"]["profiles"]
+        values = profile["configuration"]["fixedValues"]
+        self.assertEqual(profile["permissions"]["existingServiceAccount"], "emqx-private")
+        self.assertEqual(values["serviceAccount"], {"name": "emqx-private", "create": False})
+        self.assertEqual(values["emqxConfig"]["EMQX_DASHBOARD__DEFAULT_PASSWORD"], "")
+        self.assertEqual(values["emqxConfig"]["EMQX_AUTHENTICATION__1__BOOTSTRAP_FILE"],
+                         "/etc/broker/users.csv")
+        self.assertEqual([e["service"] for e in profile["networking"]["endpoints"]],
+                         ["emqx", "emqx-headless"])
+        self.assertEqual([c["requiredKeys"] for c in profile["credentials"]],
+                         [["EMQX_DASHBOARD__DEFAULT_PASSWORD", "EMQX_NODE__COOKIE"], ["users.csv"]])
+        self.assertTrue(all(c["retainOnUninstall"] for c in profile["credentials"]))
+        self.assertTrue(values["extraVolumeMounts"][0]["readOnly"])
+        self.assertNotIn("envFromSecret", values)
+        self.assertNotIn("secretName", values["extraVolumes"][0]["secret"])
+
+
     def test_dashboard_password_only_from_required_secret(self):
         from review import broker_config
         password = "EMQX_DASHBOARD__DEFAULT_PASSWORD"

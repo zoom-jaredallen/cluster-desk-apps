@@ -92,6 +92,14 @@
       "qualified": false,
       "expectedSimulation": "eligible",
       "expectedChecks": []
+    },
+    {
+      "id": "emqx",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
     }
   ],
   "maintenance": "personal"

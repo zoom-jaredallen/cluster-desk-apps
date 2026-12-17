@@ -1,0 +1,206 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "broker": "cluster",
+      "discovery": "cluster"
+    },
+    "answers": {
+      "config": "settings",
+      "dashboard": "emqx-dashboard",
+      "users": "emqx-users"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:693b3566026fdbefc150454d9cc7aa1fb35e8494a74a28bca55cbcf8356e4f69",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "emqx/emqx-enterprise:6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "binding/dashboard/emqx-dashboard": {
+        "state": "satisfied",
+        "identity": "uid-dashboard"
+      },
+      "binding/users/emqx-users": {
+        "state": "satisfied",
+        "identity": "uid-users"
+      },
+      "binding/service-account/emqx-private": {
+        "state": "satisfied",
+        "identity": "uid-service-account"
+      },
+      "combined-exposure": {
+        "state": "satisfied"
+      },
+      "network/broker/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/broker/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/broker/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/broker/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/broker/internal/TCP/1883": {
+        "state": "satisfied"
+      },
+      "network/broker/internal/TCP/8883": {
+        "state": "satisfied"
+      },
+      "network/broker/internal/TCP/18083": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/TCP/1883": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/TCP/8883": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/TCP/18083": {
+        "state": "satisfied"
+      },
+      "network/discovery/internal/TCP/4370": {
+        "state": "satisfied"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "broker",
+          "transport": "TCP",
+          "port": 1883,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        },
+        {
+          "endpoint": "broker",
+          "transport": "TCP",
+          "port": 8883,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        },
+        {
+          "endpoint": "broker",
+          "transport": "TCP",
+          "port": 18083,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        },
+        {
+          "endpoint": "discovery",
+          "transport": "TCP",
+          "port": 1883,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        },
+        {
+          "endpoint": "discovery",
+          "transport": "TCP",
+          "port": 8883,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        },
+        {
+          "endpoint": "discovery",
+          "transport": "TCP",
+          "port": 18083,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        },
+        {
+          "endpoint": "discovery",
+          "transport": "TCP",
+          "port": 4370,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "configmaps",
+        "services",
+        "statefulsets.apps"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "StatefulSet",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "data",
+          "mount": "/opt/emqx/data",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "emqx/emqx-enterprise:6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+      ],
+      "digest": "sha256:15d125bdc647cfadad4c594240e7cadc309bb1ba28185790b2d0c5fcd3d346d2"
+    }
+  }
+}

@@ -1,0 +1,313 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "emqx",
+    "version": "1.0.0",
+    "title": "EMQX",
+    "description": "Exchange MQTT messages between home devices on a trusted network. A single broker stores retained messages on a dedicated volume.",
+    "categories": [
+      "Home automation"
+    ],
+    "documentation": "https://docs.emqx.com/en/emqx/latest/get-started/deploy/kubernetes/chart.html",
+    "website": "https://www.emqx.com/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://repos.emqx.io/charts",
+      "name": "emqx-enterprise",
+      "version": "6.3.3",
+      "archiveDigest": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "emqx",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "data",
+              "mount": "/opt/emqx/data",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "EMQX data",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "persistence",
+                  "existingClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [],
+            "fixedValues": {
+              "emqxConfig": {
+                "EMQX_DASHBOARD__DEFAULT_PASSWORD": "",
+                "EMQX_CLUSTER__DISCOVERY_STRATEGY": "manual",
+                "EMQX_AUTHENTICATION__1__MECHANISM": "password_based",
+                "EMQX_AUTHENTICATION__1__BACKEND": "built_in_database",
+                "EMQX_AUTHENTICATION__1__USER_ID_TYPE": "username",
+                "EMQX_AUTHENTICATION__1__BOOTSTRAP_FILE": "/etc/broker/users.csv",
+                "EMQX_AUTHENTICATION__1__BOOTSTRAP_TYPE": "plain",
+                "EMQX_RETAINER__BACKEND__STORAGE_TYPE": "disc",
+                "EMQX_LISTENERS__SSL__DEFAULT__ENABLE": "false",
+                "EMQX_LISTENERS__WS__DEFAULT__ENABLE": "false",
+                "EMQX_LISTENERS__WSS__DEFAULT__ENABLE": "false"
+              },
+              "service": {
+                "wsEnabled": false
+              },
+              "persistence": {
+                "enabled": true
+              },
+              "image": {
+                "tag": "6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                }
+              },
+              "serviceAccount": {
+                "create": false,
+                "name": "emqx-private"
+              },
+              "extraVolumes": [
+                {
+                  "name": "mqtt-bootstrap",
+                  "secret": {}
+                }
+              ],
+              "extraVolumeMounts": [
+                {
+                  "name": "mqtt-bootstrap",
+                  "readOnly": true,
+                  "mountPath": "/etc/broker"
+                }
+              ],
+              "fullnameOverride": "emqx"
+            }
+          },
+          "credentials": [
+            {
+              "id": "dashboard",
+              "purpose": "Dashboard password and node cookie",
+              "sources": [
+                "existingSecret"
+              ],
+              "requiredKeys": [
+                "EMQX_DASHBOARD__DEFAULT_PASSWORD",
+                "EMQX_NODE__COOKIE"
+              ],
+              "secretNamePath": [
+                "envFromSecret"
+              ],
+              "retainOnUninstall": true,
+              "rotation": "Rotate the dashboard login in EMQX and approve the new credentials."
+            },
+            {
+              "id": "users",
+              "purpose": "MQTT bootstrap users",
+              "sources": [
+                "existingSecret"
+              ],
+              "requiredKeys": [
+                "users.csv"
+              ],
+              "secretNamePath": [
+                "extraVolumes",
+                "0",
+                "secret",
+                "secretName"
+              ],
+              "retainOnUninstall": true,
+              "rotation": "Rotate existing users inside the broker. Initial import only."
+            }
+          ],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "broker",
+                "applicationProtocol": "mqtt",
+                "ports": [
+                  {
+                    "servicePortName": "mqtt",
+                    "servicePort": 1883,
+                    "transport": "TCP"
+                  },
+                  {
+                    "servicePortName": "mqttssl",
+                    "servicePort": 8883,
+                    "transport": "TCP"
+                  },
+                  {
+                    "servicePortName": "dashboard",
+                    "servicePort": 18083,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                },
+                "service": "emqx"
+              },
+              {
+                "id": "discovery",
+                "applicationProtocol": "tcp",
+                "ports": [
+                  {
+                    "servicePortName": "mqtt",
+                    "servicePort": 1883,
+                    "transport": "TCP"
+                  },
+                  {
+                    "servicePortName": "mqttssl",
+                    "servicePort": 8883,
+                    "transport": "TCP"
+                  },
+                  {
+                    "servicePortName": "dashboard",
+                    "servicePort": 18083,
+                    "transport": "TCP"
+                  },
+                  {
+                    "servicePortName": "ekka",
+                    "servicePort": 4370,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                },
+                "service": "emqx-headless"
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "configmaps",
+              "secrets",
+              "serviceaccounts",
+              "persistentvolumeclaims",
+              "services",
+              "statefulsets.apps"
+            ],
+            "installerResources": [
+              "configmaps",
+              "services",
+              "statefulsets.apps"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": [],
+            "existingServiceAccount": "emqx-private"
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "StatefulSet",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "broker",
+                "type": "tcp"
+              },
+              {
+                "type": "ready"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config"
+            ],
+            "backupInputs": [
+              "config"
+            ]
+          },
+          "experience": {
+            "destinations": [],
+            "onboarding": [
+              "Use MQTT with authentication on port 1883 from a trusted network",
+              "Verify anonymous denial and a retained message",
+              "Keep dashboard and discovery ports private"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "authenticated-mqtt",
+              "denied-login",
+              "retained-message"
+            ],
+            "exclusions": [
+              "clustering",
+              "external-access",
+              "tls"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

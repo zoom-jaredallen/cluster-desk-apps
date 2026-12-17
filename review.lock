@@ -91,39 +91,6 @@
     },
     "digest": "sha256:81844b9715d8ac7330f857ddc7ca930da541dc7dea7942c7873ee2348f6e4cbb"
   },
-  "emqx": {
-    "charts": {
-      "emqx-enterprise": {
-        "activeSchedules": 0,
-        "createdClaims": 0,
-        "createdSecrets": 0,
-        "externalInputs": [
-          "PersistentVolumeClaim/settings",
-          "Secret/emqx-dashboard",
-          "ServiceAccount/emqx-private"
-        ],
-        "externalServices": 0,
-        "hooks": 0,
-        "hostAccess": 0,
-        "kinds": [
-          "ConfigMap",
-          "Service",
-          "StatefulSet"
-        ],
-        "mutableImages": 0,
-        "repeatable": true,
-        "servicePorts": [
-          "TCP/18083",
-          "TCP/1883",
-          "TCP/4370",
-          "TCP/8883"
-        ],
-        "testImagesOutsideLock": 0,
-        "unverifiedAccounts": 1
-      }
-    },
-    "digest": "sha256:f87e7a5829af8eeba99deb20f86a2c5c6f844d2bcf2b5fdd67c7087155cf27b9"
-  },
   "gitea": {
     "charts": {
       "gitea": {
@@ -154,7 +121,7 @@
         "unverifiedAccounts": 0
       }
     },
-    "digest": "sha256:6b6ef8ea21f29c1de9431028ad768d76b328c5b516c940e9527185030b98e0cb"
+    "digest": "sha256:990eb68c8fbe3959128f300d9351148343bbc177baded0d821409c73f88cf1f5"
   },
   "immich": {
     "charts": {

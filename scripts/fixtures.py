@@ -9,9 +9,15 @@ from candidates import ROOT, build, digest, encode, package_pins, read, require
 
 
 def check_negative(kit, base, original):
-    for fact, state, status in (("placement", "incompatible", "blocked"),
-                                ("authorization", "denied", "unverified"),
-                                ("images", "unknown", "unverified")):
+    cases = [("placement", "incompatible", "blocked"),
+             ("authorization", "denied", "unverified"),
+             ("images", "unknown", "unverified")]
+    if "binding/service-account/emqx-private" in original["snapshot"]["facts"]:
+        cases.extend([("binding/service-account/emqx-private", "denied", "unverified"),
+                      ("combined-exposure", "incompatible", "blocked"),
+                      ("binding/users/emqx-users", "missing", "blocked"),
+                      ("binding/dashboard/emqx-dashboard", "denied", "unverified")])
+    for fact, state, status in cases:
         scenario = json.loads(encode(original))
         scenario["snapshot"]["facts"][fact] = {"state": state}
         (base / "scenario.json").write_bytes(encode(scenario))
@@ -20,6 +26,7 @@ def check_negative(kit, base, original):
                 and any(r["check"] == fact and r["state"] == state for r in plan["reasons"]),
                 "negative decision did not preserve its cause")
     (base / "scenario.json").write_bytes(encode(original))
+    return len(cases)
 
 
 def render(kit, base, archive, template):
@@ -57,12 +64,12 @@ def run(kit, archives):
             base.mkdir()
             for file in ("template.yaml", "chart.lock.json", "README.md"):
                 (base / file).write_bytes((ROOT / "applications" / name / file).read_bytes())
-            check_negative(kit, base, docs["scenario.json"])
+            checks = check_negative(kit, base, docs["scenario.json"])
             result = row["expectedSimulation"]
             if archives and result == "eligible":
                 result = render(kit, base, archives, template)
                 require(result == pins[name], f"{name} differs from the reviewed package")
-            print(name, "three negative decisions verified", result)
+            print(name, checks, "negative decisions verified", result)
 
 
 if __name__ == "__main__":
