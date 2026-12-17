@@ -4,10 +4,16 @@ on:
     - cron: '17 2 * * *'
   workflow_dispatch:
     inputs:
+      bootstrap:
+        description: Qualify the initial signed Preview (empty registry only)
+        type: boolean
+        default: false
       rehearse:
         description: Exercise current pilots without promotion
         type: boolean
         default: false
+env:
+  BOOTSTRAP: ${{ inputs.bootstrap }}
 permissions:
   contents: read
 concurrency:
@@ -54,3 +60,96 @@ jobs:
           ARCH: ${{ matrix.arch }}
           PROOF: ${{ matrix.proof }}
           MODE: ${{ inputs.rehearse }}
+
+  assemble:
+    needs: [discover, native]
+    if: >-
+      always() && github.ref == 'refs/heads/main' && github.run_attempt == 1 &&
+      !inputs.rehearse && needs.discover.result == 'success' &&
+      (needs.native.result == 'success' || (needs.native.result == 'skipped' &&
+      needs.discover.outputs.jobs == '[]' && github.event_name == 'workflow_dispatch' && !inputs.bootstrap))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: read
+    outputs:
+      ready: ${{ steps.build.outputs.ready }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          repository: zoom-jaredallen/cluster-desk
+          ref: f9a3ab2eef7ef8569ddba2c8236264438a294c2c
+          path: kit
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.4'
+          cache: false
+      - name: Verify schema and build pinned developer kit
+        run: |
+          test "$(git -C kit rev-parse HEAD)" = "$(jq -r .kitRevision schema.lock)"
+          echo "$(jq -r '.schemaDigest | split(":")[1]' schema.lock)  kit/api/application-template.schema.json" | sha256sum -c -
+          (cd kit && CGO_ENABLED=0 go build -trimpath -buildvcs=false -o "$RUNNER_TEMP/deskapp" ./cmd/deskapp)
+          sha256sum "$RUNNER_TEMP/deskapp"
+          go version -m "$RUNNER_TEMP/deskapp" | grep -E '^/|[[:space:]]build[[:space:]]'
+      - run: scripts/helm.sh
+      - run: |
+          python3 -m pip install --only-binary=:all: cryptography==46.0.5
+          GOBIN="$RUNNER_TEMP" go install oras.land/oras/cmd/oras@v1.3.0
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: echo "$GH_TOKEN" | oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - run: scripts/registry.sh pull
+      - id: build
+        env:
+          JOBS: ${{ needs.discover.outputs.jobs }}
+        run: |
+          python3 -B scripts/preview.py build
+          if test -f "$RUNNER_TEMP/draft.json"; then echo "ready=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        if: steps.build.outputs.ready == 'true'
+        with:
+          name: preview-draft
+          path: ${{ runner.temp }}/draft.json
+          retention-days: 1
+          if-no-files-found: error
+  publish:
+    needs: assemble
+    if: always() && needs.assemble.result == 'success' && needs.assemble.outputs.ready == 'true' && github.run_attempt == 1
+    environment: marketplace-preview
+    permissions:
+      contents: read
+      packages: write
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
+        with:
+          go-version: '1.26.4'
+          cache: false
+      - run: |
+          python3 -m venv "$RUNNER_TEMP/py"
+          echo "$RUNNER_TEMP/py/bin" >> "$GITHUB_PATH"
+      - run: |
+          python3 -m pip install --only-binary=:all: cryptography==46.0.5
+          GOBIN="$RUNNER_TEMP" go install oras.land/oras/cmd/oras@v1.3.0
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
+      - run: echo "$GH_TOKEN" | oras login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: preview-draft
+          path: ${{ runner.temp }}
+      - run: python3 -B scripts/preview.py sign
+        env:
+          PREVIEW_ED25519: ${{ secrets.PREVIEW_ED25519 }}
+      - run: scripts/registry.sh push

@@ -167,12 +167,15 @@ def evidence(app, dist, rehearsal=False):
     return report, old, new
 
 
-def prepare(app, path, rehearsal=False):
+def prepare(app, path, rehearsal=False, bootstrap=False):
     base = ROOT / "applications" / app
     template = read(base / "template.yaml")
     dist = template["spec"]["distribution"]
     report, old, new = evidence(app, dist, rehearsal)
-    if report["state"] not in ("candidate", "rehearsal"):
+    if bootstrap and app in PILOTS:
+        require(not rehearsal and report["state"]=="current","bootstrap requires the exact baseline")
+        report["state"]="baseline"
+    if report["state"] not in ("candidate", "rehearsal","baseline"):
         return report
     from compare import compare
     path.mkdir(parents=True, exist_ok=True)
@@ -185,7 +188,7 @@ def scan(rehearsal, directory):
     for row in read(ROOT / "catalog.yaml")["applications"]:
         app = row["id"]
         try:
-            report = prepare(app, directory / app, rehearsal)
+            report = prepare(app, directory / app, rehearsal, os.getenv("BOOTSTRAP")=="true")
             if "proof" in report:
                 for arch in ("amd64", "arm64"):
                     jobs.append(dict(app=app, arch=arch, proof=report["proof"][7:],

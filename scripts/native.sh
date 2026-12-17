@@ -19,7 +19,11 @@ import os, sys
 from pathlib import Path
 sys.path.insert(0,"scripts")
 from watch import prepare
-report = prepare(os.environ["APP"],Path(sys.argv[1]),os.environ["MODE"]=="true")
+from compare import fixture
+report = prepare(os.environ["APP"],Path(sys.argv[1]),os.environ["MODE"]=="true", os.getenv("BOOTSTRAP")=="true")
+if report["state"]=="baseline":
+    old=Path(sys.argv[1])/"old.tgz"
+    old.write_bytes(fixture(old.read_bytes()))
 if report.get("proof") != "sha256:" + os.environ["PROOF"]:
     raise SystemExit("candidate changed between discovery and native test")
 PY

@@ -44,6 +44,8 @@ def render(app, path, chart, lock, version):
            "--kube-version", lock["kubernetes"], "-f", str(path / "values.json")]
     raw = subprocess.check_output(cmd, timeout=45)
     require(raw == subprocess.check_output(cmd, timeout=45), "nondeterministic chart")
+    if chart=="new.tgz":
+        (path/"render.yaml").write_bytes(raw)
     docs = [doc for doc in yaml.safe_load_all(raw) if doc]
     require(sorted(doc["kind"] for doc in docs) == ["Deployment","Service","ServiceAccount"],
             "resource inventory changed")

@@ -1,0 +1,80 @@
+{
+  "emqx": {
+    "description": "Connect smart devices and exchange sensor data over MQTT.",
+    "tags": [
+      "IoT"
+    ],
+    "state": "local"
+  },
+  "headlamp": {
+    "description": "Inspect Kubernetes resources and troubleshoot workloads in a browser.",
+    "tags": [
+      "Developer"
+    ],
+    "state": "preview"
+  },
+  "jellyfin": {
+    "description": "Stream your movies, music and shows to devices at home.",
+    "tags": [
+      "Entertainment"
+    ],
+    "state": "preview"
+  },
+  "open-webui": {
+    "description": "Chat with AI models running on your network.",
+    "tags": [
+      "AI"
+    ],
+    "state": "local"
+  },
+  "plex": {
+    "description": "Organize your library and stream movies, shows and music.",
+    "tags": [
+      "Entertainment"
+    ],
+    "blocked": "Requires account claim and playback tests.",
+    "state": "pending"
+  },
+  "renovate": {
+    "description": "Find dependency updates and automate pull requests.",
+    "tags": [
+      "Automation"
+    ],
+    "state": "local"
+  },
+  "rustfs": {
+    "description": "Store and retrieve files with S3-compatible object storage.",
+    "tags": [
+      "Storage"
+    ],
+    "state": "local"
+  },
+  "seerr": {
+    "description": "Discover movies and shows and request additions to your media library.",
+    "tags": [
+      "Entertainment"
+    ],
+    "state": "local"
+  },
+  "stirling-pdf": {
+    "description": "Merge, split and organize PDFs on your own server.",
+    "tags": [
+      "Productivity"
+    ],
+    "state": "preview"
+  },
+  "valkey": {
+    "description": "Cache data and manage queues with an in-memory key-value store.",
+    "tags": [
+      "Developer"
+    ],
+    "state": "local"
+  },
+  "victoria-metrics-single": {
+    "description": "Collect, store and query time series from lab services and devices.",
+    "tags": [
+      "Developer"
+    ],
+    "state": "local"
+  }
+}
