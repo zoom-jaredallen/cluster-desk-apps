@@ -1,0 +1,27 @@
+{
+  "format": "chart-review-v1",
+  "id": "seaweedfs",
+  "state": "blocked",
+  "namespace": "seaweedfs",
+  "requires": "Separate storage paths and documented replica topology",
+  "review": "Restrict discovery rights and verify filer, volume and master ownership. Exercise partial failure and restore before enabling writes.",
+  "task": "Recover a stored file by checksum and review topology and permissions.",
+  "charts": [
+    {
+      "name": "seaweedfs",
+      "version": "4.58.0",
+      "source": "https://seaweedfs.github.io/seaweedfs/helm/seaweedfs-4.58.0.tgz",
+      "archiveDigest": "sha256:4a6791b0a6b2e269a68d3b6504665aed77de51673f1b5cf71c881339f3b5d33b",
+      "values": {},
+      "images": [
+        {
+          "ref": "chrislusf/seaweedfs:4.58@sha256:f26673b1a6c7545d8b68f70513ebe07b71d2c5d1173357039e5b679bcb5ea168",
+          "platforms": {
+            "amd64": "sha256:58259df0b7271a0143c8e98f0faf0326a6049d8791cb26bb93457d13fab8c485",
+            "arm64": "sha256:8c95ab1d503e6bb6f8a0dabd4482ffcfffb03ae1510b0a33a058113bbbaf5a67"
+          }
+        }
+      ]
+    }
+  ]
+}

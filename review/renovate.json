@@ -1,0 +1,31 @@
+{
+  "format": "chart-review-v1",
+  "id": "renovate",
+  "state": "blocked",
+  "namespace": "renovate",
+  "requires": "Existing restricted configuration Secret and disposable repository",
+  "review": "Inspect the CronJob schedule, job history, egress and token scope. Enforce dry run and verify zero repository writes.",
+  "task": "Run a scheduled dry run against a fixture repository with limited credentials.",
+  "charts": [
+    {
+      "name": "renovate",
+      "version": "47.31.1",
+      "source": "https://github.com/renovatebot/helm-charts/releases/download/renovate-47.31.1/renovate-47.31.1.tgz",
+      "archiveDigest": "sha256:4a21d811b12a7a0a4fec2a66910c8ff79ac74330db467b5dc07918402de52198",
+      "values": {
+        "renovate": {
+          "existingConfigFile": "renovate-config"
+        }
+      },
+      "images": [
+        {
+          "ref": "ghcr.io/renovatebot/renovate:45.35.1@sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067",
+          "platforms": {
+            "amd64": "sha256:e229226015c23a59a0e16821a17e424b0bb78315ac9db83fbe978489c139f407",
+            "arm64": "sha256:1f0766e43abe9b9c286e74421a1e71ef43ac292f5b61af2e7c1061b5517b34ca"
+          }
+        }
+      ]
+    }
+  ]
+}

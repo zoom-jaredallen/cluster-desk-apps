@@ -1,0 +1,27 @@
+{
+  "format": "chart-review-v1",
+  "id": "authentik",
+  "state": "blocked",
+  "namespace": "authentik",
+  "requires": "Dedicated database and stable signing material",
+  "review": "Review cluster RBAC and prevent unapproved outpost writes. Verify both worker and server access with a separate recovery identity.",
+  "task": "Sign into a test application and verify recovery access, database and worker privileges.",
+  "charts": [
+    {
+      "name": "authentik",
+      "version": "2026.11.0",
+      "source": "https://github.com/goauthentik/helm/releases/download/authentik-2026.11.0/authentik-2026.11.0.tgz",
+      "archiveDigest": "sha256:7717d892931d6fa94026e5b175efdfed37c502a5edacd9854d503eb0326ef360",
+      "values": {},
+      "images": [
+        {
+          "ref": "ghcr.io/goauthentik/server:2026.11.0@sha256:2621c13c611ef730d1c8bbc807bd4d7e2e786738347352f1c9cc05dcbd005398",
+          "platforms": {
+            "amd64": "sha256:8c0a4d243e1edd6ecb31b3147e9b799a3a85ce8c4d675d1ef1a2de450dec14b1",
+            "arm64": "sha256:97777917c6bbce8a012d40d09f821ff8b02085ac917852cfc8d6633b9795ce76"
+          }
+        }
+      ]
+    }
+  ]
+}

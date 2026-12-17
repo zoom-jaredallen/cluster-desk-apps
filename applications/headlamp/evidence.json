@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-16",
+  "upstream": "https://github.com/kubernetes-sigs/headlamp/tree/f85ea57e52f09ad7ebd2677b19b0928c4e71c1ca/charts/headlamp",
+  "chartRelease": "2026-10-16",
+  "archive": "https://github.com/kubernetes-sigs/headlamp/releases/download/headlamp-helm-0.46.0/headlamp-0.46.0.tgz",
+  "registry": "https://ghcr.io/v2/headlamp-k8s/headlamp/manifests/v0.46.0",
+  "license": "pending review",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Inspect a namespaced workload with an existing read-only identity. Verify cross-namespace denial and exclude cluster role bindings.",
+  "blocker": "The Pod has no mounted token or cluster role binding. Verify least-privilege sign-in, read-only navigation and logout before qualification."
+}

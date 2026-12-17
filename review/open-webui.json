@@ -1,0 +1,40 @@
+{
+  "format": "chart-review-v1",
+  "id": "open-webui",
+  "state": "blocked",
+  "namespace": "open-webui",
+  "requires": "Existing settings volume and model endpoint",
+  "review": "Review disabled subcharts and both mount paths used by the initializer. Require a stable session key and restrict outbound model access.",
+  "task": "Use an existing model endpoint and reopen a chat. Disable unqualified bundled services.",
+  "charts": [
+    {
+      "name": "open-webui",
+      "version": "19.0.0",
+      "source": "https://helm.openwebui.com/open-webui-19.0.0.tgz",
+      "archiveDigest": "sha256:7fcd078bb6bd4259725f866b8c2adbea4c3b06b0ef23681313f111b5555027dc",
+      "values": {
+        "ollama": {
+          "enabled": false
+        },
+        "pipelines": {
+          "enabled": false
+        },
+        "websocket": {
+          "enabled": false
+        },
+        "persistence": {
+          "existingClaim": "settings"
+        }
+      },
+      "images": [
+        {
+          "ref": "ghcr.io/open-webui/open-webui:0.14.0@sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10",
+          "platforms": {
+            "amd64": "sha256:701dac4f0be2877a5a5907d65f0a04b68e4b9ad2238ab088c295af626df65af5",
+            "arm64": "sha256:266fc862fb22aaafd20f452f498d50a2069dfec962fac0fe2c558702ef7a9f27"
+          }
+        }
+      ]
+    }
+  ]
+}

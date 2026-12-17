@@ -18,6 +18,8 @@ jobs:
           persist-credentials: false
       - run: python3 -I scripts/candidates.py
       - run: python3 scripts/screening.py
+      - run: python3 scripts/review.py
+      - run: python3 -B -m unittest discover -s scripts
       - name: Repeat with clean output
         run: |
           python3 -I scripts/candidates.py --output "$RUNNER_TEMP/first"
@@ -29,7 +31,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: a5ec27ba1893cd7fed139ee8d61aa12dfcc3f257
+          ref: cb134ac2654f63deb392114bf0ddcaac37581de8
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
@@ -60,3 +62,17 @@ jobs:
           cp applications/stirling-pdf/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/stirling/"
           curl -fsSL --proto '=https' https://github.com/Stirling-Tools/Stirling-PDF-chart/releases/download/stirling-pdf-chart-4.1.0/stirling-pdf-chart-4.1.0.tgz -o "$RUNNER_TEMP/stirling/chart.tgz"
           "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/stirling" "$RUNNER_TEMP/stirling-simulation.json"
+          mkdir "$RUNNER_TEMP/headlamp"
+          cp applications/headlamp/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/headlamp/"
+          curl -fsSL --proto '=https' https://github.com/kubernetes-sigs/headlamp/releases/download/headlamp-helm-0.46.0/headlamp-0.46.0.tgz -o "$RUNNER_TEMP/headlamp/chart.tgz"
+          "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/headlamp" "$RUNNER_TEMP/headlamp-simulation.json"
+          mkdir "$RUNNER_TEMP/seerr"
+          cp applications/seerr/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/seerr/"
+          helm pull oci://ghcr.io/seerr-team/seerr/seerr-chart --version 3.11.1 --destination "$RUNNER_TEMP" 2>&1 | tee "$RUNNER_TEMP/seerr-pull.log"
+          grep -Fx "Digest: $(jq -r .spec.distribution.manifestDigest applications/seerr/template.yaml)" "$RUNNER_TEMP/seerr-pull.log"
+          mv "$RUNNER_TEMP/seerr-chart-3.11.1.tgz" "$RUNNER_TEMP/seerr/chart.tgz"
+          "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/seerr" "$RUNNER_TEMP/seerr-simulation.json"
+          mkdir "$RUNNER_TEMP/victoria-metrics-single"
+          cp applications/victoria-metrics-single/{template.yaml,chart.lock.json,scenario.json,README.md} "$RUNNER_TEMP/victoria-metrics-single/"
+          curl -fsSL --proto '=https' https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-metrics-single-0.53.0/victoria-metrics-single-0.53.0.tgz -o "$RUNNER_TEMP/victoria-metrics-single/chart.tgz"
+          "$RUNNER_TEMP/deskapp" application pack "$RUNNER_TEMP/victoria-metrics-single" "$RUNNER_TEMP/victoria-metrics-single-simulation.json"

@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-16",
+  "upstream": "https://github.com/VictoriaMetrics/helm-charts/tree/master/charts/victoria-metrics-single",
+  "chartRelease": "2026-12-07",
+  "archive": "https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-metrics-single-0.53.0/victoria-metrics-single-0.53.0.tgz",
+  "registry": "https://hub.docker.com/v2/repositories/victoriametrics/victoria-metrics/tags/v1.158.0",
+  "license": "pending review",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Query a sensor series after restart. Verify disk retention.",
+  "blocker": "The private HTTP endpoint has no built-in access control. Restrict access, verify ingestion and test recovery of the existing data claim before qualification."
+}

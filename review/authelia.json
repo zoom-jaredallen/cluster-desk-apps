@@ -1,0 +1,31 @@
+{
+  "format": "chart-review-v1",
+  "id": "authelia",
+  "state": "blocked",
+  "namespace": "authelia",
+  "requires": "Dedicated session, storage and signing secrets",
+  "review": "Replace generated secrets with approved references. Reject varying output and verify route bypass and recovery rules in isolation.",
+  "task": "Protect one test route and recover an administrator account without a lockout.",
+  "charts": [
+    {
+      "name": "authelia",
+      "version": "0.11.23",
+      "source": "https://github.com/authelia/chartrepo/releases/download/authelia-0.11.23/authelia-0.11.23.tgz",
+      "archiveDigest": "sha256:df65cfeab39768fdc0d2ad7492389a95f1fb48296f3a7d94c3768e72e8d0cb3b",
+      "values": {
+        "ingress": {
+          "enabled": false
+        }
+      },
+      "images": [
+        {
+          "ref": "ghcr.io/authelia/authelia:4.39.24@sha256:8f428b06bb07bb978c10477527634f19ef3b049c9c87321fda14e24d8fc4c535",
+          "platforms": {
+            "amd64": "sha256:d8238611b35c76732b9764e560dc25f814d0abfb2f979a3be15b6301df80782b",
+            "arm64": "sha256:b4a48e4b83e1fb36d3ed64dcfd2958c3ffe6b0140a1c3f311182b2df647a7ec3"
+          }
+        }
+      ]
+    }
+  ]
+}

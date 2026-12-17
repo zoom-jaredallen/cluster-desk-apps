@@ -1,0 +1,62 @@
+{
+  "format": "chart-review-v1",
+  "id": "nextcloud-aio",
+  "state": "blocked",
+  "namespace": "nextcloud-aio",
+  "requires": "Dedicated hostname, data volumes and coordinated backup",
+  "review": "Resolve the external Service before admission. Verify all component pins, private credentials and independent restore into a fresh namespace.",
+  "task": "Sync a file between clients. Test TLS and load balancer conflicts, coordinated recovery and all image pins.",
+  "charts": [
+    {
+      "name": "nextcloud-aio-helm-chart",
+      "version": "15.2.0",
+      "source": "https://github.com/nextcloud/all-in-one/releases/download/helm-chart-15.2.0/nextcloud-aio-helm-chart-15.2.0.tgz",
+      "archiveDigest": "sha256:c8a5def61e0886c683d38aeb9e6d2d97cbe5053208a0a985220c50d11dc851a3",
+      "values": {},
+      "images": [
+        {
+          "ref": "ghcr.io/nextcloud-releases/aio-alpine:20261202_125732@sha256:3ef70b7ce7b94cc5ff6e62c22bf00cd28994989210a57a20f99b4cac791c1e8d",
+          "platforms": {
+            "amd64": "sha256:6228c1de01ded5a1a605096deb1576086d9c27126bff13b2f9b94691440bbbed",
+            "arm64": "sha256:eea6d7462d372dd4aaa55b4eea036ca20200fbabd29e66e34b6ba3396af0b28e"
+          }
+        },
+        {
+          "ref": "ghcr.io/nextcloud-releases/aio-apache:20261202_125732@sha256:e4780b567cd371803a0d27400497f53a28d01c56307165654beb45ab2e282afb",
+          "platforms": {
+            "amd64": "sha256:75f9ae75f675bc3da42cf1344b29896ab81492d02700f4fe20cdc83b9c105009",
+            "arm64": "sha256:ca84c2629ce1bc8db137ed020b9f14ae00f6fafa0d44bf68cf742ea8d69b4fec"
+          }
+        },
+        {
+          "ref": "ghcr.io/nextcloud-releases/aio-nextcloud:20261202_125732@sha256:0b55a5a0ebf33ef72b15c793d0eb9b06729f91ae863f5ca311d7abcb774595df",
+          "platforms": {
+            "amd64": "sha256:d4e49f96e22c674ace23b4316fa2d97332233b4f9d85d2c475b2b508832c070d",
+            "arm64": "sha256:e6de70727351b4ccb4ae2e924837e6c1200cefede725df5d62b16f1e7c80f95e"
+          }
+        },
+        {
+          "ref": "ghcr.io/nextcloud-releases/aio-notify-push:20261202_125732@sha256:b721b3407a1d78716054a6a1ce42fa492975655659d68e89e766f2594bcfe56c",
+          "platforms": {
+            "amd64": "sha256:521fedd1e27fcbcb6500d543d52aab1bdbd01e1f0a42313b5915c20817a4f0f5",
+            "arm64": "sha256:988c71333edb3664c007d5c331cec59794a43ccb22bd30f47f5f6c4bcb8311be"
+          }
+        },
+        {
+          "ref": "ghcr.io/nextcloud-releases/aio-postgresql:20261202_125732@sha256:944b880db33f17554f902ec8d856067485dc79aecfa1dc5f33fee50e705d30c8",
+          "platforms": {
+            "amd64": "sha256:1bd4d55916644b2aece1a38575de6e72a776777a6663440b71bd711529dd6e2f",
+            "arm64": "sha256:d674e1ddef7fe9008bddb753f2feb3995c46173ae7b88d5733eb7cfaf02cfbe1"
+          }
+        },
+        {
+          "ref": "ghcr.io/nextcloud-releases/aio-redis:20261202_125732@sha256:903d888389a8d9b69e1e457a5955aa9b19820a3a63dbaf4e50f146d3133e3a7d",
+          "platforms": {
+            "amd64": "sha256:f14f3117d169ea81b0b14457705c8ce130fb307b1ffad9f2f482e61075141488",
+            "arm64": "sha256:fa7d202b54750a51b397b94cdf8d063c2aba9c96fd68fea686669554b4c9ce95"
+          }
+        }
+      ]
+    }
+  ]
+}

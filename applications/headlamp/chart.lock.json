@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:faa471a8c5c55125b3dceed1cf73000e1ced18f07e2088e5e12e75292fb9ae62",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "ghcr.io/headlamp-k8s/headlamp:v0.46.0@sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75",
+      "platforms": {
+        "amd64": "sha256:fcc6a6b011a8c0adbf4489384588442224c01f74b6f63739e50b089d54b98371",
+        "arm64": "sha256:79a66608ee1d7d25adde0203c19099f5855f66cf9b60bcfd510fbd88f1c92fe5"
+      }
+    }
+  ]
+}

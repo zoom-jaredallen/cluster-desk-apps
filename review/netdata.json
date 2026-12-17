@@ -1,0 +1,38 @@
+{
+  "format": "chart-review-v1",
+  "id": "netdata",
+  "state": "blocked",
+  "namespace": "netdata",
+  "requires": "Isolated monitoring node and explicit data retention",
+  "review": "Resolve floating helper images and host access. Require an independently reviewed DaemonSet, RBAC, storage and egress profile.",
+  "task": "Observe a test node, review host access and pin the floating helper image.",
+  "charts": [
+    {
+      "name": "netdata",
+      "version": "3.7.185",
+      "source": "https://github.com/netdata/helmchart/releases/download/netdata-3.7.185/netdata-3.7.185.tgz",
+      "archiveDigest": "sha256:abe505cd7fcc924759bb8927f8fe74667970dce0b93d826a089bd340aaa4ccdf",
+      "values": {
+        "ingress": {
+          "enabled": false
+        }
+      },
+      "images": [
+        {
+          "ref": "alpine:latest@sha256:69447917796609cfd4bc55d0e4989e311549510ca3c5ee4eb768e25dce5f78bc",
+          "platforms": {
+            "amd64": "sha256:9a02d613f3a6d99870f9a9dd74a8cd2fe7cd1e61ff8d0b44381464e26b8b8d0d",
+            "arm64": "sha256:ca854714302d4ae20c984954864dd1e314230ddbf2164d78300429d975f9c306"
+          }
+        },
+        {
+          "ref": "netdata/netdata:v2.13.0@sha256:2da5100232978bcae211f78e7fe33a7032d75333b5235412bfab743ed1e0c002",
+          "platforms": {
+            "amd64": "sha256:1fd5346bb7298702b1a907d00c8d5405479e9df65ea8288809a81af8603dc411",
+            "arm64": "sha256:2cf2cf4980f11a5d74f2b3cc82e5b4f3f341158adc066f6cb5efa9b427f31478"
+          }
+        }
+      ]
+    }
+  ]
+}

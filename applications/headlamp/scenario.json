@@ -1,0 +1,90 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "web": "cluster"
+    },
+    "answers": {}
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:046b77825d8b3500198c705edd6e8ba758c01e6788efb6d768d18a2df8554959",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "ghcr.io/headlamp-k8s/headlamp:v0.46.0@sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/web/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/web/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/web/internal/TCP/80": {
+        "state": "satisfied"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 80,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "deployments.apps",
+        "serviceaccounts",
+        "services"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        }
+      ],
+      "images": [
+        "ghcr.io/headlamp-k8s/headlamp:v0.46.0@sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+      ],
+      "digest": "sha256:dac846a113ba4ce07e0be3b4fa63bb3bfd20221ccfdd9765b8260df4171bc9ad"
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "web": "cluster"
+    },
+    "answers": {
+      "config": "settings"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:0242c8b8d88ad9d72a60d3faaf58cb78d708734330574ea6a3736a6d3aa74de0",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "flux",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "network/web/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/web/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/web/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/web/internal/TCP/80": {
+        "state": "satisfied"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 80,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "serviceaccounts",
+        "services",
+        "statefulsets.apps"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "StatefulSet",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "settings",
+          "mount": "/app/config",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "ghcr.io/seerr-team/seerr:v3.5.2@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+      ],
+      "digest": "sha256:c7022b6af008980b63461c1f2566e41f53a87ecd25cbb19a59b6921b14115b1b"
+    }
+  }
+}

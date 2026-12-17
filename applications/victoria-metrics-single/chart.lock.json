@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:c45a0756bf0e263e72f1f8edb8bc07792ae7c1d68ffbe862443c96e00c4b494c",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "victoriametrics/victoria-metrics:v1.158.0@sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af",
+      "platforms": {
+        "amd64": "sha256:91d2db57e6bdb694e3131ab906c183d9c9e9ae48a4653331268e32f3d7eecd14",
+        "arm64": "sha256:7fa2cb7f90142f07695849f9ee06e66f2cfd62c514baa0dc639cab8f3f1d6b5e"
+      }
+    }
+  ]
+}

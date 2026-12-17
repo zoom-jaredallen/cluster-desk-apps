@@ -1,6 +1,6 @@
 # Cluster Desk application candidates
 
-Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The four fixtures use synthetic references. Never deploy a source bundle.
+Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The seven fixtures use synthetic references. Never deploy a source bundle.
 
 | Application | Private review scope | What still needs proof |
 | --- | --- | --- |
@@ -8,6 +8,9 @@ Review-only recipes for Kubernetes home labs. **No stable packages or installati
 | [Jellyfin](applications/jellyfin/README.md) | Offline rendering with writable configuration and read-only media | Direct play, restart and restore on both architectures |
 | [Homarr](applications/homarr/README.md) | Pending outside the pilot. Chart-managed database and an existing encryption Secret | Claim ownership, account restrictions and paired recovery |
 | [Plex](applications/plex/README.md) | StatefulSet with writable configuration and read-only media | Private setup and playback after restart |
+| [Headlamp](applications/headlamp/README.md) | Private dashboard with no automatic token or cluster binding | Restricted sign-in, namespace denial and logout |
+| [Seerr](applications/seerr/README.md) | Direct Flux delivery from a pinned OCI repository with existing settings | Media integration, request approval and recovery |
+| [VictoriaMetrics](applications/victoria-metrics-single/README.md) | Single server with an existing data claim and a vendored template library | Restrict access and verify durable ingestion and restore |
 
 ## Screening and native checks
 
@@ -16,6 +19,14 @@ Review-only recipes for Kubernetes home labs. **No stable packages or installati
 Run `python3 scripts/screening.py` for counts. The candidate-only format has no stable channel. An offline [qualification check](QUALIFICATION.md) can verify separately signed evidence. With no evidence, `python3 scripts/screening.py --require-qualified` rejects promotion. A successful render alone contributes zero eligible apps.
 
 On 17 December 2026 disposable native AMD64 tests with the pilot chart and image pins verified Jellyfin authenticated media bytes, a two-page authenticated Stirling PDF merge and Plex server identity. The test used ephemeral storage, private access and bounded resources. A subsequent isolated AMD64 Stirling PDF test rotated a synthetic credential, compared six files after a cold restore to a separate namespace and merged again without the bootstrap Secret. An ARM64 Plex test retained its unclaimed server identity across a replacement Pod. Personal Plex account setup and playback remain pending. Production delivery and equivalent recovery across both architectures remain open. These observations do not qualify a template revision. Plex 1.9.0 declares appVersion 1.43.0 while its selected container is pinned to a 1.43.3 build.
+
+## Blocked applications
+
+[Review inputs](review/) cover the other 14 projects and 15 component charts. Each records the upstream archive, exact image index and Linux platform digests, synthetic values, prerequisites and acceptance task. The values exercise the chart for review. They can produce Secrets, external Services, privileged roles or workloads with mutable image references. Never install these inputs. They are excluded from candidate packaging and qualification.
+
+Run `python3 scripts/review.py` to verify coverage, component identities and input hashes. For a fresh comparison, place each independently verified archive under `<chart-name>.tgz` in a local directory. In an isolated, unprivileged environment with no network or credentials, Helm 3.19.0 and PyYAML 6, run `python3 scripts/review.py --archives "$DIRECTORY"`. The command renders twice, inspects both outputs and compares aggregate results to [review.lock](review.lock). It keeps rendered values and generated secrets out of the repository. Authelia varies between renders. Nextcloud AIO exposes a non-private Service. Both require further configuration.
+
+A project leaves review only when a candidate directory replaces it and all catalog checks pass. Moving to the candidate channel still requires separate evidence for release qualification.
 
 ## Reproduce from this checkout
 

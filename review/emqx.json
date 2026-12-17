@@ -1,0 +1,31 @@
+{
+  "format": "chart-review-v1",
+  "id": "emqx",
+  "state": "blocked",
+  "namespace": "emqx",
+  "requires": "Single broker license and database storage",
+  "review": "Review generated configuration and each listening port. Verify retained messages and access control with two synthetic clients.",
+  "task": "Exchange authenticated MQTT messages. Review single-node licensing, TCP exposure and persistence.",
+  "charts": [
+    {
+      "name": "emqx-enterprise",
+      "version": "6.3.3",
+      "source": "https://repos.emqx.io/charts/emqx-enterprise-6.3.3.tgz",
+      "archiveDigest": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9",
+      "values": {
+        "persistence": {
+          "enabled": true
+        }
+      },
+      "images": [
+        {
+          "ref": "emqx/emqx-enterprise:6.3.3@sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900",
+          "platforms": {
+            "amd64": "sha256:49f057d009522207019dc0ae7a19460553f2928753e3cea437855efc7fe574bc",
+            "arm64": "sha256:bbcc10ddcd1d2ad9fc5e34c05f1dee53d7dbaadf6af85ec94ead3a13c285fc92"
+          }
+        }
+      ]
+    }
+  ]
+}

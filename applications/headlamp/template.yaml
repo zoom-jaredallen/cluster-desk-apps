@@ -1,0 +1,175 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "headlamp",
+    "version": "1.0.0",
+    "title": "Headlamp",
+    "description": "Browse Kubernetes resources in a web dashboard using your own cluster credentials.",
+    "categories": [
+      "Management"
+    ],
+    "documentation": "https://github.com/kubernetes-sigs/headlamp/tree/f85ea57e52f09ad7ebd2677b19b0928c4e71c1ca/charts/headlamp",
+    "website": "https://headlamp.dev/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://kubernetes-sigs.github.io/headlamp",
+      "name": "headlamp",
+      "version": "0.46.0",
+      "archiveDigest": "sha256:faa471a8c5c55125b3dceed1cf73000e1ced18f07e2088e5e12e75292fb9ae62"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "headlamp",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [],
+          "configuration": {
+            "inputs": [],
+            "distinctInputs": [],
+            "fixedValues": {
+              "image": {
+                "tag": "v0.46.0@sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+              },
+              "resources": {
+                "requests": {
+                  "cpu": "250m",
+                  "memory": "512Mi"
+                },
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                }
+              },
+              "config": {
+                "oidc": {
+                  "secret": {
+                    "create": false
+                  }
+                }
+              },
+              "automountServiceAccountToken": false,
+              "clusterRoleBinding": {
+                "create": false
+              }
+            }
+          },
+          "credentials": [],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "web",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "http",
+                    "servicePort": 80,
+                    "targetPort": 4466,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "services",
+              "deployments.apps"
+            ],
+            "installerResources": [
+              "deployments.apps",
+              "serviceaccounts",
+              "services"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "Deployment",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "web",
+                "type": "http",
+                "path": "/"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [],
+            "backupInputs": []
+          },
+          "experience": {
+            "destinations": [
+              {
+                "id": "open",
+                "endpoint": "web",
+                "path": "/",
+                "audienceRole": "user"
+              }
+            ],
+            "onboarding": [
+              "Open the private dashboard",
+              "Sign in with a restricted account"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "private-access",
+              "restart"
+            ],
+            "exclusions": [
+              "external-access"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

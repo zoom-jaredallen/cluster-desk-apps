@@ -1,0 +1,51 @@
+{
+  "format": "chart-review-v1",
+  "id": "beszel",
+  "state": "blocked",
+  "namespace": "beszel",
+  "requires": "Existing Hub claim and agent pairing Secret",
+  "review": "Separate the agent DaemonSet and its host permissions from the Hub. Verify revocation before enabling pairing.",
+  "task": "Pair Hub with an agent and observe a node. Review host access separately. Count both charts once.",
+  "charts": [
+    {
+      "name": "beszel-hub",
+      "version": "0.1.11",
+      "source": "oci://ghcr.io/henrygd/beszel-charts/beszel-hub@sha256:b8bfa02265ce6e0883ef986be154de3a35728ee461b51cae590c8697fd0a4485",
+      "archiveDigest": "sha256:b9b8613cd25447de868bccd0ffcd9a2e10ab4d89811e3b8abdbe01b104f5e56d",
+      "values": {
+        "persistentVolumeClaim": {
+          "existingClaim": "settings"
+        }
+      },
+      "images": [
+        {
+          "ref": "henrygd/beszel:0.21.2@sha256:b0be90bd4aee2993fde763032a5098ce4386fba43cfe5031ec017b8d9e8c97a2",
+          "platforms": {
+            "amd64": "sha256:d436e1a3fd53cb781df5e06aed6647242ce3fb57b95665cd1ee6923ca45c58a2",
+            "arm64": "sha256:24d18f6b1757192170f8e2839c0cc4abf56032fac4d088c0ef7e844cebe85842"
+          }
+        }
+      ]
+    },
+    {
+      "name": "beszel-agent",
+      "version": "0.1.10",
+      "source": "oci://ghcr.io/henrygd/beszel-charts/beszel-agent@sha256:9036dae2661f73f1a260bffdb3bcd159ca0b6524d3ac2f22ca24d176cbcf28d2",
+      "archiveDigest": "sha256:a870f44b68206d67cd7f49865e2f8864891c17e24344a7873cc2424369c3fd3f",
+      "values": {
+        "secret": {
+          "existingSecret": "beszel-agent"
+        }
+      },
+      "images": [
+        {
+          "ref": "henrygd/beszel-agent:0.21.2@sha256:343254226ae57a5cc6f8c23c755b1464730aba2abc7043116a2e222711ec6e1a",
+          "platforms": {
+            "amd64": "sha256:60279b412e2d14831053f6cf44bb5ab8e80a82d219ddf9173bdf831bf8dd2fdb",
+            "arm64": "sha256:76accc9d2b67b4fee8f6f71898fc023ed603a68d5f2e59e3bbecad38356b1d87"
+          }
+        }
+      ]
+    }
+  ]
+}

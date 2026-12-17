@@ -36,6 +36,30 @@
       "expectedChecks": [
         "binding/database-key/encryption"
       ]
+    },
+    {
+      "id": "seerr",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
+    },
+    {
+      "id": "headlamp",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
+    },
+    {
+      "id": "victoria-metrics-single",
+      "version": "1.0.0",
+      "owner": "zoom-jaredallen",
+      "qualified": false,
+      "expectedSimulation": "eligible",
+      "expectedChecks": []
     }
   ],
   "maintenance": "personal"

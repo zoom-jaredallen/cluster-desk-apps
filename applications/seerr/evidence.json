@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-16",
+  "upstream": "https://docs.seerr.dev/getting-started/kubernetes/",
+  "chartRelease": "2026-11-15",
+  "archive": "https://ghcr.io/v2/seerr-team/seerr/seerr-chart/manifests/sha256:09440266a79b0daa04e3e7eb3b9046032f9691aa68ec8414e27ed74a7a536703",
+  "registry": "https://ghcr.io/v2/seerr-team/seerr/manifests/v3.5.2",
+  "license": "pending review",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Connect a media server and approve a test request. Verify OCI package retrieval.",
+  "blocker": "Flux only. Use an existing settings claim. Tests are disabled because the chart ships a test Pod with an unpinned image. Verify request handling, restart and restore before qualification."
+}

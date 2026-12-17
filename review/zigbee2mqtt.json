@@ -1,0 +1,38 @@
+{
+  "format": "chart-review-v1",
+  "id": "zigbee2mqtt",
+  "state": "blocked",
+  "namespace": "zigbee2mqtt",
+  "requires": "Network coordinator and authenticated MQTT broker",
+  "review": "Validate the configuration volume and migration helper. Require a spare coordinator and no USB host mounts.",
+  "task": "Pair a sensor using a network coordinator and see a broker event. Check the helper image and private UI.",
+  "charts": [
+    {
+      "name": "zigbee2mqtt",
+      "version": "2.14.4",
+      "source": "https://github.com/Koenkk/zigbee2mqtt-chart/releases/download/2.14.4/zigbee2mqtt-2.14.4.tgz",
+      "archiveDigest": "sha256:d45bbe6ea59a8d102316a17361567a5905da0599d16150566a5413856ced72c8",
+      "values": {
+        "service": {
+          "type": "ClusterIP"
+        }
+      },
+      "images": [
+        {
+          "ref": "koenkk/zigbee2mqtt:2.14.4@sha256:c8148d9f81561af71078b4d74515911748366c32ca6e8a722923b6d2e53ec76a",
+          "platforms": {
+            "amd64": "sha256:e1e52494f785995dcfb71ee34c0acbc01e0e99c566f4d5b7e17f84bc9d8f7ead",
+            "arm64": "sha256:c6552b13f27c296cbb72ddae6eb980ab2ec56f36270f7b09b9a9dc5303ca1878"
+          }
+        },
+        {
+          "ref": "mikefarah/yq:4.45.1@sha256:2c100efaca06e95ffe452cfe9bfc0048b493f0f3a072d5fe06f828c638d9462b",
+          "platforms": {
+            "amd64": "sha256:be7c0e83e0885f3e170fbb007dcfed03bab352cd24906398d6211ed4ecb68352",
+            "arm64": "sha256:e46a9ebae3181c7d047dbb46b40519e6db12c15a2314ba13610a944686e5ba18"
+          }
+        }
+      ]
+    }
+  ]
+}
