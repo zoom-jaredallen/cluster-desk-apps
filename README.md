@@ -1,6 +1,30 @@
-# Cluster Desk application candidates
+# Cluster Desk Marketplace
 
-Review-only recipes for Kubernetes home labs. **No stable packages or installation grants exist.** The twelve fixtures use synthetic references. Never deploy a source bundle.
+Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/zoom-jaredallen/cluster-desk-apps/pkgs/container/cluster-desk-apps) by default from RC68. The catalog lists 11 apps. The 12 source recipes below include Homarr, which remains outside Preview. A listing never grants access to a cluster. Stable publication and automatic upgrades are disabled.
+
+## Promote an application
+
+1. Review the source, rights to redistribute chart contents, template, locked images, approved inputs and evidence. Reproduce the package with the pinned kit. Its digest must match `packages.lock`. Add the exact package under `preview/packages/` and its presentation and decision to [offers.json](preview/offers.json). Keep private credentials, real volumes, local keys and cluster identities out of Git.
+2. Use `pending` with a short blocker for an unavailable app, `local` for an app that requires exact site qualification or `withdrawn` to remove it. Only Headlamp, Jellyfin and Stirling PDF currently have a `preview` native test profile. Plex must remain pending. Any broader profile needs a reviewed change to both the policy and the native task.
+3. Run candidate checks on a review branch. After merging a decision to main, the [workflow](.github/workflows/helm-watch.yml) evaluates the catalog. A normal manual dispatch can retry from a clean first attempt. A rehearsal never signs. Scheduled checks run daily at 02:17 UTC.
+4. For eligible minor and patch updates the job checks immutable sources, identical chart contents except version, locked images, deterministic rendering and matching resource scope. Both native K3s jobs must pass against the same input fingerprint. Assembly reconstructs the packages independently and compares the previous signed revision. Missing evidence, changed dependencies, scope drift, a major change or a different image requires review. A no-op issues no new revision.
+5. Only the publisher job can access the main-only environment and the Preview key. It verifies its signature against [preview.pub](preview.pub), writes the revision to GHCR, verifies the layer digest and moves the Preview channel. It holds no cluster credentials. Hosts verify the artifact on startup and every six hours. They make their own authorization, storage and admission decisions.
+
+## Verify and recover
+
+The OCI repository is `ghcr.io/zoom-jaredallen/cluster-desk-apps`. [Revision 1](https://github.com/zoom-jaredallen/cluster-desk-apps/actions/runs/50024697797) used manifest `sha256:6d345aee82de4dad2ace2520aa3115e21b93f494c7f704566073e56f872d5ac5`. With ORAS 1.3.0 and jq installed, run the following in a clean checkout. The pinned trust anchor must come from an independently trusted revision.
+
+```sh
+export RUNNER_TEMP="$(mktemp -d)" BOOTSTRAP=false JOBS='[]'
+python3 -m venv "$RUNNER_TEMP/py"
+"$RUNNER_TEMP/py/bin/python" -m pip install --only-binary=:all: cryptography==46.0.5
+scripts/registry.sh pull
+"$RUNNER_TEMP/py/bin/python" scripts/preview.py build
+```
+
+The reader checks the previous signature before comparing it with the local decisions. Never replace the verification key with one supplied by the registry. Recover by publishing corrected decisions under a higher revision. Withdraw local approvals immediately if an offline consumer could retain an affected version. Freeze publishing on key compromise and rotate the host trust anchor separately. The stable 20-app gate remains independent.
+
+## Application candidates
 
 | Application | Private review scope | What still needs proof |
 | --- | --- | --- |
@@ -72,7 +96,7 @@ A project leaves review only when a candidate directory replaces it and all cata
 
 ## Reproduce from this checkout
 
-Use Python 3.11 or newer and OpenSSL 3 for the optional local signing exercise. The repository uses JSON syntax for its YAML documents. No chart archives, logos, cluster credentials or private keys are distributed.
+Use Python 3.11 or newer and OpenSSL 3 for the optional local signing exercise. The repository uses JSON syntax for its YAML documents. The recipe tree contains no chart archives. The signed OCI layer includes the exact pilot archives and public fixture renders. Lab-only icons, cluster credentials and private keys stay local.
 
 ```sh
 python3 -I scripts/candidates.py
