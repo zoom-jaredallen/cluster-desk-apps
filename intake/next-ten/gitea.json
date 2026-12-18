@@ -1,0 +1,174 @@
+{
+  "id": "gitea",
+  "release": "gitea",
+  "status": "lab-only",
+  "chart": {
+    "name": "gitea",
+    "version": "12.7.0",
+    "source": "https://dl.gitea.com/charts/gitea-12.7.0.tgz",
+    "archiveDigest": "sha256:5881ef9c59400bee2d5547e77c4cd0efb925143c2f5d93fb4f38446db76b0167"
+  },
+  "image": {
+    "ref": "docker.gitea.com/gitea:1.27.0-rootless@sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852",
+    "platforms": {
+      "amd64": "sha256:caa57d932c7b78eb19b638dc38fd7c2f5512d4f90d8369c680a73bebf1b1de28",
+      "arm64": "sha256:c370be7001817d2ce7e5d63a68e6613f95bd0105c34e45a144d577b8a1dd7a66"
+    }
+  },
+  "testImages": {},
+  "values": {
+    "postgresql": {
+      "enabled": false
+    },
+    "valkey": {
+      "enabled": false
+    },
+    "postgresql-ha": {
+      "enabled": false
+    },
+    "valkey-cluster": {
+      "enabled": false
+    },
+    "gitea": {
+      "config": {
+        "database": {
+          "DB_TYPE": "sqlite3"
+        },
+        "server": {
+          "PROTOCOL": "https",
+          "ROOT_URL": "https://localhost:3000/",
+          "CERT_FILE": "/etc/git-tls/tls.crt",
+          "KEY_FILE": "/etc/git-tls/tls.key",
+          "DISABLE_SSH": true,
+          "START_SSH_SERVER": false
+        },
+        "service": {
+          "DISABLE_REGISTRATION": true
+        },
+        "actions": {
+          "ENABLED": false
+        }
+      },
+      "admin": {
+        "existingSecret": "admin"
+      }
+    },
+    "serviceAccount": {
+      "create": true
+    },
+    "persistence": {
+      "create": false,
+      "claimName": "settings"
+    },
+    "image": {
+      "fullOverride": "docker.gitea.com/gitea:1.27.0-rootless@sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+    },
+    "test": {
+      "enabled": false
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    },
+    "extraVolumes": [
+      {
+        "name": "certificate",
+        "secret": {
+          "secretName": "gitea-tls"
+        }
+      }
+    ],
+    "extraVolumeMounts": [
+      {
+        "name": "certificate",
+        "mountPath": "/etc/git-tls",
+        "readOnly": true
+      }
+    ],
+    "initContainers": {
+      "resources": {
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        },
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      }
+    },
+    "strategy": {
+      "type": "Recreate",
+      "rollingUpdate": null
+    }
+  },
+  "portableRenderDigest": "sha256:6b9e857c7b6cf53dba257bc95dddb86636212b5aa2dae2244248bba6250a9544",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:05:09+00:00",
+      "initialValuesDigest": "sha256:0c80ecf94ec2d5c9ca4ccaaa58fe8f0080a1e439d879ec9fe8efb6ee30de5276",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:52+00:00",
+          "podDigest": "sha256:05caa86f77453ff72fb53879bebc54f8ca0b7f3feb755bd9073959e796b87109",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        },
+        "restart": {
+          "time": "2026-12-18T07:08:18+00:00",
+          "podDigest": "sha256:709be034ff8c850fcc7db10f9df2fc5387606d8766fba21ee8a7599f4f1b9455",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        },
+        "change": {
+          "time": "2026-12-18T07:12:08+00:00",
+          "podDigest": "sha256:d7b3b68f6df055260b91fd965d1f08a295d49b3b3374404af80a30a9b525714d",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        },
+        "revert": {
+          "time": "2026-12-18T07:12:42+00:00",
+          "podDigest": "sha256:f31617f63fd7c419dcee33c4194f9d6c26d4328b8e349ceb59def111d7a7b637",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        }
+      },
+      "restored": "2026-12-18T07:15:09+00:00",
+      "audit": "2026-12-18T07:18:35+00:00",
+      "cleanup": "2026-12-18T07:21:49+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:05:09+00:00",
+      "initialValuesDigest": "sha256:cbcbcb74d6231febcd1e26e875964f79094c2b7d2bfb7061030b366614602987",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:53+00:00",
+          "podDigest": "sha256:f3d642335470598dec246d6a057c6505cf8ecd481e6ac804cdf6da264967f492",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        },
+        "restart": {
+          "time": "2026-12-18T07:08:18+00:00",
+          "podDigest": "sha256:e7169b3fa0eea1a0ed38120eda504d51420f647c1b5c25904a8c14c5420ae7fb",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        },
+        "change": {
+          "time": "2026-12-18T07:12:13+00:00",
+          "podDigest": "sha256:8f14ae41d09c22c5ed03365b5ec64fa86f0029e4bb3281821d13f345a8ba7cd1",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        },
+        "revert": {
+          "time": "2026-12-18T07:12:46+00:00",
+          "podDigest": "sha256:f79812e9a8662be8afa84c97e818c60bce6de3bb2245714f5aefcd9cad0ae597",
+          "observedImage": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+        }
+      },
+      "restored": "2026-12-18T07:15:09+00:00",
+      "audit": "2026-12-18T07:18:25+00:00",
+      "cleanup": "2026-12-18T07:20:11+00:00"
+    }
+  }
+}

@@ -1,0 +1,111 @@
+{
+  "id": "code-server",
+  "release": "code",
+  "status": "lab-only",
+  "chart": {
+    "name": "code-server",
+    "version": "3.63.0",
+    "source": "https://github.com/coder/code-server/tree/36d9bd30f01944d9955540059cb3249270cb8583/ci/helm-chart",
+    "archiveDigest": "sha256:8fa007b791186e1884a76539eee34266eb0e7ff74b8e9891e195312d3a283b43",
+    "contentDigest": "sha256:464e88179110aad5e6cc46a7fc7324c401f90afc9c80b05edeaaaa05ada48a6f"
+  },
+  "image": {
+    "ref": "codercom/code-server:4.151.0@sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea",
+    "platforms": {
+      "amd64": "sha256:59680fe0ff95f2c3d5206346503be0cf9b8708021dc667756671c48abbd5f0f8",
+      "arm64": "sha256:32fbdef7dba2a8dbd36dd666ce97d6d2da978ae33b419e2677255ee6deb6e908"
+    }
+  },
+  "testImages": {
+    "busybox": "sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"
+  },
+  "values": {
+    "existingSecret": "login",
+    "persistence": {
+      "existingClaim": "workspace"
+    },
+    "volumePermissions": {
+      "enabled": false
+    },
+    "serviceAccount": {
+      "create": false,
+      "name": "private"
+    },
+    "image": {
+      "tag": "4.151.0@sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:1b6d902ecf07b25f36f0cddf50b3e9013e0de4d304451579b2a054c5f18c5939",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:05:08+00:00",
+      "initialValuesDigest": "sha256:546dfd78f7379a70d772674de31c1c2b8031a20a76e81e4bcbc1e42930950f66",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:51+00:00",
+          "podDigest": "sha256:f371697aed5450fee583a825a660453d7483e2fc9ae5acb1da4e44ced40fa256",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        },
+        "restart": {
+          "time": "2026-12-18T07:08:19+00:00",
+          "podDigest": "sha256:ef5d4eecf576fba92f579c97bd932775f92fcffe32911c75bc5642030c25380b",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        },
+        "change": {
+          "time": "2026-12-18T07:08:43+00:00",
+          "podDigest": "sha256:938c5a6dc1e9c4c4d873e602f64d9667c1d14c4eb08e4d50c311ce227fc8f7f5",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        },
+        "revert": {
+          "time": "2026-12-18T07:08:58+00:00",
+          "podDigest": "sha256:918f61ca4bdc133fac9ae12035af4936259550561244717edb614c701825406e",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        }
+      },
+      "restored": "2026-12-18T07:15:38+00:00",
+      "audit": "2026-12-18T07:18:30+00:00",
+      "cleanup": "2026-12-18T07:21:16+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:05:08+00:00",
+      "initialValuesDigest": "sha256:cb708bff8fc9f3c45fd63de858aecf6e433813f8fee39cac9c19e0acaeb30091",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:54+00:00",
+          "podDigest": "sha256:b05bdaf50ed03f2f67c78d884df94839b2b7d0bd8ef3b4c1d2a7ebdb03c5e29b",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        },
+        "restart": {
+          "time": "2026-12-18T07:08:23+00:00",
+          "podDigest": "sha256:cdd57fcd0b21b4fefb063d21e2397e1f4153c9618be1529fd1a97eff81404a96",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        },
+        "change": {
+          "time": "2026-12-18T07:08:50+00:00",
+          "podDigest": "sha256:203aa994547a0ef5ed5099a268aefa8cc0af9e385ba3efebfc322afc79d3c0f6",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        },
+        "revert": {
+          "time": "2026-12-18T07:09:07+00:00",
+          "podDigest": "sha256:9bbb1871a1d0429c48f4acbb2c949aaa498004a0cbd77caee5a067acf1b8e4be",
+          "observedImage": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+        }
+      },
+      "restored": "2026-12-18T07:16:08+00:00",
+      "audit": "2026-12-18T07:18:22+00:00",
+      "cleanup": "2026-12-18T07:19:39+00:00"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-18",
+  "upstream": "https://github.com/grafana-community/helm-charts/tree/main/charts/grafana",
+  "chartRelease": "2026-12-17",
+  "archive": "https://github.com/grafana-community/helm-charts/releases/download/grafana-15.4.0/grafana-15.4.0.tgz",
+  "registry": "https://hub.docker.com/v2/repositories/docker.io/grafana/grafana/tags/13.4.0-distroless",
+  "license": "pending review",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Create a dashboard and query a test data source after restart.",
+  "blocker": "Use a dedicated volume and an existing administrator Secret. Only allow trusted clients to access the private HTTP service."
+}

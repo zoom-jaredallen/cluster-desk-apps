@@ -1,0 +1,236 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "grafana",
+    "version": "1.0.0",
+    "title": "Grafana",
+    "description": "Build dashboards to monitor services, metrics and logs.",
+    "categories": [
+      "Monitoring"
+    ],
+    "documentation": "https://github.com/grafana-community/helm-charts/tree/main/charts/grafana",
+    "website": "https://grafana.com/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://grafana-community.github.io/helm-charts",
+      "name": "grafana",
+      "version": "15.4.0",
+      "archiveDigest": "sha256:f3f25dab2ff3123f6c2ecce3d7f3699b493d8aaa84f8e302758413794effdd34"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "grafana",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "settings",
+              "mount": "/var/lib/grafana",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "Grafana data",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "persistence",
+                  "existingClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [],
+            "fixedValues": {
+              "rbac": {
+                "create": false
+              },
+              "automountServiceAccountToken": false,
+              "persistence": {
+                "enabled": true
+              },
+              "testFramework": {
+                "enabled": false
+              },
+              "initChownData": {
+                "enabled": false
+              },
+              "image": {
+                "sha": "c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+              },
+              "deploymentStrategy": {
+                "type": "Recreate"
+              },
+              "grafana.ini": {
+                "analytics": {
+                  "reporting_enabled": false,
+                  "check_for_updates": false,
+                  "check_for_plugin_updates": false
+                },
+                "plugins": {
+                  "preinstall_disabled": true
+                }
+              },
+              "resources": {
+                "limits": {
+                  "cpu": "1",
+                  "memory": "1Gi"
+                },
+                "requests": {
+                  "cpu": "100m",
+                  "memory": "128Mi"
+                }
+              }
+            }
+          },
+          "credentials": [
+            {
+              "id": "keys",
+              "purpose": "Grafana administrator",
+              "sources": [
+                "existingSecret"
+              ],
+              "requiredKeys": [
+                "admin-user",
+                "admin-password"
+              ],
+              "secretNamePath": [
+                "admin",
+                "existingSecret"
+              ],
+              "retainOnUninstall": true,
+              "rotation": "Replace the Secret and restart with a new approval."
+            }
+          ],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "web",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "service",
+                    "servicePort": 80,
+                    "targetPort": 3000,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "configmaps",
+              "secrets",
+              "persistentvolumeclaims",
+              "services",
+              "deployments.apps"
+            ],
+            "installerResources": [
+              "configmaps",
+              "deployments.apps",
+              "serviceaccounts",
+              "services"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "Deployment",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "web",
+                "type": "http",
+                "path": "/api/health"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config"
+            ],
+            "backupInputs": [
+              "config"
+            ]
+          },
+          "experience": {
+            "destinations": [
+              {
+                "id": "open",
+                "endpoint": "web",
+                "path": "/login",
+                "audienceRole": "user"
+              }
+            ],
+            "onboarding": [
+              "Sign in with the existing administrator credentials",
+              "Connect a data source",
+              "Create a dashboard"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "private-access",
+              "restart"
+            ],
+            "exclusions": [
+              "external-access"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

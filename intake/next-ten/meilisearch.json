@@ -1,0 +1,106 @@
+{
+  "id": "meilisearch",
+  "release": "meili",
+  "status": "lab-only",
+  "chart": {
+    "name": "meilisearch",
+    "version": "0.42.0",
+    "source": "https://github.com/meilisearch/meilisearch-kubernetes/releases/download/meilisearch-0.42.0/meilisearch-0.42.0.tgz",
+    "archiveDigest": "sha256:313bd511b68c4cc0b5cd5459a41218a9587a7c090fb2933c2b37b1507566562a"
+  },
+  "image": {
+    "ref": "getmeili/meilisearch:v1.56.0@sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4",
+    "platforms": {
+      "amd64": "sha256:3a2dda1ade2280eecb9b777fbe4e27dc82b458e4e335929884481b3850e7cd03",
+      "arm64": "sha256:2917f4db976afded4bee04b2707cf9d94a364e656242875a5f95eb2e49f2dd11"
+    }
+  },
+  "testImages": {
+    "busybox": "sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"
+  },
+  "values": {
+    "persistence": {
+      "enabled": true,
+      "existingClaim": "search"
+    },
+    "auth": {
+      "existingMasterKeySecret": "master"
+    },
+    "environment": {
+      "MEILI_NO_ANALYTICS": "true"
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:493c32cd65590120e4327b1592d998e69f3f62092bc000a89ae0d5f84c93ce10",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:05:25+00:00",
+      "initialValuesDigest": "sha256:29d405edb45084bcc4953a6fcf8875964d57d739eaf286c698d2a71d7167461f",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:57+00:00",
+          "podDigest": "sha256:c9f408d0b85d1bea25740f1aae40ebdcbae562cd96cffd02467f1cc827995c4f",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        },
+        "restart": {
+          "time": "2026-12-18T07:09:12+00:00",
+          "podDigest": "sha256:d1beed617e27395e11beddfeb7e785a04c6a0a8d31f97c784708a57895f8f9b6",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        },
+        "change": {
+          "time": "2026-12-18T07:09:27+00:00",
+          "podDigest": "sha256:3e2331c0eaab0e2caec231f72aea2a02a08b658763e0642280f2ffefc4f26ba6",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        },
+        "revert": {
+          "time": "2026-12-18T07:09:44+00:00",
+          "podDigest": "sha256:41ad842f9cb2ddcd9271527380a73d0be3533bb6a9846b7cdb69d206079e8dc0",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        }
+      },
+      "restored": "2026-12-18T07:16:48+00:00",
+      "audit": "2026-12-18T07:18:28+00:00",
+      "cleanup": "2026-12-18T07:20:44+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:05:25+00:00",
+      "initialValuesDigest": "sha256:2445243228c211ea1d6de42b5d2aafc1d95360363a572c45adef443212a8289b",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:57+00:00",
+          "podDigest": "sha256:eff9809aa65de78e44b47adb4203621f4edb380bfbeaaeeaf9eac59ac5c23522",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        },
+        "restart": {
+          "time": "2026-12-18T07:09:01+00:00",
+          "podDigest": "sha256:3d5fb52473f7b52420fbae46e12288ca012263f61f106fa37c9cffb358f087ff",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        },
+        "change": {
+          "time": "2026-12-18T07:09:16+00:00",
+          "podDigest": "sha256:e48de83707a087d7fabe093a5d15874a8add450d37a8f3acb1ecf7d3b40f5d04",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        },
+        "revert": {
+          "time": "2026-12-18T07:09:39+00:00",
+          "podDigest": "sha256:7aadefde217e1965ecdac94766cf3c6c3346b54bc61e3b23461862866e5b6f47",
+          "observedImage": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+        }
+      },
+      "restored": "2026-12-18T07:16:48+00:00",
+      "audit": "2026-12-18T07:18:32+00:00",
+      "cleanup": "2026-12-18T07:21:18+00:00"
+    }
+  }
+}

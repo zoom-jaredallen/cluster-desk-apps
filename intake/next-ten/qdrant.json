@@ -1,0 +1,127 @@
+{
+  "id": "qdrant",
+  "release": "qdrant",
+  "status": "lab-only",
+  "chart": {
+    "name": "qdrant",
+    "version": "1.20.3",
+    "source": "https://github.com/qdrant/qdrant-helm/releases/download/qdrant-1.20.3/qdrant-1.20.3.tgz",
+    "archiveDigest": "sha256:a6256e420f1875ccda744df06d49d104bf54fbf56fa5bcda029bd4919082f2cd"
+  },
+  "image": {
+    "ref": "docker.io/qdrant/qdrant:v1.20.3@sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649",
+    "platforms": {
+      "amd64": "sha256:8429213d813aadfb69405529ed613147837a092610f25f73624403b5bc929182",
+      "arm64": "sha256:20b988a0de3203649a1a844ff2e881788d93d1f545fbd653149ae87fe9371ec1"
+    }
+  },
+  "testImages": {
+    "registry.suse.com/bci/bci-base:latest": "sha256:29f1dbfeceaa81a9d4977c1915428ea618bd3cd5926e04a33f6583722acd5597"
+  },
+  "values": {
+    "config": {
+      "cluster": {
+        "enabled": false
+      }
+    },
+    "updateVolumeFsOwnership": false,
+    "env": [
+      {
+        "name": "QDRANT__SERVICE__API_KEY",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "api",
+            "key": "key"
+          }
+        }
+      }
+    ],
+    "serviceAccount": {
+      "create": false,
+      "name": "private"
+    },
+    "image": {
+      "tag": "v1.20.3@sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+    },
+    "persistence": {
+      "storageClassName": "local-path",
+      "size": "2Gi"
+    },
+    "args": [
+      "./entrypoint.sh"
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:adce780c8548be56c585b39e7bd0c4dc6cc40cb549f49b46a388a9fd1dc578a5",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:06:25+00:00",
+      "initialValuesDigest": "sha256:4c2463ddeb1269416b258c2d08da565f8b4f63d3a2ca4983094467c82bab7bfc",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:58+00:00",
+          "podDigest": "sha256:cd91fc9d3792c7ab477316a137331b10d256b3e58657ee9bfc73e0d488ab35eb",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        },
+        "restart": {
+          "time": "2026-12-18T07:10:51+00:00",
+          "podDigest": "sha256:eda81fdbe0644493708231f584734b85bed0703f5dfbe6e9541f22480bb814a1",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        },
+        "change": {
+          "time": "2026-12-18T07:11:09+00:00",
+          "podDigest": "sha256:a0936ba5efe3de7c00617e8424091412dd9c24bc3b8e665647d41eefde66b776",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        },
+        "revert": {
+          "time": "2026-12-18T07:11:28+00:00",
+          "podDigest": "sha256:745612a145704ae2b5bcc4790ab31568ae4669eb982cebdb844188ecd08f3e02",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        }
+      },
+      "restored": "2026-12-18T07:17:50+00:00",
+      "audit": "2026-12-18T07:18:24+00:00",
+      "cleanup": "2026-12-18T07:20:14+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:06:24+00:00",
+      "initialValuesDigest": "sha256:b6c0ae05de26a2079c19f5bc1098674338ca6319ae4a48a9f94dd58c268cd99d",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:57+00:00",
+          "podDigest": "sha256:5b58b215b3703f7fd9d145ac24a4e8f6d87d9e01a65e4fc6b67b0cacb0f0dc30",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        },
+        "restart": {
+          "time": "2026-12-18T07:10:42+00:00",
+          "podDigest": "sha256:01701259a24d4ac1a952200179bf337b54a7526442f63493d26a12e59bd8be8a",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        },
+        "change": {
+          "time": "2026-12-18T07:11:02+00:00",
+          "podDigest": "sha256:fa03f1ed86cecc8bd41a205f7b2edcdccd4360f9f9a46b29d3104c221bfcdbd0",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        },
+        "revert": {
+          "time": "2026-12-18T07:11:26+00:00",
+          "podDigest": "sha256:b9905e223623759bf9672f86aed509c20c85e84038e4aaf5b310b96aa6a80bde",
+          "observedImage": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+        }
+      },
+      "restored": "2026-12-18T07:17:26+00:00",
+      "audit": "2026-12-18T07:18:32+00:00",
+      "cleanup": "2026-12-18T07:21:47+00:00"
+    }
+  }
+}

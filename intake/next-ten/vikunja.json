@@ -1,0 +1,121 @@
+{
+  "id": "vikunja",
+  "release": "vikunja",
+  "status": "lab-only",
+  "chart": {
+    "name": "vikunja",
+    "version": "2.6.0",
+    "source": "oci://ghcr.io/go-vikunja/helm-chart/vikunja@sha256:da0fb8f4cfbdeabb12ff5c5238b3f0c71f49ade6ed04ffbe94ea203cdcb54cca",
+    "archiveDigest": "sha256:053ea9b92e9da39a5464f404267c2cac88afa6651176818f4036079011bb3295"
+  },
+  "image": {
+    "ref": "vikunja/vikunja:2.8.0@sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3",
+    "platforms": {
+      "amd64": "sha256:12c860da57e1d354d3a75f01ec6b88acb35ea3a38b213a1b9ecab339d59aa243",
+      "arm64": "sha256:7faf05f6be4b4250b3e7f3d4ef52a9b30d9f3bed758977dadb387a9f3461bc01"
+    }
+  },
+  "testImages": {},
+  "values": {
+    "vikunja": {
+      "ingress": {
+        "main": {
+          "enabled": false
+        }
+      },
+      "env": {
+        "VIKUNJA_SERVICE_PUBLICURL": "https://tasks.example.invalid/",
+        "VIKUNJA_DATABASE_PATH": "/db/vikunja.db"
+      },
+      "persistence": {
+        "data": {
+          "existingClaim": "files"
+        },
+        "database": {
+          "existingClaim": "database"
+        }
+      },
+      "serviceAccount": {
+        "create": false,
+        "name": "private"
+      },
+      "automountServiceAccountToken": false,
+      "image": {
+        "tag": "2.8.0@sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:480d8608c262ba1fcb439ad8d6854631fa04dcfd28d23c03cdaf3273aaaca24c",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:02:29+00:00",
+      "initialValuesDigest": "sha256:ac0b885ee7fe7c14f6dfbd38c50b3b769cbefb40346f3ad631bd91ce58882d07",
+      "volumes": 2,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:04:50+00:00",
+          "podDigest": "sha256:56760a21571fb45cde4c40da98a467021786b49b7018bf44c7b7ceb94d57d6f8",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        },
+        "restart": {
+          "time": "2026-12-18T07:05:24+00:00",
+          "podDigest": "sha256:aeae48eb717504963e308852f19ccd3efa524dfead915b0545cf6d2e56c66b19",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        },
+        "change": {
+          "time": "2026-12-18T07:07:55+00:00",
+          "podDigest": "sha256:f1e4a4e0a450c8cb500e391a481c9b9aec17743614e17ac6dca6c6df057b7b5a",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        },
+        "revert": {
+          "time": "2026-12-18T07:08:07+00:00",
+          "podDigest": "sha256:11a94a2da49d77bbb3c830ac2627e75a7e060324546765cc4691c0c63e6a90bb",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        }
+      },
+      "restored": "2026-12-18T07:17:21+00:00",
+      "audit": "2026-12-18T07:18:24+00:00",
+      "cleanup": "2026-12-18T07:20:13+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:02:29+00:00",
+      "initialValuesDigest": "sha256:cfb4f4fd3f36b61a8eb6afe0d4e0d7c06ab77cd49eb683b837b032624db38ef6",
+      "volumes": 2,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:04:50+00:00",
+          "podDigest": "sha256:022be872b2969fa7192dec3bf352caec033d84c198e0606669c81552ce5c6781",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        },
+        "restart": {
+          "time": "2026-12-18T07:05:24+00:00",
+          "podDigest": "sha256:7ba265529b09dcaedee8136c4cb0e67e128616e1891cdf1192017dab1be094fe",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        },
+        "change": {
+          "time": "2026-12-18T07:07:48+00:00",
+          "podDigest": "sha256:f6b47be06b10877e5ed822622b12d72b6f4ce5092399dcdb4f1e728ea107b357",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        },
+        "revert": {
+          "time": "2026-12-18T07:08:05+00:00",
+          "podDigest": "sha256:613bd7e726fc01a034688cec19de51eefc6515c8e8e8792e7a954dc2f315dd81",
+          "observedImage": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+        }
+      },
+      "restored": "2026-12-18T07:17:22+00:00",
+      "audit": "2026-12-18T07:18:35+00:00",
+      "cleanup": "2026-12-18T07:21:50+00:00"
+    }
+  }
+}

@@ -31,7 +31,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: 8a457894b3ad7684f68dffacc1c8d3c8f5bd7a48
+          ref: 9054d3b2f24c37c5efe4835f5852d0a9fafc5055
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
@@ -65,4 +65,6 @@ jobs:
           curl -fsSL --proto '=https' https://github.com/renovatebot/helm-charts/releases/download/renovate-47.31.1/renovate-47.31.1.tgz -o "$RUNNER_TEMP/charts/renovate.tgz"
           curl -fsSL --proto '=https' https://repos.emqx.io/charts/emqx-enterprise-6.3.3.tgz -o "$RUNNER_TEMP/charts/emqx-enterprise.tgz"
           curl -fsSL --proto '=https' https://helm.openwebui.com/open-webui-19.0.0.tgz -o "$RUNNER_TEMP/charts/open-webui.tgz"
+          curl -fsSL --proto '=https' https://github.com/grafana-community/helm-charts/releases/download/grafana-15.4.0/grafana-15.4.0.tgz -o "$RUNNER_TEMP/charts/grafana.tgz"
+          curl -fsSL --proto '=https' https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-logs-single-0.13.15/victoria-logs-single-0.13.15.tgz -o "$RUNNER_TEMP/charts/victoria-logs-single.tgz"
           python3 -B scripts/fixtures.py --kit "$RUNNER_TEMP/deskapp" --archives "$RUNNER_TEMP/charts"

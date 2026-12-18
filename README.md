@@ -2,6 +2,8 @@
 
 Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/zoom-jaredallen/cluster-desk-apps/pkgs/container/cluster-desk-apps) by default from RC68. The catalog lists 11 apps. The 12 source recipes below include Homarr, which remains outside Preview. A listing never grants access to a cluster. Stable publication and automatic upgrades are disabled.
 
+See the [ten new application trials](intake/next-ten/README.md) for native ARM64 and AMD64 results, and [catalog artwork](preview/icons/README.md) for reviewed image sources. These records do not change the signed catalog.
+
 ## Promote an application
 
 1. Review the source, rights to redistribute chart contents, template, locked images, approved inputs and evidence. Reproduce the package with the pinned kit. Its digest must match `packages.lock`. Add the exact package under `preview/packages/` and its presentation and decision to [offers.json](preview/offers.json). Keep private credentials, real volumes, local keys and cluster identities out of Git.

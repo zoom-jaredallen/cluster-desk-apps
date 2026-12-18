@@ -3,7 +3,7 @@
 set -euo pipefail
 umask 077
 [[ "${GITHUB_ACTIONS:-}" == true && "$RUNNER_ENVIRONMENT" == github-hosted ]]
-case "$APP" in headlamp|jellyfin|stirling-pdf|emqx|open-webui|renovate|rustfs|seerr|valkey|victoria-metrics-single) ;; *) exit 2;; esac
+case "$APP" in headlamp|jellyfin|stirling-pdf|emqx|open-webui|renovate|rustfs|seerr|valkey|victoria-metrics-single|victoria-logs-single|grafana) ;; *) exit 2;; esac
 case "$ARCH/$(uname -m)" in amd64/x86_64|arm64/aarch64) ;; *) exit 2;; esac
 work=$(mktemp -d)
 id=
@@ -64,7 +64,8 @@ case "$APP" in
   rustfs) claims=(settings logs);;
   seerr) kind=statefulset; port=80;path=/api/v1/settings/public;pattern='initialized';claims=(settings);dir=/app/config;;
   valkey) claims=(settings);;
-  victoria-metrics-single) kind=statefulset; claims=(settings);;
+  grafana) claims=(settings);;
+  victoria-metrics-single|victoria-logs-single) kind=statefulset; claims=(settings);;
   headlamp) port=80; path=/; pattern='headlamp'; claims=();;
   jellyfin) port=8096; path=/System/Info/Public; pattern='ServerName'; claims=(settings library); dir=/config;;
   stirling-pdf) port=8080; path=/api/v1/info/status; pattern='UP'; claims=(settings); dir=/configs;;
@@ -109,7 +110,7 @@ probe(){
     [.items[]|select(.metadata.deletionTimestamp==null and .status.containerStatuses[0].ready and
      (([.spec.containers[].image,.spec.initContainers[]?.image]|unique)==($pins|unique)))]|select(length==1)|.[0].metadata.name')
   case "$APP" in
-    emqx|valkey|rustfs|victoria-metrics-single)
+    emqx|valkey|rustfs|victoria-metrics-single|victoria-logs-single|grafana)
       python3 scripts/tasks.py "$work" "$1" "$pod"
       return;;
   esac

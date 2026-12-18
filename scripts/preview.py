@@ -4,6 +4,7 @@ import base64
 import copy
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -126,7 +127,27 @@ def verify_transition(current, candidate):
     )
 
 
+def add_artwork(card, artwork, add, directory=None):
+    """Bind a reviewed local image to this upstream identity in signed cards."""
+    app = card["id"]
+    if app not in artwork:
+        return
+    entry = artwork[app]
+    require(re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", app)
+            and card["website"] == entry["website"], "artwork identity mismatch")
+    path = (directory or ROOT / "preview/icons") / (app + ".png")
+    require(not path.is_symlink() and path.is_file()
+            and 33 <= path.stat().st_size <= 65536, "invalid artwork file")
+    data = path.read_bytes()
+    require(digest(data) == entry["digest"]
+            and data.startswith(b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR")
+            and all(1 <= int.from_bytes(data[i:i+4], "big") <= 512 for i in (16, 20))
+            and b"acTL" not in data, "unreviewed or unsupported artwork")
+    card["iconDigest"] = add(data)
+
+
 def build(directory, jobs, previous, bootstrap):
+    artwork = read(ROOT / "preview/artwork.json")
     offers = read(ROOT / "preview/offers.json")
     pins = read(ROOT / "packages.lock")
     transitions = read(ROOT / "preview/transitions.json")
@@ -264,6 +285,7 @@ def build(directory, jobs, previous, bootstrap):
         )
         if state == "pending":
             card["blocked"] = decision["blocked"]
+        add_artwork(card, artwork, add)
         cards.append(card)
     shards = []
     for start in range(0, len(listings), 128):

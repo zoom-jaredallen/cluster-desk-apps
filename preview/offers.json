@@ -6,6 +6,13 @@
     ],
     "state": "preview"
   },
+  "grafana": {
+    "description": "Build dashboards to monitor services, metrics and logs.",
+    "tags": [
+      "Developer"
+    ],
+    "state": "preview"
+  },
   "headlamp": {
     "description": "Inspect Kubernetes resources and troubleshoot workloads in a browser.",
     "tags": [
@@ -65,6 +72,13 @@
   },
   "valkey": {
     "description": "Cache data and manage queues with an in-memory key-value store.",
+    "tags": [
+      "Developer"
+    ],
+    "state": "preview"
+  },
+  "victoria-logs-single": {
+    "description": "Collect and search logs from your home lab with LogsQL.",
     "tags": [
       "Developer"
     ],

@@ -1,0 +1,104 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "web": "cluster"
+    },
+    "answers": {
+      "config": "settings"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:a729a381a7017c85b8818b9b3003bc65c5f62e7782882aadfd773561b9044e7a",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "victoriametrics/victoria-logs:v1.56.0@sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "network/web/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/web/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/web/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/web/internal/TCP/9428": {
+        "state": "satisfied"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 9428,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "serviceaccounts",
+        "services",
+        "statefulsets.apps"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "StatefulSet",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "settings",
+          "mount": "/storage",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "victoriametrics/victoria-logs:v1.56.0@sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+      ],
+      "digest": "sha256:eab553ef6f9f9d9d7a94f1d4eb13a378976ea4516e051fab08dea8852c78b690"
+    }
+  }
+}

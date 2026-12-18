@@ -1,0 +1,110 @@
+{
+  "intent": {
+    "namespace": "media",
+    "cluster": "fixture",
+    "profile": "private",
+    "release": "test",
+    "audiences": {
+      "web": "cluster"
+    },
+    "answers": {
+      "config": "settings",
+      "keys": "admin"
+    }
+  },
+  "policy": {
+    "revision": "fixture",
+    "packageDigest": "sha256:86ef094cf437633d486450a24161624bc0d17eb4a51f6661c7fdb9e1592c6d00",
+    "namespace": "media",
+    "allow": true,
+    "requiredImages": [
+      "docker.io/grafana/grafana:13.4.0-distroless@sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+    ]
+  },
+  "snapshot": {
+    "namespaceUID": "fixture",
+    "reconciler": "k3s",
+    "facts": {
+      "scope": {
+        "state": "satisfied"
+      },
+      "placement": {
+        "state": "satisfied"
+      },
+      "quota": {
+        "state": "satisfied"
+      },
+      "compatibility": {
+        "state": "satisfied"
+      },
+      "images": {
+        "state": "satisfied"
+      },
+      "authorization": {
+        "state": "satisfied"
+      },
+      "binding/config/settings": {
+        "state": "satisfied",
+        "identity": "uid-settings"
+      },
+      "network/web/internal/scope": {
+        "state": "satisfied"
+      },
+      "network/web/internal/authorization": {
+        "state": "satisfied"
+      },
+      "network/web/internal/binding": {
+        "state": "satisfied"
+      },
+      "network/web/internal/ports-free": {
+        "state": "satisfied"
+      },
+      "network/web/internal/TCP/80": {
+        "state": "satisfied"
+      },
+      "binding/keys/admin": {
+        "state": "satisfied",
+        "identity": "uid-keys"
+      }
+    },
+    "rendered": {
+      "ports": [
+        {
+          "endpoint": "web",
+          "transport": "TCP",
+          "port": 80,
+          "audience": "cluster",
+          "serviceType": "ClusterIP",
+          "route": "none",
+          "tls": "offInternal"
+        }
+      ],
+      "resources": [
+        "configmaps",
+        "deployments.apps",
+        "serviceaccounts",
+        "services"
+      ],
+      "elevated": [],
+      "runtimeAPI": false,
+      "workloads": [
+        {
+          "kind": "Deployment",
+          "count": 1
+        }
+      ],
+      "mounts": [
+        {
+          "input": "config",
+          "purpose": "settings",
+          "mount": "/var/lib/grafana",
+          "readOnly": false
+        }
+      ],
+      "images": [
+        "docker.io/grafana/grafana:13.4.0-distroless@sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+      ],
+      "digest": "sha256:eab553ef6f9f9d9d7a94f1d4eb13a378976ea4516e051fab08dea8852c78b690"
+    }
+  }
+}

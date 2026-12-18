@@ -1,0 +1,12 @@
+{
+  "checked": "2026-12-18",
+  "upstream": "https://github.com/VictoriaMetrics/helm-charts/tree/master/charts/victoria-logs-single",
+  "chartRelease": "2026-12-11",
+  "archive": "https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-logs-single-0.13.15/victoria-logs-single-0.13.15.tgz",
+  "registry": "https://hub.docker.com/v2/repositories/victoriametrics/victoria-logs/tags/v1.56.0",
+  "license": "pending review",
+  "signature": "unverified",
+  "nativeTests": [],
+  "acceptance": "Write a sample, query it after restart and verify retention and capacity settings.",
+  "blocker": "This endpoint has no authentication. Limit it to trusted clients with an enforced network policy. Use a dedicated volume of at least 2 GiB for the seven-day, 1 GiB retention target."
+}

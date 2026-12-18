@@ -1,0 +1,201 @@
+{
+  "apiVersion": "marketplace.clusterdesk.local/v1alpha1",
+  "kind": "ApplicationTemplate",
+  "metadata": {
+    "id": "victoria-logs-single",
+    "version": "1.0.0",
+    "title": "VictoriaLogs",
+    "description": "Collect and search logs from your home lab with LogsQL.",
+    "categories": [
+      "Monitoring"
+    ],
+    "documentation": "https://github.com/VictoriaMetrics/helm-charts/tree/master/charts/victoria-logs-single",
+    "website": "https://victoriametrics.com/"
+  },
+  "spec": {
+    "distribution": {
+      "repository": "https://victoriametrics.github.io/helm-charts",
+      "name": "victoria-logs-single",
+      "version": "0.13.15",
+      "archiveDigest": "sha256:34e7f0a2ea03bc5c7669d2ea53707050f83ae9192619b744431dd255e431d4d3"
+    },
+    "compatibility": {
+      "os": "linux",
+      "architectures": [
+        "arm64",
+        "amd64"
+      ],
+      "reconcilers": [
+        "k3s"
+      ]
+    },
+    "deployment": {
+      "namespace": {
+        "suggestedName": "victoria-logs-single",
+        "preferredIsolation": "dedicated",
+        "choices": [
+          "existing"
+        ]
+      },
+      "profiles": [
+        {
+          "id": "private",
+          "resources": {
+            "workload": "One private instance",
+            "minimum": null,
+            "recommended": null
+          },
+          "storage": [
+            {
+              "input": "config",
+              "purpose": "settings",
+              "mount": "/storage",
+              "readOnly": false
+            }
+          ],
+          "configuration": {
+            "inputs": [
+              {
+                "id": "config",
+                "label": "Log data",
+                "help": "Choose a dedicated writable volume.",
+                "type": "existingFilesystemClaim",
+                "required": true,
+                "valuesPath": [
+                  "server",
+                  "persistentVolume",
+                  "existingClaim"
+                ]
+              }
+            ],
+            "distinctInputs": [],
+            "fixedValues": {
+              "serviceAccount": {
+                "create": true,
+                "automountToken": false
+              },
+              "server": {
+                "retentionPeriod": "7d",
+                "image": {
+                  "tag": "v1.56.0@sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+                },
+                "retentionDiskSpaceUsage": "1GiB",
+                "resources": {
+                  "limits": {
+                    "cpu": "1",
+                    "memory": "1Gi"
+                  },
+                  "requests": {
+                    "cpu": "100m",
+                    "memory": "128Mi"
+                  }
+                }
+              },
+              "vector": {
+                "enabled": false
+              }
+            }
+          },
+          "credentials": [],
+          "dependencies": [],
+          "networking": {
+            "endpoints": [
+              {
+                "id": "web",
+                "applicationProtocol": "http",
+                "ports": [
+                  {
+                    "servicePortName": "http",
+                    "servicePort": 9428,
+                    "targetPort": 9428,
+                    "transport": "TCP"
+                  }
+                ],
+                "defaultAudience": "cluster",
+                "options": [
+                  {
+                    "id": "internal",
+                    "audience": "cluster",
+                    "serviceType": "ClusterIP",
+                    "route": "none",
+                    "tls": "offInternal"
+                  }
+                ],
+                "preferred": {
+                  "cluster": "internal"
+                }
+              }
+            ]
+          },
+          "tls": [
+            {
+              "id": "offInternal",
+              "termination": "none"
+            }
+          ],
+          "permissions": {
+            "hostReads": [
+              "persistentvolumeclaims",
+              "services",
+              "statefulsets.apps"
+            ],
+            "installerResources": [
+              "serviceaccounts",
+              "services",
+              "statefulsets.apps"
+            ],
+            "runtimeApiAccess": false,
+            "elevatedAccess": []
+          },
+          "health": {
+            "workloads": [
+              {
+                "kind": "StatefulSet",
+                "count": 1
+              }
+            ],
+            "checks": [
+              {
+                "endpoint": "web",
+                "type": "http",
+                "path": "/health"
+              }
+            ]
+          },
+          "lifecycle": {
+            "retainExistingClaims": [
+              "config"
+            ],
+            "backupInputs": [
+              "config"
+            ]
+          },
+          "experience": {
+            "destinations": [
+              {
+                "id": "open",
+                "endpoint": "web",
+                "path": "/select/vmui",
+                "audienceRole": "user"
+              }
+            ],
+            "onboarding": [
+              "Restrict access to trusted clients",
+              "Send a sample log line",
+              "Search for it with LogsQL"
+            ]
+          },
+          "qualification": {
+            "scenarios": [
+              "private-access",
+              "restart"
+            ],
+            "exclusions": [
+              "external-access"
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

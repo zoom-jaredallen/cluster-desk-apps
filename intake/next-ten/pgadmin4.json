@@ -1,0 +1,104 @@
+{
+  "id": "pgadmin4",
+  "release": "pgadmin",
+  "status": "lab-only",
+  "chart": {
+    "name": "pgadmin4-helm",
+    "version": "9.18.0",
+    "source": "oci://docker.io/dpage/pgadmin4-helm@sha256:9b6ed0c6e4852328e269941ac224bef60b6b46bea583d60aa9c40e6dc074b344",
+    "archiveDigest": "sha256:67c621c148b4121a8a9ac29a54c7d33cdd716f2714e999d51730c277f4a9925e"
+  },
+  "image": {
+    "ref": "docker.io/dpage/pgadmin4:9.18.0@sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de",
+    "platforms": {
+      "amd64": "sha256:33eb7d070ee7500d1513453773f61df1256fdea08257d4a3f4aebd8cf1cc87cf",
+      "arm64": "sha256:6373d89ab2767c52875aee1aafd3731781abb4a5774f5633f7d9d8762efde536"
+    }
+  },
+  "testImages": {},
+  "values": {
+    "persistence": {
+      "existingClaim": "settings"
+    },
+    "auth": {
+      "existingSecret": "login",
+      "email": "owner@example.org"
+    },
+    "image": {
+      "tag": "9.18.0@sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:8f22563ae7e7b35215754a4539a3366213f555de6bc24b7cf47d339443284829",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:06:20+00:00",
+      "initialValuesDigest": "sha256:e7b1f628e55e0e7447aad1fcf66c6a3979f618ed86cda3d03873a93c942002da",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:11:08+00:00",
+          "podDigest": "sha256:423771775dcc181ecf8220386c1985f52b95e890e653429b17d87089fdc50310",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        },
+        "restart": {
+          "time": "2026-12-18T07:11:48+00:00",
+          "podDigest": "sha256:2c8db53e3a7da5b87d6a8ccfef7278d8d96bc5ee9f591573ba047bdca2018c1d",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        },
+        "change": {
+          "time": "2026-12-18T07:12:23+00:00",
+          "podDigest": "sha256:3e290041322f1b605431cfae834d7b091ada9c6bb5ee0bf6b8ef6cd05e7a5742",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        },
+        "revert": {
+          "time": "2026-12-18T07:13:00+00:00",
+          "podDigest": "sha256:86c240b78f686fd6e4522a2bc6da947264d5cd7f7c7ee11e07dded5caf6a310c",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        }
+      },
+      "restored": "2026-12-18T07:18:21+00:00",
+      "audit": "2026-12-18T07:18:49+00:00",
+      "cleanup": "2026-12-18T07:22:23+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:06:20+00:00",
+      "initialValuesDigest": "sha256:20158d30052b4e8bc529f20d9cc72add086a19820582ed3a82f6d643066872e7",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:11:08+00:00",
+          "podDigest": "sha256:b5ffe9680bc9442d7667360f7fb1bd919e082723d804e47677a9642c3fe35c48",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        },
+        "restart": {
+          "time": "2026-12-18T07:11:53+00:00",
+          "podDigest": "sha256:270fd1e6ddc67c38ada1c05339c7567a566ee6c57d6f8e9d26981c561c0ab4c4",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        },
+        "change": {
+          "time": "2026-12-18T07:12:52+00:00",
+          "podDigest": "sha256:1916aca4429b9345b0b9e1067e1c272dbceaecd82e6c8e69a732bcff6731913b",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        },
+        "revert": {
+          "time": "2026-12-18T07:13:38+00:00",
+          "podDigest": "sha256:a23b025ce5eea30a67a8a2a1feea0a4fe114f1ae1e4b1d9d1aabc9aabb4033d9",
+          "observedImage": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+        }
+      },
+      "restored": "2026-12-18T07:18:27+00:00",
+      "audit": "2026-12-18T07:18:50+00:00",
+      "cleanup": "2026-12-18T07:20:13+00:00"
+    }
+  }
+}

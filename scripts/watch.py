@@ -22,9 +22,12 @@ ADDITIONS = (
     "valkey",
     "victoria-metrics-single",
 )
-PILOTS = ("headlamp", "jellyfin", "stirling-pdf") + ADDITIONS
+INTAKE = ("grafana", "victoria-logs-single")
+PILOTS = ("headlamp", "jellyfin", "stirling-pdf") + ADDITIONS + INTAKE
 OWNERS = {
     "headlamp": "kubernetes-sigs/headlamp",
+    "grafana": "grafana-community/helm-charts",
+    "victoria-logs-single": "victoriametrics/helm-charts",
     "jellyfin": "jellyfin/jellyfin-helm",
     "stirling-pdf-chart": "stirling-tools/stirling-pdf-chart",
     "plex-media-server": "plexinc/pms-docker",
@@ -275,7 +278,7 @@ def evidence(app, dist, rehearsal=False, baseline=False):
             raise ChangedChart(report, message)
         if proposed[0].get("dependencies"):
             require(
-                app in ("renovate", "open-webui", "victoria-metrics-single"),
+                app in ("renovate", "open-webui", "victoria-metrics-single", "victoria-logs-single"),
                 "dependencies need review",
             )
             # Both Chart.lock and every vendored byte were compared above.
@@ -289,7 +292,7 @@ def evidence(app, dist, rehearsal=False, baseline=False):
 def enrollment():
     selected = os.getenv("PROFILE")
     require(not selected or selected in PILOTS, "unknown profile")
-    return (selected,) if selected else ADDITIONS
+    return (selected,) if selected else INTAKE
 
 
 def prepare(app, path, rehearsal=False, bootstrap=False):

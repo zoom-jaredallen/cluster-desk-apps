@@ -1,0 +1,100 @@
+{
+  "id": "memos",
+  "release": "memos",
+  "status": "lab-only",
+  "chart": {
+    "name": "memos",
+    "version": "1.0.0",
+    "source": "https://github.com/usememos/helm/tree/d3ecb9998ebff1ed01797ddb03521c0896b3664d/charts/memos",
+    "archiveDigest": "sha256:6f8d7684625b8635869ec8eaf3c3d45f6db136a64c4e4bd393b17668b8f25c02",
+    "contentDigest": "sha256:2adb1a809745f6333e2fdbf595512475b061c7913b3d360a99a98d4e1571c521"
+  },
+  "image": {
+    "ref": "ghcr.io/usememos/memos:26.11.2@sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616",
+    "platforms": {
+      "amd64": "sha256:3bb5532dfd643aefe6088fe5fa451823728a20f4cff8a2fd9d6d7ef7c27df001",
+      "arm64": "sha256:13a4e4794b604f7b50c422c653451037e1512f64672ed0973648e7a59915d974"
+    }
+  },
+  "testImages": {
+    "busybox:1.37": "sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
+  },
+  "values": {
+    "persistence": {
+      "existingClaim": "settings"
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:b311317336c3041463439bda52fb0f0f2e1067c3198801fa0c2d72632b64c9db",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:02:28+00:00",
+      "initialValuesDigest": "sha256:5b2e83947adafd4ee8f196f0e395e5bae680ca00ca7f6ac479987a5ac9322923",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:04:48+00:00",
+          "podDigest": "sha256:4c481beeb6ba1bad8dbafb0b403007a63b17f72b0f8a54c078c65fb8570fa35b",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        },
+        "restart": {
+          "time": "2026-12-18T07:05:22+00:00",
+          "podDigest": "sha256:9e1b671f3aec06b9a813091a748208603a583ebb6a4f3ad7977c5a098d5ed350",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        },
+        "change": {
+          "time": "2026-12-18T07:07:12+00:00",
+          "podDigest": "sha256:b367845eba492559e76a0ae1e37c4686333de9b230270bb15f01728c2759f186",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        },
+        "revert": {
+          "time": "2026-12-18T07:07:29+00:00",
+          "podDigest": "sha256:304dc08a61eb1bddd82cd5bde60147d309c3f0ee6ede1428474cf42665b4951b",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        }
+      },
+      "restored": "2026-12-18T07:13:45+00:00",
+      "audit": "2026-12-18T07:18:30+00:00",
+      "cleanup": "2026-12-18T07:20:43+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:02:28+00:00",
+      "initialValuesDigest": "sha256:b1e3aa06a1b6ffb07f0c4cb95f0e2eddc03f6ed20a27db386ab208c73edbc92a",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:04:48+00:00",
+          "podDigest": "sha256:e132d03be89aa66a2690a7cd67d464a943d8f8943648dddf2597ae61699e7224",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        },
+        "restart": {
+          "time": "2026-12-18T07:05:23+00:00",
+          "podDigest": "sha256:7e8cf3fdc7f9b73c92d0fcdb624a1530b381b68784f12bdd967e51bd4e1f0236",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        },
+        "change": {
+          "time": "2026-12-18T07:07:12+00:00",
+          "podDigest": "sha256:f093ff253e0ca42b098a77d0d83f742a7a25a3a16edbaa8c4917e2ca85a88e97",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        },
+        "revert": {
+          "time": "2026-12-18T07:07:29+00:00",
+          "podDigest": "sha256:9251acd47e9c40ffe91136f8c58d22bbb21ab4c2f6c788960e44a242aaaa0605",
+          "observedImage": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+        }
+      },
+      "restored": "2026-12-18T07:13:46+00:00",
+      "audit": "2026-12-18T07:18:24+00:00",
+      "cleanup": "2026-12-18T07:19:37+00:00"
+    }
+  }
+}

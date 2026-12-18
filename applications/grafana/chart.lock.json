@@ -1,0 +1,14 @@
+{
+  "archiveDigest": "sha256:f3f25dab2ff3123f6c2ecce3d7f3699b493d8aaa84f8e302758413794effdd34",
+  "helm": "v3.19.0",
+  "kubernetes": "1.34.0",
+  "images": [
+    {
+      "ref": "docker.io/grafana/grafana:13.4.0-distroless@sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c",
+      "platforms": {
+        "amd64": "sha256:6adc6755112249d661f174a9f584cde6043e61b0d74243bbeeb0aa1d09ae9f7d",
+        "arm64": "sha256:ab3abac63a49f68d7f142f5c446cea574409f9c29b7bfa68e0c386bf4b085fb4"
+      }
+    }
+  ]
+}

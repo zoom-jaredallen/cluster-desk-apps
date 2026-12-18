@@ -1,0 +1,108 @@
+{
+  "id": "victoria-logs-single",
+  "release": "logs",
+  "status": "lab-only",
+  "chart": {
+    "name": "victoria-logs-single",
+    "version": "0.13.15",
+    "source": "https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-logs-single-0.13.15/victoria-logs-single-0.13.15.tgz",
+    "archiveDigest": "sha256:34e7f0a2ea03bc5c7669d2ea53707050f83ae9192619b744431dd255e431d4d3"
+  },
+  "image": {
+    "ref": "victoriametrics/victoria-logs:v1.56.0@sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673",
+    "platforms": {
+      "amd64": "sha256:7d586655fd870c28e8b7625227fd3f95b60b49fe51a57e8ac9c07a7f2b718c0a",
+      "arm64": "sha256:f23fd3752b3c1e6ddac916ded98c9e5b08ad41808345c95e41283b36b846030e"
+    }
+  },
+  "testImages": {},
+  "values": {
+    "serviceAccount": {
+      "create": true,
+      "automountToken": false
+    },
+    "server": {
+      "persistentVolume": {
+        "existingClaim": "logs"
+      },
+      "retentionPeriod": "7d",
+      "image": {
+        "tag": "v1.56.0@sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+      },
+      "retentionDiskSpaceUsage": "1GiB",
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:926f2f9cf8194a3560129cdf2a430e5d34ad75f1906b6927a424c0bb3d09b0a1",
+  "runs": {
+    "amd64": {
+      "started": "2026-12-18T07:05:25+00:00",
+      "initialValuesDigest": "sha256:c349021be37014018ee742e4e00798572fdb0b41dc10a8bea1de14e89737b071",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:56+00:00",
+          "podDigest": "sha256:de9100f116530c7297f6a49d85fa47a84f370d61bdd050cee55a25af06fed85a",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        },
+        "restart": {
+          "time": "2026-12-18T07:09:49+00:00",
+          "podDigest": "sha256:db0e7822ee1f185c5a0446079d1364db6423d84ec23a68b9d8d4ab8573bd7e93",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        },
+        "change": {
+          "time": "2026-12-18T07:10:23+00:00",
+          "podDigest": "sha256:d8903a77995b02f57ea518252bb48e3e4b2b5355bd1c4e0d1d92973f06baea69",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        },
+        "revert": {
+          "time": "2026-12-18T07:10:53+00:00",
+          "podDigest": "sha256:f3d03c438b79b1a10cee6994e5720fb9207ee9c58ea91acbb004e98c2605fb1e",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        }
+      },
+      "restored": "2026-12-18T07:16:33+00:00",
+      "audit": "2026-12-18T07:18:21+00:00",
+      "cleanup": "2026-12-18T07:19:43+00:00"
+    },
+    "arm64": {
+      "started": "2026-12-18T07:05:25+00:00",
+      "initialValuesDigest": "sha256:22f67b53240645c7c4e4ca07230430dc2baed7679c97a2dff00e9e0b8b42ec32",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "time": "2026-12-18T07:07:55+00:00",
+          "podDigest": "sha256:f7d8a567da537fa05ea1a6235560f78025859fb62f0f721a751466e0922b517a",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        },
+        "restart": {
+          "time": "2026-12-18T07:09:44+00:00",
+          "podDigest": "sha256:668241f94bcf161a615f9f12f5c6d6ec4867e0dfa508a7118b7bd5e2863660b8",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        },
+        "change": {
+          "time": "2026-12-18T07:10:19+00:00",
+          "podDigest": "sha256:47967846731466cee26c459e4498a77c1b8b7a5484a1221265cd937aa09cd5d2",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        },
+        "revert": {
+          "time": "2026-12-18T07:10:49+00:00",
+          "podDigest": "sha256:fe9a66e10e36c61d4409036901cca8efc2aed10215973bdbfa7ad80765217a62",
+          "observedImage": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+        }
+      },
+      "restored": "2026-12-18T07:16:00+00:00",
+      "audit": "2026-12-18T07:18:28+00:00",
+      "cleanup": "2026-12-18T07:21:22+00:00"
+    }
+  }
+}

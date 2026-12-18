@@ -42,7 +42,12 @@ def secret(name, values):
 
 
 def initialize():
-    if app == "emqx":
+    if app in ("victoria-logs-single", "grafana"):
+        create("NetworkPolicy", "private", apiVersion="networking.k8s.io/v1",
+               spec=dict(podSelector={}, policyTypes=["Ingress"], ingress=[]))
+        if app == "grafana":
+            secret("admin", {"admin-user": user, "admin-password": pw})
+    elif app == "emqx":
         create("ServiceAccount", "emqx-private", automountServiceAccountToken=False)
         secret(
             "emqx-dashboard",
@@ -243,6 +248,47 @@ def valkey(port, seed):
         )
 
 
+def request(port, method, path, data=None, headers=None, statuses=(200,)):
+    conn = http.client.HTTPConnection("127.0.0.1", port, timeout=10)
+    try:
+        conn.request(method, path, data, headers or {})
+        res = conn.getresponse()
+        body = res.read(2 << 20)
+        check(res.status in statuses, f"{method} {path} returned {res.status}")
+        return body
+    finally:
+        conn.close()
+
+
+def logs(port, seed):
+    args = json.loads(k("get", "pod", pod, "-o", "json"))["spec"]["containers"][0]["args"]
+    check("--retentionPeriod=7d" in args and "--retention.maxDiskSpaceUsageBytes=1GiB" in args,
+          "unexpected retention settings")
+    if seed:
+        request(port, "POST", "/insert/jsonline", json.dumps({"_msg": testval}) + "\n",
+                {"Content-Type": "application/stream+json"}, (200, 204))
+    for _ in range(30):
+        rows = request(port, "GET", "/select/logsql/query?query=" + testval)
+        if any(json.loads(row).get("_msg") == testval for row in rows.splitlines()):
+            return
+        time.sleep(1)
+    raise RuntimeError("retained log missing")
+
+
+def grafana(port, seed):
+    import base64
+
+    headers = {"Authorization": "Basic " + base64.b64encode(f"{user}:{pw}".encode()).decode(),
+               "Content-Type": "application/json"}
+    request(port, "GET", "/api/user", statuses=(401,))
+    if seed:
+        model = {"uid": testval, "title": testval, "panels": []}
+        request(port, "POST", "/api/dashboards/db", json.dumps({"dashboard": model}), headers)
+    body = request(port, "GET", "/api/dashboards/uid/" + testval, headers=headers)
+    check(json.loads(body)["dashboard"]["title"] == testval, "dashboard missing")
+    check(json.loads(request(port, "GET", "/api/health"))["database"] == "ok", "database unavailable")
+
+
 def metrics(port, seed):
     def request(method, path, data=None):
         conn = http.client.HTTPConnection("127.0.0.1", port, timeout=8)
@@ -333,6 +379,8 @@ if __name__ == "__main__":
             "valkey": (6379, valkey),
             "emqx": (1883, mqtt),
             "victoria-metrics-single": (8428, metrics),
+            "victoria-logs-single": (9428, logs),
+            "grafana": (3000, grafana),
         }[app]
         with tunnel(port) as local:
             task(local, mode == "seed")

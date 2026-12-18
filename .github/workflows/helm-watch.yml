@@ -22,7 +22,7 @@ on:
 env:
   PROFILE: ${{ inputs.profile || '' }}
   BOOTSTRAP: 'false'
-  ENROLL: ${{ inputs.enroll || false }}
+  ENROLL: ${{ inputs.enroll || github.event_name == 'push' }}
 permissions:
   contents: read
 concurrency:
@@ -94,7 +94,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
           repository: zoom-jaredallen/cluster-desk
-          ref: 8a457894b3ad7684f68dffacc1c8d3c8f5bd7a48
+          ref: 9054d3b2f24c37c5efe4835f5852d0a9fafc5055
           path: kit
           persist-credentials: false
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16
