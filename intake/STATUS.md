@@ -2,6 +2,8 @@
 
 **100 distinct projects** · 12 qualified for Preview · 24 with lab trials only · 64 awaiting complete trials
 
+See the [Pi5 and Kubelab test matrix](labs/README.md) for individual Helm, fixture and dry-run results.
+
 | Evidence | AMD64 | ARM64 |
 | --- | ---: | ---: |
 | Lab or Preview | 36 | 36 |

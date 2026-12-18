@@ -4,6 +4,8 @@ Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/
 
 The [application tracker](intake/STATUS.md) covers **100 distinct projects**. It separates AMD64 and ARM64 lab results from published Preview qualification. Twenty-four projects have lab trials only. Twelve have signed Preview profiles. The other 64 await complete trials.
 
+The [Pi5 and Kubelab test matrix](intake/labs/README.md) distinguishes live Helm installs, modified test workloads and server-side dry runs for all 100 projects. [Test notes](intake/labs/METHOD.md) describe what each check proves.
+
 Browse [71 application charts in 12 categories](intake/helm/CATALOG.md) and 15 supporting charts. [16 applications completed native trials](intake/native/README.md) on ARM64 and AMD64. [55 await native trials](intake/native/QUEUE.md). These charts remain outside signed Preview.
 
 See the [ten new application trials](intake/next-ten/README.md) for native ARM64 and AMD64 results, and [catalog artwork](preview/icons/README.md) for reviewed image sources. These records do not change the signed catalog.

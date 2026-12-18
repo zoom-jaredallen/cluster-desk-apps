@@ -1,0 +1,4074 @@
+{
+  "clusters": {
+    "pi5": {
+      "at": "2026-12-18T19:48:00+00:00",
+      "version": "1.37.3"
+    },
+    "kubelab": {
+      "at": "2026-12-18T19:47:47+00:00",
+      "version": "1.36.3"
+    }
+  },
+  "apps": {
+    "alertigate": {
+      "source": "sha256:ad37a4a3f5984c0b75448fbb6c274c6591250ae72a9bc5e4af733005b006225d",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 3
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 3
+        }
+      }
+    },
+    "alertmanager": {
+      "source": "sha256:c2fd3ec532caa788cb36e8f9b21477f993e5bce5ef193f971c81ffa48dd9cc16",
+      "runs": {
+        "pi5": {
+          "app": "alertmanager",
+          "site": "pi5",
+          "started": "2026-12-18T20:29:09+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:29:44+00:00",
+              "pod": "sha256:72a2f789fbdc8a7799320352c488882f093898a7ff7cdb6e5c3136e0cd0a6b82",
+              "image": "sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:30:06+00:00",
+              "pod": "sha256:cd357ccf53f5bda39134c37a48069b97eaaa287aa75527a6901fe3149016b80b",
+              "image": "sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09"
+            }
+          ],
+          "cleanup": true,
+          "stage": "experiment",
+          "archive": "sha256:24e0fa7bddcc999913277b22c84d40e209d6b97baaeaca638f9f772c80a4d8a2",
+          "values": "sha256:b8cf038482eeaae583e64a2a569169f7c7a970b6895367a3b8a6fd5beec2194b",
+          "state": "pass",
+          "ended": "2026-12-18T20:30:27+00:00"
+        },
+        "arm": {
+          "app": "alertmanager",
+          "site": "arm",
+          "started": "2026-12-18T19:52:28+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:52:48+00:00",
+              "pod": "sha256:87b54d0235d1ae90ddb70a53c050d60f981170d74bf8a8bea7718edbcfd8a52a",
+              "image": "sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:52:55+00:00",
+              "pod": "sha256:85f142e16b88a1d9c44a6246efa30ec349ca7b629c47c082ceae1c3f447a5f3d",
+              "image": "sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09"
+            }
+          ],
+          "cleanup": true,
+          "stage": "experiment",
+          "archive": "sha256:24e0fa7bddcc999913277b22c84d40e209d6b97baaeaca638f9f772c80a4d8a2",
+          "values": "sha256:75f320542f0fafe88cb6369c5efef6527a17cb730e07c2115bcf50b2eb1883a2",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:28+00:00"
+        },
+        "amd": {
+          "app": "alertmanager",
+          "site": "amd",
+          "started": "2026-12-18T19:52:28+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:52:42+00:00",
+              "pod": "sha256:49ab1bdb913d9314525b0a932a579a29598a417476123137a48966d81aaf4f50",
+              "image": "sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:52:46+00:00",
+              "pod": "sha256:2f8388ca3ed2b3311901b3c238a215f839c5fa9d2a87821464366dc9bc30ddc5",
+              "image": "sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09"
+            }
+          ],
+          "cleanup": true,
+          "stage": "experiment",
+          "archive": "sha256:24e0fa7bddcc999913277b22c84d40e209d6b97baaeaca638f9f772c80a4d8a2",
+          "values": "sha256:e543d97a79cccc9a69301a05be555a6b50ef77d4d7275589c540bd06a4c63de7",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:17+00:00"
+        }
+      }
+    },
+    "hertzbeat": {
+      "source": "sha256:1256729fe4cc8d1654462f7fa7a226809bc5a4d8309b03dba8801401542f6f28",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 4
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 4
+        }
+      }
+    },
+    "polaris": {
+      "source": "sha256:89d4cf4a4fb785ebe4f72a50ae67008b4b22c191923a5afc31f2a55be5d87ec3",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "superset": {
+      "source": "sha256:890d491c4a74344b1baac3cc5a303dccee302fc99507fa7936c4b3095b5591d8",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        }
+      }
+    },
+    "arkeep": {
+      "source": "sha256:e5e972b80bfa9dffad05daacbba07a69ace4c87158f522850f3d2926edd5425a",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "athens-proxy": {
+      "source": "sha256:7afde98b4123cfbc8311a9d2e5452284d47f80ebe9a41743fb6302281eadf758",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "authelia": {
+      "source": "sha256:acd8a9f3c4e52e6adad371efa337bf88e4bc1fdb088a13b3a47e9f5c8683f9d8",
+      "checks": {
+        "pi5": {
+          "screen": "schema",
+          "status": "schema",
+          "count": 0
+        },
+        "kubelab": {
+          "screen": "schema",
+          "status": "schema",
+          "count": 0
+        }
+      }
+    },
+    "authentik": {
+      "source": "sha256:94a460d6677697a3ae15f993b23c94eda1e10cd6024646bca2430a06f2f0febb",
+      "checks": {
+        "pi5": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "backstage": {
+      "source": "sha256:8bc5c6e38683b08292cf3a1ab0acf1632db1a45961be325ac7bbe4039fb931ba",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "beaverdeck": {
+      "source": "sha256:7078ca8419200b2cbb318bb6f2582318b6d8bc445564daa0ff6cd4138f0302ee",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "beszel": {
+      "source": "sha256:81844b9715d8ac7330f857ddc7ca930da541dc7dea7942c7873ee2348f6e4cbb",
+      "checks": {
+        "pi5": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "betterdb-monitor": {
+      "source": "sha256:1b1614f1a774d60a5adf5fbe96c80a92fc570331cd974d8337f961448c3f7afa",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "chouse-ui": {
+      "source": "sha256:ad9e9656e80be8043d755453215b050878a63d3f77f375c3b03494b6f3a77238",
+      "checks": {
+        "pi5": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "cloudprober": {
+      "source": "sha256:3cb6065cef2b28c5785bd297aed1012814045cf325d2c0bc9ef030ddb99f6be9",
+      "runs": {
+        "pi5": {
+          "app": "cloudprober",
+          "site": "pi5",
+          "started": "2026-12-18T19:51:10+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:52:03+00:00",
+              "pod": "sha256:e5eb38044db39447e6f08e5048b460cd94f8819b551c224010a6d80cb6650b4b",
+              "image": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:52:26+00:00",
+              "pod": "sha256:333efff5c2ae0ce040bfd4021666d2e8b8cf87d92de7152fcc5550a56202ba6d",
+              "image": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:c52baae834e86f19615236bbfd653d848ae493cef129bf2d0eff211fee6ccaeb",
+          "values": "sha256:250e3cc118bed2f49730a4c9b20e2345d485b63686fb128abd9afa32eda9146c",
+          "state": "pass",
+          "ended": "2026-12-18T19:52:50+00:00"
+        },
+        "arm": {
+          "app": "cloudprober",
+          "site": "arm",
+          "started": "2026-12-18T19:48:39+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:48:54+00:00",
+              "pod": "sha256:89d9b06e692292b9521775a5a6c4f3dabf9c080d559712848f90336c0f65c3f6",
+              "image": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:49:06+00:00",
+              "pod": "sha256:49d4c55387760331729d6f6b85d96b1a9063b9b1aa20ebe3bf02668a7730ee06",
+              "image": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:c52baae834e86f19615236bbfd653d848ae493cef129bf2d0eff211fee6ccaeb",
+          "values": "sha256:f5f79045f80427c11f0f769a2c0879b3e59389f642fc97daf917d4eb9ecc55d5",
+          "state": "pass",
+          "ended": "2026-12-18T19:49:24+00:00"
+        },
+        "amd": {
+          "app": "cloudprober",
+          "site": "amd",
+          "started": "2026-12-18T19:48:25+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:48:39+00:00",
+              "pod": "sha256:4d16779c73640c62b843ee5fd1c8c76c6b93bd007e233a2b8708fb13f61c0518",
+              "image": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:48:51+00:00",
+              "pod": "sha256:3376f10eb71b762cb0558d63e645c52102120ce00bdbebb7cdffa70a0602817c",
+              "image": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:c52baae834e86f19615236bbfd653d848ae493cef129bf2d0eff211fee6ccaeb",
+          "values": "sha256:8b8e21a33a05712528117ae887f652e5e351fa19d0d43c8d6f9f44929e4fed1e",
+          "state": "pass",
+          "ended": "2026-12-18T19:49:07+00:00"
+        }
+      }
+    },
+    "cockroachdb": {
+      "source": "sha256:82ee8c177e5560ca1c3ab0dca274f7a87f94d99e923482dc5ea9e14860bf181d",
+      "checks": {
+        "pi5": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 6
+        },
+        "kubelab": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 6
+        }
+      }
+    },
+    "code-server": {
+      "source": "sha256:35aae485095e7133e7f3b2bd26b7d20ca8222613dc73bc7c5526a54ef06d4770",
+      "runs": {
+        "pi5": {
+          "app": "code-server",
+          "site": "pi5",
+          "started": "2026-12-18T20:07:45+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:11:27+00:00",
+              "pod": "sha256:269397c319a9df9b2b17ad03ad8b4eead132686941d7a3a767fa17a1b597f184",
+              "image": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:12:00+00:00",
+              "pod": "sha256:4fea5d76b09c69d50eac8c060ec4c75133d7a5623037070ed08ed74a9f0e6c59",
+              "image": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:8fa007b791186e1884a76539eee34266eb0e7ff74b8e9891e195312d3a283b43",
+          "values": "sha256:f75563f725e96eaa4f4579b8a006b305fc56024acb5be3f4be7117492c1f768e",
+          "state": "pass",
+          "ended": "2026-12-18T20:13:12+00:00"
+        },
+        "arm": {
+          "app": "code-server",
+          "site": "arm",
+          "started": "2026-12-18T19:52:47+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:16+00:00",
+              "pod": "sha256:8ff39f7509ab90f513a02d7736db87b8adcf601b8a6e7c87d87ce384263fb9e9",
+              "image": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:53:27+00:00",
+              "pod": "sha256:adfb64049b9c36bb3cc4d6a0a5ff028a28ce63a3d9efa35968f0e65581809d8e",
+              "image": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:8fa007b791186e1884a76539eee34266eb0e7ff74b8e9891e195312d3a283b43",
+          "values": "sha256:00a28ffdfe967bd2e4dd0b7aaaeeb225ed5e12d78a058ce66dabe1e4a93594aa",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:58+00:00"
+        },
+        "amd": {
+          "app": "code-server",
+          "site": "amd",
+          "started": "2026-12-18T19:51:34+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:51:46+00:00",
+              "pod": "sha256:5365088d6dc216f07d455b238cf97c90d124f4ac16555591244ee4377a53074b",
+              "image": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:51:51+00:00",
+              "pod": "sha256:06ff9b42a827a1bb5f58cdcbfe8e804f9a47c505386ba548a9e6882554517f5a",
+              "image": "sha256:b38b1610d4571f3d63ef45ee6382ec5737fc333224f3e2e5a10e53bcead028ea"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:8fa007b791186e1884a76539eee34266eb0e7ff74b8e9891e195312d3a283b43",
+          "values": "sha256:cd16bc2bf41f8c139d0bc151ede00826c77c2ff070779005749fab89a7aaa3cb",
+          "state": "pass",
+          "ended": "2026-12-18T19:52:19+00:00"
+        }
+      }
+    },
+    "coder": {
+      "source": "sha256:3325a664f31a78605a8cb294d8ff2ca68722b6ba7346a342ba0df52f947bd09c",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "emqx": {
+      "source": "sha256:51300935b91a965763ea2c43b51b74911c823e7877bb3139f926aea7fd28d675",
+      "runs": {
+        "pi5": {
+          "app": "emqx",
+          "site": "pi5",
+          "started": "2026-12-18T20:06:03+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:09:02+00:00",
+              "pod": "sha256:1e9f28ba505e6eaa4f15abcde1c658b0773ee6a1695de0ebe907cee5ed509807",
+              "image": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:12:11+00:00",
+              "pod": "sha256:93421ff15bdb7d31092d9ae880730b81b5e879fb5de8e652852a61a5c3174a1d",
+              "image": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9",
+          "values": "sha256:bac15b77b4ee464d2de9d1dc8f23b3d7b7ceb7f42431d5562042f314878d5507",
+          "state": "pass",
+          "ended": "2026-12-18T20:12:52+00:00"
+        },
+        "arm": {
+          "app": "emqx",
+          "site": "arm",
+          "started": "2026-12-18T19:54:49+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:56:32+00:00",
+              "pod": "sha256:4768a53892f849cef76d36f624b273b1e668cef7f6f7bc5076398d569aadb91c",
+              "image": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:57:51+00:00",
+              "pod": "sha256:7386b39bf3b8bb0cecdce83234a6327332e2e4fece8d95b4d964b39fcdbdbd30",
+              "image": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9",
+          "values": "sha256:10e3acde2493620500d508715be38b30339f1cdbe1395c7ab175499b530769b7",
+          "state": "pass",
+          "ended": "2026-12-18T19:58:12+00:00"
+        },
+        "amd": {
+          "app": "emqx",
+          "site": "amd",
+          "started": "2026-12-18T19:53:57+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:54:22+00:00",
+              "pod": "sha256:2fdc404d803dc1645c25ccaf9542495bc07c225291def5fb4e956c638e65c7de",
+              "image": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:38+00:00",
+              "pod": "sha256:fcc0c2f8fa7b61e167a7d76f702f01acdd835f9d94379ca9cd1cbed989eda4b3",
+              "image": "sha256:54778dba62a5cbcb03ca381c9bceb3d8a87cab9e3da155ed3607d994454df900"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:ebe17db8a4a1ed7fdd76a8e7b05d21f5b9b2fe31362a17437f6220e08e1e2ae9",
+          "values": "sha256:ed07023bc65eccea14146179cc52bb327e8a4aaaaf8ec435fc0af8cba172df9b",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:59+00:00"
+        }
+      }
+    },
+    "flagsmith": {
+      "source": "sha256:83905b6264be8744f8243042b69bc1d6fd79e62ba38061f15c3c68003665c965",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "forgejo": {
+      "source": "sha256:f121464175bf594a5e9b3093125e8929c7a6e5cbbd720f419bcfe602f91cffbe",
+      "runs": {
+        "pi5": {
+          "app": "forgejo",
+          "site": "pi5",
+          "started": "2026-12-18T19:53:18+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:56:07+00:00",
+              "pod": "sha256:b47f292f9618da3ba6f4dee0eade9dff5c72799ce886fa228882ee5757fa1a81",
+              "image": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:58:40+00:00",
+              "pod": "sha256:630a52acd143818c9b466bb57e3c2a04bd12275e02f175777993530c7bdfb852",
+              "image": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:6b7c01804d48cf1fce32e6f78f8aefd7d225c20af8e5a103d2287aca39387fad",
+          "values": "sha256:28f4fe97708e3618afc7a6cdc621e1bec49efa8cf539c59ee8a305124defad87",
+          "state": "pass",
+          "ended": "2026-12-18T20:00:41+00:00"
+        },
+        "arm": {
+          "app": "forgejo",
+          "site": "arm",
+          "started": "2026-12-18T19:49:13+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:49:47+00:00",
+              "pod": "sha256:bd4fd46500e0533c4e6c371c02ad9a65a608d86d77c13f2013a9db4e99e2b410",
+              "image": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:07+00:00",
+              "pod": "sha256:2c55a83ed1c388452d196ca41fbf9d98cb03034d62857b9dd42fb4c9da48ff34",
+              "image": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:6b7c01804d48cf1fce32e6f78f8aefd7d225c20af8e5a103d2287aca39387fad",
+          "values": "sha256:7636e84c6ebce1eae171f65b6c5753a876b44b6185159f5bc2277797792b3bf0",
+          "state": "pass",
+          "ended": "2026-12-18T19:50:35+00:00"
+        },
+        "amd": {
+          "app": "forgejo",
+          "site": "amd",
+          "started": "2026-12-18T19:48:34+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:49:00+00:00",
+              "pod": "sha256:4db21c2e856c9a806cfa66132f8c2ae96e2dd2f7abf192ac3c7ddab8a1d1a2d8",
+              "image": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:49:17+00:00",
+              "pod": "sha256:9553afeef28f9cd0f4bb462c9a826198785c6f3430f16e36756cce609aff4c6f",
+              "image": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:6b7c01804d48cf1fce32e6f78f8aefd7d225c20af8e5a103d2287aca39387fad",
+          "values": "sha256:afdbb79f160138cdfb2bceb26a68b5109027ff21078d6de285101d51e406802c",
+          "state": "pass",
+          "ended": "2026-12-18T19:49:45+00:00"
+        }
+      }
+    },
+    "gitea": {
+      "source": "sha256:703ed45105616af5ed14b0b9df695a54be947e0ada91083bc5dc3a1828dc6aaa",
+      "runs": {
+        "pi5": {
+          "app": "gitea",
+          "site": "pi5",
+          "started": "2026-12-18T20:32:10+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:33:29+00:00",
+              "pod": "sha256:89cd3242d86ee8d3656dd888e18a34a773e888b0993961ee8516518dad4f9279",
+              "image": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:34:58+00:00",
+              "pod": "sha256:f6b1bdbdb62e2798630bbfe631b8ab37b61f08b09a5d12206339ab2852d203f0",
+              "image": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:5881ef9c59400bee2d5547e77c4cd0efb925143c2f5d93fb4f38446db76b0167",
+          "values": "sha256:6e3e178a8a75796c68b1a37ce25f8dff1e875c71acacd4190297049b6a68d1ae",
+          "state": "pass",
+          "ended": "2026-12-18T20:36:28+00:00"
+        },
+        "arm": {
+          "app": "gitea",
+          "site": "arm",
+          "started": "2026-12-18T19:53:58+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:54:36+00:00",
+              "pod": "sha256:931bcaf996707766d9979364479f991f823cf955bed924a6304148ce1cf99cba",
+              "image": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:57+00:00",
+              "pod": "sha256:269793457937d792fb335148f4528577457859c439671f80f6b18bd028f795ae",
+              "image": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:5881ef9c59400bee2d5547e77c4cd0efb925143c2f5d93fb4f38446db76b0167",
+          "values": "sha256:15b63806b426a4bdc25eb6c5fd340ee5dbbcfde0bddde61c06f1f77d3c0fd2c0",
+          "state": "pass",
+          "ended": "2026-12-18T19:55:28+00:00"
+        },
+        "amd": {
+          "app": "gitea",
+          "site": "amd",
+          "started": "2026-12-18T19:52:19+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:52:47+00:00",
+              "pod": "sha256:ab9ae29679567c6ad1359e81d1d124d28bdedf68f10707538dcc9b15652fd701",
+              "image": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:53:04+00:00",
+              "pod": "sha256:f80c66de85b3e5ea64931bc86b9099bcd06ee0e545bbb15d050f1c45062a28cb",
+              "image": "sha256:414ba5b2b1163480e9ed4213a989cd798579cfa88582a2359303273009b2b852"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:5881ef9c59400bee2d5547e77c4cd0efb925143c2f5d93fb4f38446db76b0167",
+          "values": "sha256:084190993f1b53c0014111b2b109f8b0d87311e76bd26b946d7091739e0f16de",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:37+00:00"
+        }
+      }
+    },
+    "gocd": {
+      "source": "sha256:7be2d79e85104e2d669984270af0ff5beb47a5e645b965447c5f92d925c42c88",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "grafana": {
+      "source": "sha256:6c151683ffa8ad0e3cbf9cb48daf125a946affced87dd16af2281370b1e12393",
+      "runs": {
+        "pi5": {
+          "app": "grafana",
+          "site": "pi5",
+          "started": "2026-12-18T20:19:01+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:20:35+00:00",
+              "pod": "sha256:6cd135f34f1b9aca20c97f976d598e6f8ce3544ecd249baede782d552d9dc0fb",
+              "image": "sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:20:56+00:00",
+              "pod": "sha256:f065ae33dfd1102644cce63e6b3153b023c1389b2b61bb1eadad99a2b7cf8008",
+              "image": "sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:f3f25dab2ff3123f6c2ecce3d7f3699b493d8aaa84f8e302758413794effdd34",
+          "values": "sha256:f8d2bc6b644a126b29e6a3a6bce90c0f0d65de3e06fc26493e99423b90f751ad",
+          "state": "pass",
+          "ended": "2026-12-18T20:21:24+00:00"
+        },
+        "arm": {
+          "app": "grafana",
+          "site": "arm",
+          "started": "2026-12-18T19:49:12+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:49:54+00:00",
+              "pod": "sha256:97b512e390f9f567a2f943418772e8159b58dc284c6fa18ffe4f97c89e679be5",
+              "image": "sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:11+00:00",
+              "pod": "sha256:8bc735707907b8f2615d3aba745721d35a2f0a4f2c8404ddf9e2889feb38dfa9",
+              "image": "sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:f3f25dab2ff3123f6c2ecce3d7f3699b493d8aaa84f8e302758413794effdd34",
+          "values": "sha256:a52e6b652837cbda8bc08246ca4239cafab4c23ff5fa6b827dddec1487baacf2",
+          "state": "pass",
+          "ended": "2026-12-18T19:50:40+00:00"
+        },
+        "amd": {
+          "app": "grafana",
+          "site": "amd",
+          "started": "2026-12-18T19:49:04+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:49:24+00:00",
+              "pod": "sha256:fcdb906f8cb0825adb5a6c005af676fae5997942f8604d08a105c92801bc9fce",
+              "image": "sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:49:37+00:00",
+              "pod": "sha256:e63999560c54c680935cf8f3c1212b92942bce53d77464530e55223351d7d0cf",
+              "image": "sha256:c8375d4bd9cdcf5c1fb69c501ed108a775df732778a7e1926f8570ab2b64b88c"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:f3f25dab2ff3123f6c2ecce3d7f3699b493d8aaa84f8e302758413794effdd34",
+          "values": "sha256:f878a042fe3aa59909a505911ef9ddfdbf91654621c58024e367fbd02d083837",
+          "state": "pass",
+          "ended": "2026-12-18T19:50:08+00:00"
+        }
+      }
+    },
+    "loki": {
+      "source": "sha256:75d0bcf66a4f8fbb7ef9a601a93f7299620962df6dd1d038eda41bd994ccaec5",
+      "runs": {
+        "pi5": {
+          "app": "loki",
+          "site": "pi5",
+          "started": "2026-12-18T21:14:44+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T21:16:18+00:00",
+              "pod": "sha256:fdf5cfb74df2230bc76ace671775a51884712dc5559082cc2af4e121564b66fa",
+              "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T21:17:19+00:00",
+              "pod": "sha256:9d4c0d37bafa97d65cca2ad5925e38047ca4fc690a29344688f77f0f9a12f959",
+              "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:f01e73e3514e2cd2cb67da5228d7d78d1e8dfa0bb1cfe283e6afbc5fad13860d",
+          "values": "sha256:1760a5ecc112f916337c545c05f87619911e75cdffd4081b15aa60255908b7aa",
+          "state": "pass",
+          "ended": "2026-12-18T21:18:02+00:00"
+        },
+        "arm": {
+          "app": "loki",
+          "site": "arm",
+          "started": "2026-12-18T19:55:53+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:57:00+00:00",
+              "pod": "sha256:a7020de52fe39c6cdac1866cde815207a4b263f4c664998fc2a5cdc9de4a00ef",
+              "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:57:48+00:00",
+              "pod": "sha256:3493da3bdb2eff3ce98350b6e1a31ec9b8b8b4165b367aa481d412a399011244",
+              "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:f01e73e3514e2cd2cb67da5228d7d78d1e8dfa0bb1cfe283e6afbc5fad13860d",
+          "values": "sha256:4a398003b9263ea6145c6e15e17476d13655a1f78c4d97367ac07d1313944851",
+          "state": "pass",
+          "ended": "2026-12-18T19:58:13+00:00"
+        },
+        "amd": {
+          "app": "loki",
+          "site": "amd",
+          "started": "2026-12-18T19:55:27+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:56:18+00:00",
+              "pod": "sha256:9764c4295479d92f3de97e9ddc7723709b170164535ac91b76e8d90deb1ea02b",
+              "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:57:03+00:00",
+              "pod": "sha256:953d188f69aff59dce182fd90f67e20fc8474bb3f1b5ae485ffda917eba5f921",
+              "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:f01e73e3514e2cd2cb67da5228d7d78d1e8dfa0bb1cfe283e6afbc5fad13860d",
+          "values": "sha256:1fbb51fa06dbe25864efa546ce8221d596fc8e799f66ac330d842103893cfbe6",
+          "state": "pass",
+          "ended": "2026-12-18T19:57:32+00:00"
+        }
+      }
+    },
+    "mimir-distributed": {
+      "source": "sha256:db84d3c9716723ee213afe1f750a7dd6e0e7e86cf8edcd5519c1cd7b6a88f5e7",
+      "checks": {
+        "pi5": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 20
+        },
+        "kubelab": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 20
+        }
+      }
+    },
+    "pyroscope": {
+      "source": "sha256:593084a6f2d0aff0694b7997068f9fbb41b6479f9090227e7c34d22f7ab2a820",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "tempo": {
+      "source": "sha256:92feac59d11ebd88efa11f2c7fe388159fcefe902a4f364f19fb8d25187cf938",
+      "runs": {
+        "pi5": {
+          "app": "tempo",
+          "site": "pi5",
+          "started": "2026-12-18T20:26:04+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:27:03+00:00",
+              "pod": "sha256:01f326926056f7f443ed9ee657cad161c03c11f4bb826a627c8359df575a06ff",
+              "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:28:08+00:00",
+              "pod": "sha256:e4ec311404f9c6ad229aeb6a71a5c4f51713cfc3f85fb21e0d32054fa7800e0c",
+              "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:88ee1ed73b6b660b65ea22ad30085b139988ae96c75d03892d053b8c9dc6c0e7",
+          "values": "sha256:22f71383c533c5fe1c4e68cdfde15f5fd75fb4bd199b4b7e3ca7477cea44cc1d",
+          "state": "pass",
+          "ended": "2026-12-18T20:29:08+00:00"
+        },
+        "arm": {
+          "app": "tempo",
+          "site": "arm",
+          "started": "2026-12-18T19:53:16+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:49+00:00",
+              "pod": "sha256:0c5e54dd7b89dfcd983511c5e73595e70aed2b2e362801b5cc7761ba43a4c8b1",
+              "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:46+00:00",
+              "pod": "sha256:0a77de542ed0291759b750239e0353ccd3879c684479aa7a376f85ae1d2d7921",
+              "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:88ee1ed73b6b660b65ea22ad30085b139988ae96c75d03892d053b8c9dc6c0e7",
+          "values": "sha256:505dd6259f05952413c493f78241a3426f594ce0f665c7f83c424040bbbe8d3d",
+          "state": "pass",
+          "ended": "2026-12-18T19:55:53+00:00"
+        },
+        "amd": {
+          "app": "tempo",
+          "site": "amd",
+          "started": "2026-12-18T19:52:53+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:26+00:00",
+              "pod": "sha256:1880613c19b9b53f919987c5d548334e09e671d93096727a21f3c1872e0160d4",
+              "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:20+00:00",
+              "pod": "sha256:ee33856dc4acb3398ffadc348447998d34762ccedd60e4950aee4d021958f185",
+              "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:88ee1ed73b6b660b65ea22ad30085b139988ae96c75d03892d053b8c9dc6c0e7",
+          "values": "sha256:6f5248a6fbec27eec8902cdff5e8c9e350fa0a1b1804fb0014795b95c352f4de",
+          "state": "pass",
+          "ended": "2026-12-18T19:55:27+00:00"
+        }
+      }
+    },
+    "graylog": {
+      "source": "sha256:5c69fb33c9219ac754f2700d5006d327b49f3dc60ec868b839d2714f97615105",
+      "checks": {
+        "pi5": {
+          "screen": "api",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "harbor": {
+      "source": "sha256:ebeb4547e886c3a577ff243481e72a28cb9b1c8cba6fedff3288016c9b70f741",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 7
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 7
+        }
+      }
+    },
+    "vault": {
+      "source": "sha256:a04b9ee88bfdde44ecf3c864064835c26c3afce711bf59def69fff4ccc76c573",
+      "runs": {
+        "pi5": {
+          "app": "vault",
+          "site": "pi5",
+          "started": "2026-12-18T21:06:02+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T21:07:47+00:00",
+              "pod": "sha256:ec8cc25c870b5d52bbf245ae09d30e5eb301d2e4e4b7bf47ab1a7d53d114a299",
+              "image": "sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T21:08:15+00:00",
+              "pod": "sha256:9cb1c1803a47ce70222d2bea6f9fec011c6db2aa4431683b30481843e839d1c9",
+              "image": "sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:af113ee85a97e425dabd2c6a92f04cd46716a370c0dc4e66034d456647ada1de",
+          "values": "sha256:1d63251d9db93cd222b45eb2dfc580f5ddefac7bcbc008b53417f58562de3b1b",
+          "state": "pass",
+          "ended": "2026-12-18T21:08:45+00:00"
+        },
+        "arm": {
+          "app": "vault",
+          "site": "arm",
+          "started": "2026-12-18T20:00:14+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:00:32+00:00",
+              "pod": "sha256:36fb8c11112efc0cd1b1a186f004e8279f07a02a2c3a755c78f8f61b2a60e586",
+              "image": "sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:00:48+00:00",
+              "pod": "sha256:36dca102ed9d6be9f2d75835271c986d00e3125103e99bea4d959bd781d7c724",
+              "image": "sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:af113ee85a97e425dabd2c6a92f04cd46716a370c0dc4e66034d456647ada1de",
+          "values": "sha256:605c1bc5f6cb8ec96d38d33b45a03ef46371636a37bc6cd0d645d44dd4563602",
+          "state": "pass",
+          "ended": "2026-12-18T20:01:16+00:00"
+        },
+        "amd": {
+          "app": "vault",
+          "site": "amd",
+          "started": "2026-12-18T19:59:31+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:59:48+00:00",
+              "pod": "sha256:2f9dfab49fd11d1e69e51529d3cd0bbec8c67caa0bef1557a0305f353e8f5eb3",
+              "image": "sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:00:02+00:00",
+              "pod": "sha256:cd9b8045fd3b0f3e22f1b4dcb124ab5629b0183a4fcc369b4f530d2a0e053d6e",
+              "image": "sha256:dfa48c2fa2b0099ccb47681ec5c4804bf5aec9d6879ecfee07ad4b92a5427ad6"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:af113ee85a97e425dabd2c6a92f04cd46716a370c0dc4e66034d456647ada1de",
+          "values": "sha256:c97ea485e8872bdbe102e1c1fbcf4113e01c749f1a664622d6580f71c07a938e",
+          "state": "pass",
+          "ended": "2026-12-18T20:00:31+00:00"
+        }
+      }
+    },
+    "headlamp": {
+      "source": "sha256:605b227d857bc42ee3c7eb8a0e505c0c5fceca0cdbcac56bc48c2a0fad3cca05",
+      "runs": {
+        "pi5": {
+          "app": "headlamp",
+          "site": "pi5",
+          "started": "2026-12-18T19:44:47+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:45:18+00:00",
+              "pod": "sha256:ff44813743635af886c2db73182cc1154c4f20cc24fa9e46e3b136e1077cdba9",
+              "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:45:45+00:00",
+              "pod": "sha256:8afca0d6a3424b98483e7b2c08586d36104208f7928e680cea38b48ccdb2a540",
+              "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:faa471a8c5c55125b3dceed1cf73000e1ced18f07e2088e5e12e75292fb9ae62",
+          "values": "sha256:8603800a47421a46b422bad9c17d063b05894ae227ab12afbb611961105c7bd7",
+          "state": "pass",
+          "ended": "2026-12-18T19:46:02+00:00"
+        },
+        "arm": {
+          "app": "headlamp",
+          "site": "arm",
+          "started": "2026-12-18T19:44:47+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:44:55+00:00",
+              "pod": "sha256:47e105637919db884d997e01f7f94e7173f2060561ff54870b9e7dfd7049e010",
+              "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:44:59+00:00",
+              "pod": "sha256:b2e30e6d390345f627c2b9504548a3073d9efdde51126d83425aade6938eddf4",
+              "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:faa471a8c5c55125b3dceed1cf73000e1ced18f07e2088e5e12e75292fb9ae62",
+          "values": "sha256:cd33faa49ae1f682d2c5c75db497b43a79126eb48832066ee091488a652e918e",
+          "state": "pass",
+          "ended": "2026-12-18T19:45:15+00:00"
+        },
+        "amd": {
+          "app": "headlamp",
+          "site": "amd",
+          "started": "2026-12-18T19:44:47+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:44:55+00:00",
+              "pod": "sha256:7b844492f210c22f029b2606b41bae4d090dff941209b842a4818431ffe3e299",
+              "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:44:59+00:00",
+              "pod": "sha256:d547fb970eded9d99c0065efdd88fbabd5f0304570cdd3b35ad5eb06e2387abd",
+              "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:faa471a8c5c55125b3dceed1cf73000e1ced18f07e2088e5e12e75292fb9ae62",
+          "values": "sha256:b412a0866ba63f253a46fedce49cfee7d2ad82d021f06872ea40696e9341e6c9",
+          "state": "pass",
+          "ended": "2026-12-18T19:45:17+00:00"
+        }
+      }
+    },
+    "hivemq-edge": {
+      "source": "sha256:7ae94423a6598872f3b12d4ec5255cac22a474be7d4d94c2fd94a5ff30bed28e",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "homarr": {
+      "source": "sha256:5c7d485e361e122ba72510dca3567029eeb85bc567353536537a8c4792a1100d",
+      "checks": {
+        "pi5": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "immich": {
+      "source": "sha256:c66f6fc60d80e3b950519b9fc52ba887052d020c38319fb875f600a6aecb3c24",
+      "checks": {
+        "pi5": {
+          "screen": "schema",
+          "status": "schema",
+          "count": 0
+        },
+        "kubelab": {
+          "screen": "schema",
+          "status": "schema",
+          "count": 0
+        }
+      }
+    },
+    "influxdb3-core": {
+      "source": "sha256:b9811fa2c7ccc7efe895c639cb58751329f77a751a743b018447903ed9a340a0",
+      "runs": {
+        "pi5": {
+          "app": "influxdb3-core",
+          "site": "pi5",
+          "started": "2026-12-18T20:00:41+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:03:39+00:00",
+              "pod": "sha256:a551edcf1f3205b7dbca5ec10cf36830a63ebbf3b56cbfce28b1ff8a3f22dc1e",
+              "image": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:04:12+00:00",
+              "pod": "sha256:be1828ac2a6227c9c1466aeda91f0eb09ab3daa001c6ca7977fcc435a6d8f9c0",
+              "image": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:c18b2efd8c62baa3847405846d84947cacd8115b774f154c9fac7fdd8101c2d5",
+          "values": "sha256:544239727a85b621644331213499c0fb43825333465d452b6a5761d1053f3648",
+          "state": "pass",
+          "ended": "2026-12-18T20:04:48+00:00"
+        },
+        "arm": {
+          "app": "influxdb3-core",
+          "site": "arm",
+          "started": "2026-12-18T19:50:35+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:51:03+00:00",
+              "pod": "sha256:6a84119d2d0b5c5d3a57c0c1e832f99d8ed0e02706d39fd3903a30af582e42c5",
+              "image": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:51:22+00:00",
+              "pod": "sha256:2ad0a1c220e73938384076724d966539bf57b991beb264a8abed09bcd0aa2207",
+              "image": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:c18b2efd8c62baa3847405846d84947cacd8115b774f154c9fac7fdd8101c2d5",
+          "values": "sha256:9989cfe22edcc53515666e655ca3a696b128a6fc70053d78f3d903775aa4e95b",
+          "state": "pass",
+          "ended": "2026-12-18T19:51:49+00:00"
+        },
+        "amd": {
+          "app": "influxdb3-core",
+          "site": "amd",
+          "started": "2026-12-18T19:49:45+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:50:06+00:00",
+              "pod": "sha256:6b2b8dcc8020f0a5e3c5a3995185359b132afcb32f776b8e0e7fe3b04c1b4cb4",
+              "image": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:19+00:00",
+              "pod": "sha256:46db1c5c3e073c433cb610156c39f9bf9fb1f29fdd0f80c99413aded437b1eb8",
+              "image": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:c18b2efd8c62baa3847405846d84947cacd8115b774f154c9fac7fdd8101c2d5",
+          "values": "sha256:887ddef7eb84c742c0a3e7c721c4fffb3834b761fab26f711a3bbea712b27ef3",
+          "state": "pass",
+          "ended": "2026-12-18T19:50:50+00:00"
+        }
+      }
+    },
+    "inventree": {
+      "source": "sha256:28a3f6aaf4b9e2bff38282a4be86c50b7d432dcee841a4ddb1a4a54d4808253a",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "jaeger": {
+      "source": "sha256:f76c712230414859f0f45d24e1062b276f0f76f908c393e0c973b5d4303064c5",
+      "runs": {
+        "pi5": {
+          "app": "jaeger",
+          "site": "pi5",
+          "started": "2026-12-18T20:12:41+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:13:30+00:00",
+              "pod": "sha256:15325c8be00bb51d200a72f08b7c4694c2dc35b2fb02448526a43a37c809bdaa",
+              "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:14:07+00:00",
+              "pod": "sha256:9766c897ef0268ad4d34e4526961613cc3002efa4c0055a9d3d424777dbd42b5",
+              "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:ac25937728770a86311ad6a5b1a95f008dd8f3cc1ae80d32cb49c0f880f5e81f",
+          "values": "sha256:d4aa9f59a09565c5fa9d2e2fe275f5ade44d26fe43e7ca59df7fa25fa7641437",
+          "state": "pass",
+          "ended": "2026-12-18T20:14:23+00:00"
+        },
+        "arm": {
+          "app": "jaeger",
+          "site": "arm",
+          "started": "2026-12-18T19:58:13+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:58:32+00:00",
+              "pod": "sha256:467d71e882efb1eac62bfbde4f0ec5e1a0ed58b386985e5ca05ab6d57e3cfec8",
+              "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:58:44+00:00",
+              "pod": "sha256:ec31715d5ac2db39faef3e8e8299e202cc7cd87c2a408f934c117b9f83f6926e",
+              "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:ac25937728770a86311ad6a5b1a95f008dd8f3cc1ae80d32cb49c0f880f5e81f",
+          "values": "sha256:98dc29e2c60909cb23b33371f3949369d9d56bb74208fa4885773ea9995a7d50",
+          "state": "pass",
+          "ended": "2026-12-18T19:59:06+00:00"
+        },
+        "amd": {
+          "app": "jaeger",
+          "site": "amd",
+          "started": "2026-12-18T19:57:32+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:57:51+00:00",
+              "pod": "sha256:c25d88dc66d9541e2c82a3d05313e0aecc4da1c9d3f77439c670c82afc501c64",
+              "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:57:57+00:00",
+              "pod": "sha256:e79380baee63b98d4ca98bbb7bc591c15b27fc5f22299aab53437174f6104620",
+              "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:ac25937728770a86311ad6a5b1a95f008dd8f3cc1ae80d32cb49c0f880f5e81f",
+          "values": "sha256:df8f2eea6bed19964e7931f8e96517535b0f4dadfef10b6fc73937ae7b5eaa92",
+          "state": "pass",
+          "ended": "2026-12-18T19:58:34+00:00"
+        }
+      }
+    },
+    "jellyfin": {
+      "source": "sha256:70ed4f622c6b12814ac50ec4572807bf5c75722d1cd2d0b3731d47c70a94d632",
+      "runs": {
+        "pi5": {
+          "app": "jellyfin",
+          "site": "pi5",
+          "started": "2026-12-18T21:08:46+00:00",
+          "arch": "arm64",
+          "steps": [],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:d649534398b4e04f08ab6a38f7344f09ac7d6d9767dc000820c7e61d9f7a8b8b",
+          "values": "sha256:60169fda0e1634f15c91ed8b12da73f501b0c4675ef17a960e09ba14d8f98dca",
+          "state": "hold",
+          "gate": "install task",
+          "ended": "2026-12-18T21:14:44+00:00"
+        },
+        "arm": {
+          "app": "jellyfin",
+          "site": "arm",
+          "started": "2026-12-18T19:58:12+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:00:07+00:00",
+              "pod": "sha256:3b92116ced1370794e4bb99998cfec1c3f895cfe16360cc0564a5319db8a7423",
+              "image": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:00:30+00:00",
+              "pod": "sha256:abf30f39483806861ab36f05eace5615ba785afb9c3d5caf3d3519bc70b51811",
+              "image": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:d649534398b4e04f08ab6a38f7344f09ac7d6d9767dc000820c7e61d9f7a8b8b",
+          "values": "sha256:b35820e71dcfbad323f8c05cd0542b23e4c99e2b046374ac597d040bc347a934",
+          "state": "pass",
+          "ended": "2026-12-18T20:00:57+00:00"
+        },
+        "amd": {
+          "app": "jellyfin",
+          "site": "amd",
+          "started": "2026-12-18T19:54:59+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:55:19+00:00",
+              "pod": "sha256:5c9b12ef0751a549ebaf810f71a8950553363c483efaf1064416b8fd76e13e92",
+              "image": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:55:32+00:00",
+              "pod": "sha256:a4a29da67e002d8f07577abd235494c79e82d61837a8ac1387fd6c858a53f4fa",
+              "image": "sha256:fea863d0cd9ec445985d9c75fc6ed64e38a1d2766cf0c250a33d553f4fc1b771"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:d649534398b4e04f08ab6a38f7344f09ac7d6d9767dc000820c7e61d9f7a8b8b",
+          "values": "sha256:d9e6d3b1bd79a32c1f144c8d920c0ec3889034cc9e8ea69fe3dfc0959544dd21",
+          "state": "pass",
+          "ended": "2026-12-18T19:56:02+00:00"
+        }
+      }
+    },
+    "jenkins": {
+      "source": "sha256:52fe545e057369f6bb4890cc8f24630b0cc3447b9589888b1f5451a794aae34d",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "jupyterhub": {
+      "source": "sha256:7b754dccbc55a308aae764e027f24cd7d40b077b57de77b392133e848856b0b1",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 7
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 7
+        }
+      }
+    },
+    "karakeep": {
+      "source": "sha256:b7ab6154b376d2098de8e1ee9ebda4045ce2b5e1b9b24d6b90e1a9002a5accc8",
+      "checks": {
+        "pi5": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 3
+        },
+        "kubelab": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 3
+        }
+      }
+    },
+    "kestra": {
+      "source": "sha256:583f08431ef0291d2088911e1ff0782ac61a60517245a6ef1d11373c409d0624",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "kpow-ce": {
+      "source": "sha256:e25651624285805c3bf185b775def6d9b2d79fc955bbcae5579cc2c5beb581b1",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "langfuse": {
+      "source": "sha256:aa888e6abff2aaa8903873b6035d3769e77d430b1cbb08042c87cae3f0e7045e",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 6
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 6
+        }
+      }
+    },
+    "libredb-studio": {
+      "source": "sha256:3090da462e06215b505e530a3803b898978c8e3b5d1dd5d2284d74cac5f3125e",
+      "runs": {
+        "pi5": {
+          "app": "libredb-studio",
+          "site": "pi5",
+          "started": "2026-12-18T20:42:11+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:44:21+00:00",
+              "pod": "sha256:c51e8a11c74c0d15c507e531cfea2f74417f0d260a2a7102e6dc57d7c31112c1",
+              "image": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:44:40+00:00",
+              "pod": "sha256:8c4cc60b4a744cb88e639e27c5e000507d9aa9f82cae8be5defcfb7b0f772d3b",
+              "image": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:6100467a5cef8828bd143221d40ad91b1a7c21f37a2b02358e6f01845daa87f0",
+          "values": "sha256:de5efa66c635d49b758ebe710ae2eec555e567a52a40dc32b7b73f19c6960677",
+          "state": "pass",
+          "ended": "2026-12-18T20:45:16+00:00"
+        },
+        "arm": {
+          "app": "libredb-studio",
+          "site": "arm",
+          "started": "2026-12-18T19:50:11+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:50:35+00:00",
+              "pod": "sha256:65e9a7308cc3a58abf9a9d152b5fcae6d3d9b91b10e80d3509051fa9d7d1d966",
+              "image": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:49+00:00",
+              "pod": "sha256:8a46dfb90d336f6a134cb06d8dda5581126941149759b7dd999d54f31b83472e",
+              "image": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:6100467a5cef8828bd143221d40ad91b1a7c21f37a2b02358e6f01845daa87f0",
+          "values": "sha256:7c46134bab88faeec628ef5fe92d684f7119a940ed7d9f8ff0ca9858ee3bc917",
+          "state": "pass",
+          "ended": "2026-12-18T19:51:18+00:00"
+        },
+        "amd": {
+          "app": "libredb-studio",
+          "site": "amd",
+          "started": "2026-12-18T19:49:48+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:50:15+00:00",
+              "pod": "sha256:377ff2a3fc0cc9457b5b8155e2443a2b9b4df949276e7b1454d64a4b8d27bf0c",
+              "image": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:31+00:00",
+              "pod": "sha256:45475065442017647a30487d670870855027af654f19113c806fc42bb0b62c4c",
+              "image": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:6100467a5cef8828bd143221d40ad91b1a7c21f37a2b02358e6f01845daa87f0",
+          "values": "sha256:40f5339a0ee2fe6ca9a1440066d152561c40d029105dcfe0dffb1d16e361256a",
+          "state": "pass",
+          "ended": "2026-12-18T19:51:01+00:00"
+        }
+      }
+    },
+    "meilisearch": {
+      "source": "sha256:15c21afbc9ae021b11a0532a971703b47789936bda45c8aba0c1210b56ec8dae",
+      "runs": {
+        "pi5": {
+          "app": "meilisearch",
+          "site": "pi5",
+          "started": "2026-12-18T20:16:06+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:16:29+00:00",
+              "pod": "sha256:034c70f10de81dab9c5c7b992daf23782f56c0a877bf2d8c31a47db1e2014750",
+              "image": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:16:46+00:00",
+              "pod": "sha256:3cc9206165b719f460cd94c4f3a49f35a69c9c3ec997efc54ceea526f4b935c3",
+              "image": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:313bd511b68c4cc0b5cd5459a41218a9587a7c090fb2933c2b37b1507566562a",
+          "values": "sha256:ef25bf1bf7c14faab5acc42bd74ab77cd2478e1e5a509389049f8a076a2e7c53",
+          "state": "pass",
+          "ended": "2026-12-18T20:17:21+00:00"
+        },
+        "arm": {
+          "app": "meilisearch",
+          "site": "arm",
+          "started": "2026-12-18T19:54:01+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:54:14+00:00",
+              "pod": "sha256:f1fbd218ff6146daef2dd2f92bff4932514cd0eb39c7fc69d22a5ffc1dbacfc1",
+              "image": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:21+00:00",
+              "pod": "sha256:6d8b41e521ec03546a7516790773845247033519dd25b6d887e4d40bb4b3f826",
+              "image": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:313bd511b68c4cc0b5cd5459a41218a9587a7c090fb2933c2b37b1507566562a",
+          "values": "sha256:66f2c40379658293b656acf462a820d69f719240b82e516ce828968484ed00a8",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:42+00:00"
+        },
+        "amd": {
+          "app": "meilisearch",
+          "site": "amd",
+          "started": "2026-12-18T19:53:43+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:57+00:00",
+              "pod": "sha256:1cb4c76703a0d32f7ea552de261c5479b974d034d18323e56713636bfbbe3749",
+              "image": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:01+00:00",
+              "pod": "sha256:57733c9aadd6377963d078dbbfc338b5175960d3a58ccad44e8b88045e27302b",
+              "image": "sha256:1f578fa865f8251894b3bf38d6668d6209a3f451f8f65ab953e129d4c1db5ef4"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:313bd511b68c4cc0b5cd5459a41218a9587a7c090fb2933c2b37b1507566562a",
+          "values": "sha256:6ad714cd0d7ee39325580bc9f329499fde13c1d4ea163a84123c227cc5c81d42",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:32+00:00"
+        }
+      }
+    },
+    "memos": {
+      "source": "sha256:9505163d8e88831d4faa694869e6f08a1ff947a8c072ee541652365b54c132f0",
+      "runs": {
+        "pi5": {
+          "app": "memos",
+          "site": "pi5",
+          "started": "2026-12-18T19:58:38+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:59:29+00:00",
+              "pod": "sha256:2c3d91fb04805f6ee38ea0438afd64ee0a4eadea818a6107a23fe6dc821e8cf3",
+              "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:59:47+00:00",
+              "pod": "sha256:2407e8625cff538229773f3c7a0a3c2e09698e82f8afd551eeccac31545ac0ef",
+              "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:6f8d7684625b8635869ec8eaf3c3d45f6db136a64c4e4bd393b17668b8f25c02",
+          "values": "sha256:93d625ea41d94e1e442e39caaa6c7815883fa677da341ba6c42b96ccb64bcad1",
+          "state": "pass",
+          "ended": "2026-12-18T20:00:19+00:00"
+        },
+        "arm": {
+          "app": "memos",
+          "site": "arm",
+          "started": "2026-12-18T19:53:19+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:34+00:00",
+              "pod": "sha256:58752e8bce55494af973b4c4bc53abd5ae77da53b1448df35200938dd5535385",
+              "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:53:41+00:00",
+              "pod": "sha256:03d7f7f10e717d2f66b48f9e8ebca84bd5fd2f5b81ecd516d610f3a24d20de60",
+              "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:6f8d7684625b8635869ec8eaf3c3d45f6db136a64c4e4bd393b17668b8f25c02",
+          "values": "sha256:e50cd49b227e49e80cec76a9275f8edeb96a8be5340c394a5cbc5522bb2cd75b",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:01+00:00"
+        },
+        "amd": {
+          "app": "memos",
+          "site": "amd",
+          "started": "2026-12-18T19:53:03+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:17+00:00",
+              "pod": "sha256:bc6c49c76a3987c67d8e4706d0fd73e1fa0f6eefd3ad97d6eb6964fd54f750de",
+              "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:53:24+00:00",
+              "pod": "sha256:5dbe871aac83c6cba03e56fdf24e54f4c94656f2102621f9eab88a75dc3372e4",
+              "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:6f8d7684625b8635869ec8eaf3c3d45f6db136a64c4e4bd393b17668b8f25c02",
+          "values": "sha256:115b8b1a7a98a42a0a9e9090f4a03ce8b75301e4b7ec5f843ff3696e066c90ae",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:43+00:00"
+        }
+      }
+    },
+    "mercure": {
+      "source": "sha256:5b7d5438ade4b4cd018c40ebc4a49082a8b2d89fc5218bcb20e45160c9fd6d92",
+      "runs": {
+        "pi5": {
+          "app": "mercure",
+          "site": "pi5",
+          "started": "2026-12-18T20:30:27+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:31:13+00:00",
+              "pod": "sha256:9cd8e096c0bac9a61a842bf14dfe54a9ef0ca3d89a8773fd8fb31848761c9ddb",
+              "image": "sha256:c897b2a65b8069a0fdd1c2c6b28da3fc027bf161fa32caafb07ce77514d9d30b"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:31:44+00:00",
+              "pod": "sha256:e4b4af66f7e420580214e30c97d6901cc902ad9217e57eef5ba8143d738ac662",
+              "image": "sha256:c897b2a65b8069a0fdd1c2c6b28da3fc027bf161fa32caafb07ce77514d9d30b"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:1ad1e14f597bb3599e25bb6dba1e04d646c13287213bee522ee4ab4e8683bcf3",
+          "values": "sha256:f2855460ec7bd4566e733ffb186427837c4d2d28945bca7ae3d6335a60ccf847",
+          "state": "pass",
+          "ended": "2026-12-18T20:32:10+00:00"
+        },
+        "arm": {
+          "app": "mercure",
+          "site": "arm",
+          "started": "2026-12-18T19:53:25+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:49+00:00",
+              "pod": "sha256:3f2217970d77ef598ef053cf2c0b28bc21877bd66a5d8b0d275e665cd13c6b09",
+              "image": "sha256:c897b2a65b8069a0fdd1c2c6b28da3fc027bf161fa32caafb07ce77514d9d30b"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:04+00:00",
+              "pod": "sha256:db02de70b3930b0e8e8e0850017daeb5bae6a2a107082b6b963231ad960b6f4b",
+              "image": "sha256:c897b2a65b8069a0fdd1c2c6b28da3fc027bf161fa32caafb07ce77514d9d30b"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:1ad1e14f597bb3599e25bb6dba1e04d646c13287213bee522ee4ab4e8683bcf3",
+          "values": "sha256:2b97ace39222f79654e7c9b9907510082c738278f1a2a4619721525fa3d4e361",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:35+00:00"
+        },
+        "amd": {
+          "app": "mercure",
+          "site": "amd",
+          "started": "2026-12-18T19:53:07+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:25+00:00",
+              "pod": "sha256:e98f014a7bf36dcc4369ac4a74506ccc8502f6aba6a96f26b496f1de6221c2a5",
+              "image": "sha256:c897b2a65b8069a0fdd1c2c6b28da3fc027bf161fa32caafb07ce77514d9d30b"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:53:36+00:00",
+              "pod": "sha256:437c9ca2b446e5558615e0db3263b46548c91ad0211cfd78073f3098d0cbdd87",
+              "image": "sha256:c897b2a65b8069a0fdd1c2c6b28da3fc027bf161fa32caafb07ce77514d9d30b"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:1ad1e14f597bb3599e25bb6dba1e04d646c13287213bee522ee4ab4e8683bcf3",
+          "values": "sha256:0d5c12960a2024c95bbd748287aa8d2963470d84d052946edf21293c7bb03fd3",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:59+00:00"
+        }
+      }
+    },
+    "microcks": {
+      "source": "sha256:9172c4a05bba56689f4aa6874f8695765ce80b4f76119d5ed92013a047eacd78",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        }
+      }
+    },
+    "milvus": {
+      "source": "sha256:6306dfe34cc3e2f6da87fb2277b050784ae886617d3c205db449b0cbbffcfe1e",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 3
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 3
+        }
+      }
+    },
+    "mockserver": {
+      "source": "sha256:d104810465ef23660bc50bfda399b5895dd30f6216b728eba9533c9a9e52dd5f",
+      "runs": {
+        "pi5": {
+          "app": "mockserver",
+          "site": "pi5",
+          "started": "2026-12-18T20:38:07+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:39:03+00:00",
+              "pod": "sha256:331122fd24999f3e3b33851ac2961282242c2f7db08382a008323495a60028af",
+              "image": "sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:39:49+00:00",
+              "pod": "sha256:fa08031d44e981b06fc74b376a831458e12aac295574596072e462af2badc12f",
+              "image": "sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:ed64a2e58f953c4afc0b9500127d5caf5ed8de3c1de34448a9cca87dba65d0a6",
+          "values": "sha256:e53af958cc3fbc25acc1752db775b3b4dcf823aa9c2a0604c84ea86fe52de9ef",
+          "state": "pass",
+          "ended": "2026-12-18T20:40:11+00:00"
+        },
+        "arm": {
+          "app": "mockserver",
+          "site": "arm",
+          "started": "2026-12-18T19:47:03+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:17+00:00",
+              "pod": "sha256:bf0ea64466df2944c4384d61a05889414fd58394a2a474396b637689c53f1c50",
+              "image": "sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:27+00:00",
+              "pod": "sha256:57f4a322a1e52b7980e7cf79d26655764d8c89b92b23e17dd7e36bcd24ce42e4",
+              "image": "sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:ed64a2e58f953c4afc0b9500127d5caf5ed8de3c1de34448a9cca87dba65d0a6",
+          "values": "sha256:2d8eda907ec9882db9ef74f641fa5ebe7852ec8a23e144d140cd702d3c961f15",
+          "state": "pass",
+          "ended": "2026-12-18T19:47:45+00:00"
+        },
+        "amd": {
+          "app": "mockserver",
+          "site": "amd",
+          "started": "2026-12-18T19:47:03+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:11+00:00",
+              "pod": "sha256:404c6332fad5ee03e0a4d5c26d73c761cc29b0eb930feeefa8a7feb8f74811e8",
+              "image": "sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:16+00:00",
+              "pod": "sha256:bbf1282ad4f06e90318b119cff5cb81e95d7cd43e8d3e1c96768b3fce7c308f5",
+              "image": "sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:ed64a2e58f953c4afc0b9500127d5caf5ed8de3c1de34448a9cca87dba65d0a6",
+          "values": "sha256:dbe6565c7af6b686924317f1130e1f3e20cd72145ef670bdb54c9945097f3001",
+          "state": "pass",
+          "ended": "2026-12-18T19:47:36+00:00"
+        }
+      }
+    },
+    "nats": {
+      "source": "sha256:0ad492263f7d47b0ed288fea72652843d20e695bd74ed3ca739e7ed7a8c549d5",
+      "runs": {
+        "pi5": {
+          "app": "nats",
+          "site": "pi5",
+          "started": "2026-12-18T20:14:23+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:15:10+00:00",
+              "pod": "sha256:d4ce6d3edccd246ac576d13bc173af0894b9980011970892022f0a8020c6e92d",
+              "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:15:44+00:00",
+              "pod": "sha256:55602953282585f1b2c961d8f9ca5a1b0023407f0049bb576dcff6d66e1542b3",
+              "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "experiment",
+          "archive": "sha256:3dc7d544cac9b7ce351cc33529fcae33c16f59a95647012efd3eaec3f92c14f8",
+          "values": "sha256:94db2921a265bcdbdfd1483431ec36f074fb0d071a59623af182ed20b566d2bb",
+          "state": "pass",
+          "ended": "2026-12-18T20:16:06+00:00"
+        },
+        "arm": {
+          "app": "nats",
+          "site": "arm",
+          "started": "2026-12-18T19:53:28+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:54+00:00",
+              "pod": "sha256:5b11eaef38a6fba289d94e93fdf0a8945a0a5f37c246dec0aa32eccae0968654",
+              "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:29+00:00",
+              "pod": "sha256:95ca16ad9920a779fe0dd411f1b151e0dca4c3b9a125efba314f98088b83f4c7",
+              "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "experiment",
+          "archive": "sha256:3dc7d544cac9b7ce351cc33529fcae33c16f59a95647012efd3eaec3f92c14f8",
+          "values": "sha256:1f5e33a49887b3f8a5e1d8ca0ff877557ca9060184af6592b302d59cbf1ad508",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:47+00:00"
+        },
+        "amd": {
+          "app": "nats",
+          "site": "amd",
+          "started": "2026-12-18T19:53:17+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:43+00:00",
+              "pod": "sha256:b84d458d96095414981b4139ae027ef73dc7b2deecd643760ae2cbeb649d433e",
+              "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:06+00:00",
+              "pod": "sha256:2485212d86581991ec1739138c8b11170f2a75a174168e830a8baaddfe292e7e",
+              "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "experiment",
+          "archive": "sha256:3dc7d544cac9b7ce351cc33529fcae33c16f59a95647012efd3eaec3f92c14f8",
+          "values": "sha256:b2b5c647cdbd9420e66b92a2e10ef588a93b9b9f03aed0c3e5308b822f2c4a0e",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:24+00:00"
+        }
+      }
+    },
+    "neo4j": {
+      "source": "sha256:bfbac3f440df44c0a6684126ec58372c68bbac7b777041499bf1856da37d885d",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "netbox": {
+      "source": "sha256:f978bceed7aa8d0e2d67a01114f9762405aae5459db4b303c5b713598df90685",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "netdata": {
+      "source": "sha256:b89d8fa8973b06d9d1664290bf7b242c0329d50252f4a2dbda0b2b8d07a88f7b",
+      "checks": {
+        "pi5": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "nextcloud": {
+      "source": "sha256:d92a1d7d9f9f54044fa4a59841064bf144a7b05cc797406ccc8396f601f10f43",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "olivetin": {
+      "source": "sha256:87a5ae9e2f0849db18db474596e4c5a4c73fef2fbb20f4ca9fd83bd7f015e001",
+      "runs": {
+        "pi5": {
+          "app": "olivetin",
+          "site": "pi5",
+          "started": "2026-12-18T19:47:06+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:48:22+00:00",
+              "pod": "sha256:2a4a92756a823c0cf6b29cb70a948fe47654197df12879abc3b59e38b916c598",
+              "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:48:40+00:00",
+              "pod": "sha256:2cb84e11d73988fb84b9cace41dcb550d3526f1532f92fbb27c0a35aefe11847",
+              "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:28347257abbdf27772fa7f756fdd9a195aa9eff11d833ac452245a0c42ca16dc",
+          "values": "sha256:60019c407363f8b5e5d4df621e21754fa5f969cef772d748367c2ef0b84ea03c",
+          "state": "pass",
+          "ended": "2026-12-18T19:48:59+00:00"
+        },
+        "arm": {
+          "app": "olivetin",
+          "site": "arm",
+          "started": "2026-12-18T19:47:03+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:11+00:00",
+              "pod": "sha256:9c69595815525d0a052b2701f4a5c6155b7a1f880a56aecc26e06123bc5bbd59",
+              "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:15+00:00",
+              "pod": "sha256:7704f3a6bb5b6689bb9512fd953d0f878189e97b5d00e34e379d6fae859b90e2",
+              "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:28347257abbdf27772fa7f756fdd9a195aa9eff11d833ac452245a0c42ca16dc",
+          "values": "sha256:85f118bc00ae38792e441b31803aa7ce495b08f09a02ed833e2f6b0d9e341f19",
+          "state": "pass",
+          "ended": "2026-12-18T19:47:33+00:00"
+        },
+        "amd": {
+          "app": "olivetin",
+          "site": "amd",
+          "started": "2026-12-18T19:47:03+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:07+00:00",
+              "pod": "sha256:8e48ddf7f01f34ee820aa92d0d5f2e1e445438bc01beed9e8b101c018db5d0a1",
+              "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:11+00:00",
+              "pod": "sha256:139937fa26f2d6f64d9a5233aeb346c36d6daf5ead24ab1f0b886c637b24b0b7",
+              "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:28347257abbdf27772fa7f756fdd9a195aa9eff11d833ac452245a0c42ca16dc",
+          "values": "sha256:ed6f611d9775be6913e2ca4ea971edd4e57180b45b7c6eea2922a49ae2322e51",
+          "state": "pass",
+          "ended": "2026-12-18T19:47:28+00:00"
+        }
+      }
+    },
+    "oneuptime": {
+      "source": "sha256:79bd4409f399908795c0594910465b0dd878cd0efdfa2219349b712126620d66",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 9
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 9
+        }
+      }
+    },
+    "open-webui": {
+      "source": "sha256:48b0aaa4b3e186b9a208c47dd173cb53981b24abb8463548a2c7d9859dfc3514",
+      "runs": {
+        "pi5": {
+          "app": "open-webui",
+          "site": "pi5",
+          "started": "2026-12-18T21:42:01+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T21:56:44+00:00",
+              "pod": "sha256:228299edc0d712f0ef3b926beb9d43dc15e8e361b96a3b429ec749e3145ce12c",
+              "image": "sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T21:57:54+00:00",
+              "pod": "sha256:b05605dbcf5016efd4b7e6f939bbccd1cf394e1ff375426c153fceb412cbd2a8",
+              "image": "sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:7fcd078bb6bd4259725f866b8c2adbea4c3b06b0ef23681313f111b5555027dc",
+          "values": "sha256:46408fa209ce18f8655118a54d9c5928fa32f8efa38f9615a6534a43b5f4990f",
+          "state": "pass",
+          "ended": "2026-12-18T21:58:29+00:00"
+        },
+        "arm": {
+          "app": "open-webui",
+          "site": "arm",
+          "started": "2026-12-18T20:01:16+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:02:56+00:00",
+              "pod": "sha256:ca75e055dafb53996f8b7b26a2da14d1124b9d084b52af8b00f619f903cc38e9",
+              "image": "sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:03:50+00:00",
+              "pod": "sha256:1cd1eb855962872dd920ba06d45276766895cec4f64d4cd6ab66654a7a1ad45d",
+              "image": "sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:7fcd078bb6bd4259725f866b8c2adbea4c3b06b0ef23681313f111b5555027dc",
+          "values": "sha256:c4b1dacf49393a03c20b24448be2aa85d4b74c11621e1f62d2adbf793a6cedef",
+          "state": "pass",
+          "ended": "2026-12-18T20:04:15+00:00"
+        },
+        "amd": {
+          "app": "open-webui",
+          "site": "amd",
+          "started": "2026-12-18T20:00:31+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:01:04+00:00",
+              "pod": "sha256:f7caf9f0b05748b149f5640d5dd34acf9bc4e3c369e684987bded557514930ea",
+              "image": "sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:01:30+00:00",
+              "pod": "sha256:42afd8ee2a9963ead6488d60edcc2172668e9f7111ece38439f83e9ef886ab44",
+              "image": "sha256:91698f9fdb11b70a07db780f95a1d4dd06ffdfa36a0830424bb0ff4312e12c10"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:7fcd078bb6bd4259725f866b8c2adbea4c3b06b0ef23681313f111b5555027dc",
+          "values": "sha256:53fe060ef3cdfdef197a39457d1ce2a75e53d397fd1295ca2290790d38cbeea6",
+          "state": "pass",
+          "ended": "2026-12-18T20:02:01+00:00"
+        }
+      }
+    },
+    "openbao": {
+      "source": "sha256:e3c7a483fb0544d8da17ce6b7e71d6a6b2673132a56bf8c9f1e71e705419e4bf",
+      "runs": {
+        "pi5": {
+          "app": "openbao",
+          "site": "pi5",
+          "started": "2026-12-18T20:49:45+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:50:30+00:00",
+              "pod": "sha256:9b5e091d1aee1406cda3cde87a432aca7b43fbea12817800071c89d0cc0b7bf7",
+              "image": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:51:12+00:00",
+              "pod": "sha256:f3f2a780cd01029fdb3195f71b174dbb330d0f8786559aac099c5cf5c10a7f6e",
+              "image": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:02663a5937d32ed7ac30d1979c7c33104a0d4802d6148cda9c7bdb8b187b6bf1",
+          "values": "sha256:590ee4746ec8d194fafeb8395a77adf1d4b10fc819e6268544654f2ea3d2cc63",
+          "state": "pass",
+          "ended": "2026-12-18T20:51:46+00:00"
+        },
+        "arm": {
+          "app": "openbao",
+          "site": "arm",
+          "started": "2026-12-18T19:59:06+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:59:27+00:00",
+              "pod": "sha256:67fbd67e6ac2cea20e06c92e87c22c51e007062206158ba689ea016b51609a8b",
+              "image": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:59:47+00:00",
+              "pod": "sha256:9f3828c43c19921a2977576c50a6e2491eded27e484d7fd0ac8c3d6092ae1558",
+              "image": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:02663a5937d32ed7ac30d1979c7c33104a0d4802d6148cda9c7bdb8b187b6bf1",
+          "values": "sha256:0086f3cd547c4103421f98a3c2169c77307cf666dae91b99e75a50bd05445526",
+          "state": "pass",
+          "ended": "2026-12-18T20:00:14+00:00"
+        },
+        "amd": {
+          "app": "openbao",
+          "site": "amd",
+          "started": "2026-12-18T19:58:34+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:58:48+00:00",
+              "pod": "sha256:82c4f1a47e97991347c85a06d0b9a4ed53c3fcb1d70a90528472f583b219ee06",
+              "image": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:59:02+00:00",
+              "pod": "sha256:a8879e96f8c3c760b30e184e7d27f55b2d5f965bbccac55292b15deb4ce9abd5",
+              "image": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:02663a5937d32ed7ac30d1979c7c33104a0d4802d6148cda9c7bdb8b187b6bf1",
+          "values": "sha256:18b8d87a311a282f7e8654445e63de23477515d85299a0453d5c3190d35c09e6",
+          "state": "pass",
+          "ended": "2026-12-18T19:59:31+00:00"
+        }
+      }
+    },
+    "opencost": {
+      "source": "sha256:8355a9e1bae44a4ff0c89c8e4b60c1d1f4a9eeba19e5710150c4eb3fd92c8221",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "openfga": {
+      "source": "sha256:5e785b6e9ce38e75af872bd14671080f4d565b3ec2d8b151c79e72038f96a6e4",
+      "runs": {
+        "pi5": {
+          "app": "openfga",
+          "site": "pi5",
+          "started": "2026-12-18T19:49:20+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:50:15+00:00",
+              "pod": "sha256:d2affec5b1fd825274115c1fd5ce65744f043be3a57d1bd3953ad680e12923c2",
+              "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:41+00:00",
+              "pod": "sha256:2b90c574dc20e4dbd0e927cd3997ddfe662e823848f283b13f90854582c38805",
+              "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:3b8271d74a5ef8665df48dbba16dd5a6d939e8aa8d0b912fc1475be7d17d43a9",
+          "values": "sha256:e9e5037640dc8620bc6d90dc08a62ddbd03acbf6d3f18c333e4842ef61fa8e5f",
+          "state": "pass",
+          "ended": "2026-12-18T19:51:08+00:00"
+        },
+        "arm": {
+          "app": "openfga",
+          "site": "arm",
+          "started": "2026-12-18T19:47:45+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:48:05+00:00",
+              "pod": "sha256:38d87da62b1630b32d25483eca782d796c512e1f2cff058e219f9c2765c6a402",
+              "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:48:22+00:00",
+              "pod": "sha256:d9ccab93d22b6f7d89a59599f2fc03e2c610a3ec172f98f520342fb0845339a3",
+              "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:3b8271d74a5ef8665df48dbba16dd5a6d939e8aa8d0b912fc1475be7d17d43a9",
+          "values": "sha256:ea28b646f39aa3a4e44bcd3f704a72826295d37ca458b48d7d7a372d08d14117",
+          "state": "pass",
+          "ended": "2026-12-18T19:48:39+00:00"
+        },
+        "amd": {
+          "app": "openfga",
+          "site": "amd",
+          "started": "2026-12-18T19:47:36+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:54+00:00",
+              "pod": "sha256:b75ad5dc1ba92cb87c41d1185971ef5866fb48276e06b7fed84f0ae446f705d7",
+              "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:48:07+00:00",
+              "pod": "sha256:c3307098a0590cd82f39bdfcc65fa2eb349e0d7721112071bd3d0ef637a8f9df",
+              "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:3b8271d74a5ef8665df48dbba16dd5a6d939e8aa8d0b912fc1475be7d17d43a9",
+          "values": "sha256:65de4c7b538303ad198812af3bad42f3c24063386e5f4e8dba7d1fccc3680165",
+          "state": "pass",
+          "ended": "2026-12-18T19:48:25+00:00"
+        }
+      }
+    },
+    "openproject": {
+      "source": "sha256:7f538517be01277dc1953c574a92281cfba1e6d1abbef7279f526089ecb2b04e",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 7
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 7
+        }
+      }
+    },
+    "opensearch": {
+      "source": "sha256:ffb64f4846260e6b57fa029b1ed473ac0d7ff0edec1aba65794517da2b7da0b4",
+      "checks": {
+        "pi5": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "opensearch-dashboards": {
+      "source": "sha256:1e400ec300f9cc655f8362c39d90ec1f9274362bf9169b402149a607b718cef0",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "pangolin": {
+      "source": "sha256:e024ab2d23270741606ffb1ffb6056db9a615d20ed5f7a74a4cc4bcc2a8bf543",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 3
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 3
+        }
+      }
+    },
+    "penpot": {
+      "source": "sha256:4718885434c1ca62f7b15f541f969eb0395ff4687ca9d5ac45f0881f10e57c2f",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        }
+      }
+    },
+    "perses": {
+      "source": "sha256:160c393c07ff9b7acb519498f253cf09b4f6dadc9d4290f7ade905c7a13a9b57",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "pgadmin4": {
+      "source": "sha256:23406744a88889ef5969bba211d0cfd8478e7beea3a50894864da278d4f4a034",
+      "runs": {
+        "pi5": {
+          "app": "pgadmin4",
+          "site": "pi5",
+          "started": "2026-12-18T21:37:57+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T21:39:58+00:00",
+              "pod": "sha256:193be5c300305a80ec105fa2471abf1b3c11e0ec130fd204c287dbae0e7c8a8d",
+              "image": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T21:40:46+00:00",
+              "pod": "sha256:f5ae3101c28d28244e9479078640554e59e692dcb20abb9ce9d82cd0ee05bb9b",
+              "image": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:67c621c148b4121a8a9ac29a54c7d33cdd716f2714e999d51730c277f4a9925e",
+          "values": "sha256:cf31ebdabbd665035e3dbc8cba668087ebf086facfdaf744bfa295eb5802b98f",
+          "state": "pass",
+          "ended": "2026-12-18T21:41:50+00:00"
+        },
+        "arm": {
+          "app": "pgadmin4",
+          "site": "arm",
+          "started": "2026-12-18T19:57:09+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:58:39+00:00",
+              "pod": "sha256:5012bb7eed3bd5b00b910dbfefc1c816bd47deacff55dc00a3f548e83c05d959",
+              "image": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:59:18+00:00",
+              "pod": "sha256:1784d42f54357805617c4c5178d38ea2b8fb4bc6e30fb86749da2bfc8f75a495",
+              "image": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:67c621c148b4121a8a9ac29a54c7d33cdd716f2714e999d51730c277f4a9925e",
+          "values": "sha256:96fbfdbd2b66eac73601b57a41f8ae651c15ac807f773e0d86533e5e441ddfab",
+          "state": "pass",
+          "ended": "2026-12-18T19:59:46+00:00"
+        },
+        "amd": {
+          "app": "pgadmin4",
+          "site": "amd",
+          "started": "2026-12-18T19:55:38+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:56:23+00:00",
+              "pod": "sha256:182ee57b983ff1bdc177f76cae4a303be2956488be152443f640b0e8a4539ec5",
+              "image": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:56:49+00:00",
+              "pod": "sha256:2b0c6e8cacd382f533ded3b914ef44f0500c11fdea51983555cda996a28e4801",
+              "image": "sha256:c332c5f6dfba995d9ebc4af261d93506d6876085d712eaaa3defc8dd1a3f26de"
+            }
+          ],
+          "cleanup": true,
+          "stage": "overlay",
+          "archive": "sha256:67c621c148b4121a8a9ac29a54c7d33cdd716f2714e999d51730c277f4a9925e",
+          "values": "sha256:4518476a1f5746ffc6eef91a647c127cda1b3441698580eb62f68b8e4de27187",
+          "state": "pass",
+          "ended": "2026-12-18T19:57:17+00:00"
+        }
+      }
+    },
+    "plex": {
+      "source": "sha256:b0ac52347cf1624051f19cf5366f17566ddba5bf9c6939b009f12f784e9b77a6"
+    },
+    "prometheus": {
+      "source": "sha256:cc3a6f55bb1d7302947b1374fb6d17f1381f0074aadbc872558e8f56e4bb9e8b",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "qdrant": {
+      "source": "sha256:d2722f0d17608fe3831626d74a5ad655642983a6f453a6709f90398d3587914e",
+      "runs": {
+        "pi5": {
+          "app": "qdrant",
+          "site": "pi5",
+          "started": "2026-12-18T20:36:28+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:37:01+00:00",
+              "pod": "sha256:4807ba674af2368fe96e37aa13d801eb6ed21c531cb10ccd2afdd460cb7c1d07",
+              "image": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:37:36+00:00",
+              "pod": "sha256:ddcb941daea7b6ae0693c9e7d6f5b80a810f8df092848d3b84f54670f642e45e",
+              "image": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:a6256e420f1875ccda744df06d49d104bf54fbf56fa5bcda029bd4919082f2cd",
+          "values": "sha256:0b89c8273e508c83169e79b0577d5d2cb0d5e35cdf3a4580b725d07ef6dabd9a",
+          "state": "pass",
+          "ended": "2026-12-18T20:38:07+00:00"
+        },
+        "arm": {
+          "app": "qdrant",
+          "site": "arm",
+          "started": "2026-12-18T19:55:28+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:55:58+00:00",
+              "pod": "sha256:5b68283ab88301c7c5f540ec088edcdc51154714d9a5b614866b111b1a172a87",
+              "image": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:56:14+00:00",
+              "pod": "sha256:09f91e82812a1bb0a80ce4eae4992fd839979110947fc97718bcc3a56d49e5a2",
+              "image": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:a6256e420f1875ccda744df06d49d104bf54fbf56fa5bcda029bd4919082f2cd",
+          "values": "sha256:f8f1417c65a1d6062a952c403232c0d7a501a0e98a66efb5d3060c9670e35fb4",
+          "state": "pass",
+          "ended": "2026-12-18T19:56:39+00:00"
+        },
+        "amd": {
+          "app": "qdrant",
+          "site": "amd",
+          "started": "2026-12-18T19:53:37+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:54+00:00",
+              "pod": "sha256:3542fe988fbda6c3e4be7f63f02e4bb40ddee88bd4830fea37217da0f5464059",
+              "image": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:08+00:00",
+              "pod": "sha256:c92fbf5aa48e20ef344ad6ce4ad597dc6f8502b34b84fcc85d7f4e885d408744",
+              "image": "sha256:688a2aad51c5d5321b475f797ba54d706c712988b80a20d4a56bc70b321f3649"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:a6256e420f1875ccda744df06d49d104bf54fbf56fa5bcda029bd4919082f2cd",
+          "values": "sha256:f9a760659d06041551ace279c0fd25655955eeed71666e3e51b6df1387606f0c",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:26+00:00"
+        }
+      }
+    },
+    "radar": {
+      "source": "sha256:e8630487c218447b47a0c5a0be92d1fa9e063cb35f982f7dca4334f9f74c5c20",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "renovate": {
+      "source": "sha256:a848d1bbc00eb508e16efaee948d0e2a513fc7e296b7d831daf0b766c591f16b",
+      "runs": {
+        "pi5": {
+          "app": "renovate",
+          "site": "pi5",
+          "started": "2026-12-18T21:36:59+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "dry-run",
+              "at": "2026-12-18T21:37:28+00:00",
+              "pod": "sha256:409d6fb960e8a8147d00253f1dbb0a797fab1431bfdb3fd97d2b9ba351650a8a",
+              "image": "sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+            },
+            {
+              "phase": "repeat",
+              "at": "2026-12-18T21:37:42+00:00",
+              "pod": "sha256:95cca31b22368569c5caed2cd23407a31fd12e0981b93ca9f6993b1a72da32be",
+              "image": "sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:4a21d811b12a7a0a4fec2a66910c8ff79ac74330db467b5dc07918402de52198",
+          "values": "sha256:57821ace6755f491787c3020b3dd70eba2fc787291fa291de5a9e71761a1aff3",
+          "state": "pass",
+          "ended": "2026-12-18T21:37:57+00:00"
+        },
+        "arm": {
+          "app": "renovate",
+          "site": "arm",
+          "started": "2026-12-18T20:04:33+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "dry-run",
+              "at": "2026-12-18T20:05:04+00:00",
+              "pod": "sha256:7c3246c7c5b3b1fb20c35077d00e03e47d07857c18fd9fe5b7934da987b0a59a",
+              "image": "sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+            },
+            {
+              "phase": "repeat",
+              "at": "2026-12-18T20:06:10+00:00",
+              "pod": "sha256:85fec8128e2caf993d20df0900ccb24cd5386e73d1b2f5da7f4bc9c9958259fa",
+              "image": "sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:4a21d811b12a7a0a4fec2a66910c8ff79ac74330db467b5dc07918402de52198",
+          "values": "sha256:7907c99a6e8659c13af1a3fe9729a8cd8eee00b94f3af253b323eca494c15d92",
+          "state": "pass",
+          "ended": "2026-12-18T20:06:27+00:00"
+        },
+        "amd": {
+          "app": "renovate",
+          "site": "amd",
+          "started": "2026-12-18T20:02:20+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "dry-run",
+              "at": "2026-12-18T20:02:31+00:00",
+              "pod": "sha256:4609a77a9ba9f96de02d483eb579688f23e14ff194e57d5b11241ed0479bf036",
+              "image": "sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+            },
+            {
+              "phase": "repeat",
+              "at": "2026-12-18T20:02:38+00:00",
+              "pod": "sha256:f79879bd3fa17ec897db06f952289b326bc1d02aa769970bac960b40e62a0511",
+              "image": "sha256:7cab7df70e4161ebee00541cd1d6fc428412b803b5a30e8f8a1a57cefa3bc067"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:4a21d811b12a7a0a4fec2a66910c8ff79ac74330db467b5dc07918402de52198",
+          "values": "sha256:5e4fc52e0bc1b6f773ffd9057233accc32638726471632fbc5a444d0d76b8b5a",
+          "state": "pass",
+          "ended": "2026-12-18T20:02:54+00:00"
+        }
+      }
+    },
+    "rocketadmin": {
+      "source": "sha256:de3ac4a914c20e7e0801f7daab5f7d19c940eb0e7ea0b83ef8894de11637405a",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "rejected",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "rejected",
+          "count": 1
+        }
+      }
+    },
+    "rustfs": {
+      "source": "sha256:791f2e3efc8f7ac6ace18997dd86d3ca97b77140f3c6378ecb71834b84de3b57",
+      "runs": {
+        "pi5": {
+          "app": "rustfs",
+          "site": "pi5",
+          "started": "2026-12-18T20:03:26+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:04:26+00:00",
+              "pod": "sha256:8755bdc6d10f7981b6d58d06f844916aa0ce0bc5f67d496e80a22b9e726cbab0",
+              "image": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:05:06+00:00",
+              "pod": "sha256:8fdac79d0505e33ce1b3e580bb9133a1aeebb69cae7677f561ea5342ab2ef903",
+              "image": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:f4ae63a21922549300fb4ed8a5f60c3068860ab1bb2b26f89e191b898c2dcbe5",
+          "values": "sha256:296a9b9d1de01542f15306007942de7628d2d84aeab44407021dd46b3a868910",
+          "state": "pass",
+          "ended": "2026-12-18T20:06:01+00:00"
+        },
+        "arm": {
+          "app": "rustfs",
+          "site": "arm",
+          "started": "2026-12-18T19:53:35+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:54:02+00:00",
+              "pod": "sha256:a8282fc68fc698c45d4075a74822424c6e29b367a0248ab54b2d6eb0ff55a387",
+              "image": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:54:18+00:00",
+              "pod": "sha256:1af4582a5e0458f3220f49b6068cf546b68e1bd643263de8b82c8984c410a7e4",
+              "image": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:f4ae63a21922549300fb4ed8a5f60c3068860ab1bb2b26f89e191b898c2dcbe5",
+          "values": "sha256:a977a82bbd385dd41a67e3cf9ce792d988da11ac3ccdec35cb2afaaed7054403",
+          "state": "pass",
+          "ended": "2026-12-18T19:54:49+00:00"
+        },
+        "amd": {
+          "app": "rustfs",
+          "site": "amd",
+          "started": "2026-12-18T19:52:51+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:53:14+00:00",
+              "pod": "sha256:fc88aa35f5a465e9f9e1c25eeaf418dfbbf0c861470be8300023923826145895",
+              "image": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:53:27+00:00",
+              "pod": "sha256:9ce79a6859275e6ce94597c6f68d94750350e745f89194db57b9262cded5bf6d",
+              "image": "sha256:69bd3c4d8d79b74723bfd68c9fbd9085155d4d4b44a5a136d87502f3075cc68c"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:f4ae63a21922549300fb4ed8a5f60c3068860ab1bb2b26f89e191b898c2dcbe5",
+          "values": "sha256:e9689f69d7b61d5414860fb7408b080eced9ca36f490fd09aa193884dccc6634",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:57+00:00"
+        }
+      }
+    },
+    "seaweedfs": {
+      "source": "sha256:8a5cb795d6538d82d7bcfbdf0decbb32e5b120fc73352b736c5178cf137af11b",
+      "checks": {
+        "pi5": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 3
+        },
+        "kubelab": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 3
+        }
+      }
+    },
+    "seerr": {
+      "source": "sha256:729e7fc6db98d91395ae4b7056075ea090657d063123858adcdb23d8c443d64d",
+      "runs": {
+        "pi5": {
+          "app": "seerr",
+          "site": "pi5",
+          "started": "2026-12-18T19:58:33+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:00:06+00:00",
+              "pod": "sha256:778c5a529cbffab5cd9fcd5f434d783fd5631e7320da276d7724b63f14ba38ba",
+              "image": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:01:39+00:00",
+              "pod": "sha256:7a700f4e4781c836142437662fd7abf2be504e16559ec0d8ce67368e6031449a",
+              "image": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:1cb1afb188503bcbbd453f7f2b982b65cd6813c5bd5d97ef3f595d0e9bb643fc",
+          "values": "sha256:4ce549b323a55f7aa23736969b232459425b2fa9bfa9357afe371195f56f60a5",
+          "state": "pass",
+          "ended": "2026-12-18T20:03:25+00:00"
+        },
+        "arm": {
+          "app": "seerr",
+          "site": "arm",
+          "started": "2026-12-18T19:50:40+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:51:57+00:00",
+              "pod": "sha256:2440652e297d1c37660d5e06fc5b08d433e4146597a430c654a62271ab308c1f",
+              "image": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:53:04+00:00",
+              "pod": "sha256:99cffa8b7b22b87247d490719903bc239b03d3e8bb97d9abf7c28b086e0fe517",
+              "image": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:1cb1afb188503bcbbd453f7f2b982b65cd6813c5bd5d97ef3f595d0e9bb643fc",
+          "values": "sha256:4d84b7eff4c3c188241dcae48dcf97cbfe03fb539fe0732b1935727398d055e8",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:35+00:00"
+        },
+        "amd": {
+          "app": "seerr",
+          "site": "amd",
+          "started": "2026-12-18T19:50:08+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:51:18+00:00",
+              "pod": "sha256:abd5e8b029cb0d0c1b59339564be99c9f8e035c7e3c537dea5f4cd611a0ca488",
+              "image": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:52:22+00:00",
+              "pod": "sha256:1e17cdd2c57fb106fec469b15084a2403d17b589f949205e291bca6b4fd6e212",
+              "image": "sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:1cb1afb188503bcbbd453f7f2b982b65cd6813c5bd5d97ef3f595d0e9bb643fc",
+          "values": "sha256:962dccc76d9b75845fd5a33ab6b61f54b32d01ee7d1802d9d71e780e062d4fd9",
+          "state": "pass",
+          "ended": "2026-12-18T19:52:51+00:00"
+        }
+      }
+    },
+    "semaphore": {
+      "source": "sha256:27b3fc3080ddcdb14a066eb923c45591bc23c5e51c2ea59fffad91b0f600a458",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "sftpgo": {
+      "source": "sha256:8bc41aadccff32f4545382aa04cb88bc168263cf979bc08628d640a97237c7fb",
+      "runs": {
+        "pi5": {
+          "app": "sftpgo",
+          "site": "pi5",
+          "started": "2026-12-18T19:51:07+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:52:24+00:00",
+              "pod": "sha256:e7c478d5ef25751fe17173a65700d6d94e1b5471b2823175fcbe01590c142931",
+              "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:52:46+00:00",
+              "pod": "sha256:945a242a254e2e7bcfb7929ef2cdbe6c3a2ad0e0d32dddd70854fcfbb5a4848d",
+              "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:24903e545bce88fdb272c714fe182e704e660a6a25cff6f64568e86cfa83d8d6",
+          "values": "sha256:6acd69819dd64b81f39a15f82fdc842c2452996ddfed4ccaad004387becd337b",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:17+00:00"
+        },
+        "arm": {
+          "app": "sftpgo",
+          "site": "arm",
+          "started": "2026-12-18T19:48:15+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:48:36+00:00",
+              "pod": "sha256:decac416ad0a45aef65e3f475626d5cc5cf33fe0619df67aeddeae5b29e6940a",
+              "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:48:41+00:00",
+              "pod": "sha256:5247aeb60d55b31bae5c78dcc4b2a87d6671c988b10808374e59920d6d879eea",
+              "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:24903e545bce88fdb272c714fe182e704e660a6a25cff6f64568e86cfa83d8d6",
+          "values": "sha256:eb9def2b9112d1fb94a8428867927a99f0243defbb7bbb903f2a240d7c2831d7",
+          "state": "pass",
+          "ended": "2026-12-18T19:49:13+00:00"
+        },
+        "amd": {
+          "app": "sftpgo",
+          "site": "amd",
+          "started": "2026-12-18T19:48:00+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:48:12+00:00",
+              "pod": "sha256:9432ea64ac41eca028f1192facce539b060a3cbc90e812532e3b296b8d06a90b",
+              "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:48:16+00:00",
+              "pod": "sha256:654dce0af7f730894b0299e4794f50a4f3af13489ef4f73867cecab998740239",
+              "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:24903e545bce88fdb272c714fe182e704e660a6a25cff6f64568e86cfa83d8d6",
+          "values": "sha256:d5f333f4bb4c574e5dabd7ae03bea92a9dc5988f70431f59d7397c8b84ba96cc",
+          "state": "pass",
+          "ended": "2026-12-18T19:48:34+00:00"
+        }
+      }
+    },
+    "sonarqube": {
+      "source": "sha256:00b1f21c908023db4847890469d8ae272dab544a4ddd4b0ef18c9e29092b9285",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "stirling-pdf": {
+      "source": "sha256:4fefa129f71703b9cfb85da6ce90c9934428d581d2d5b5ab57223454a1835a6e",
+      "runs": {
+        "pi5": {
+          "app": "stirling-pdf",
+          "site": "pi5",
+          "started": "2026-12-18T20:52:02+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T21:01:31+00:00",
+              "pod": "sha256:001b967c4d923d63af07c23d7519f7a2427ab9beb905a7fdfe29899bd0eef2da",
+              "image": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T21:03:23+00:00",
+              "pod": "sha256:aaeeda4d24de1625c71a509c4b1c3873c7219b1b2ce3402757ccbb3a74e3a62b",
+              "image": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:53f5107f371380e8b25789bd79fa22bd9c0ad8baabb0409eec578e71c10c998c",
+          "values": "sha256:972f3e79e4b8fd4931db2e83100266cd11dbf357c65c806060b2af84faf01f42",
+          "state": "pass",
+          "ended": "2026-12-18T21:04:24+00:00"
+        },
+        "arm": {
+          "app": "stirling-pdf",
+          "site": "arm",
+          "started": "2026-12-18T20:00:57+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:04:02+00:00",
+              "pod": "sha256:2d1e03eacd81ca98a7b5172b929c600216c8792c5d7e26c5a088ff1f7d936768",
+              "image": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:05:57+00:00",
+              "pod": "sha256:6a12d8fe2fc3540f56252dc61a21e966a5f618a9c4b649c3515efa2c85446c11",
+              "image": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:53f5107f371380e8b25789bd79fa22bd9c0ad8baabb0409eec578e71c10c998c",
+          "values": "sha256:956e1752d1c9bd4853f24d0131bd0f0f7078bd51f9b26bf6af782874f623c721",
+          "state": "pass",
+          "ended": "2026-12-18T20:06:28+00:00"
+        },
+        "amd": {
+          "app": "stirling-pdf",
+          "site": "amd",
+          "started": "2026-12-18T19:56:02+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:56:55+00:00",
+              "pod": "sha256:5b736727c70c676e3fb4caa0a4ee1a40bb35e199daefc802a6406daeb59ac40a",
+              "image": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:57:28+00:00",
+              "pod": "sha256:d0e8c6891d47d154908a11981599aef0375cfdc32df758043223bed68daec170",
+              "image": "sha256:f5a38801f2dd551c26d0089ee3ea48d86a565e3adb414cb31e974bc9562cb48a"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:53f5107f371380e8b25789bd79fa22bd9c0ad8baabb0409eec578e71c10c998c",
+          "values": "sha256:ed50a948eca0f6d78ef23a6c13d16ba617448e59304e7a4825cb61dc64864d8d",
+          "state": "pass",
+          "ended": "2026-12-18T19:58:00+00:00"
+        }
+      }
+    },
+    "surrealdb": {
+      "source": "sha256:b2aabb5f405913020c8e30579f780dc307a18a2ec2319f0b982c61d57b600a97",
+      "runs": {
+        "pi5": {
+          "app": "surrealdb",
+          "site": "pi5",
+          "started": "2026-12-18T19:49:00+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:49:55+00:00",
+              "pod": "sha256:07cb66baffe77dbfc9edbee2a944898ddd891244c658bb5c974c7eedbc5f6d04",
+              "image": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:29+00:00",
+              "pod": "sha256:88f98d29d09f5959529fb7be5a3a2f9ff913d8ec6fcf86360aa886edae21a478",
+              "image": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:fd0ab260410f8c31bf054a51b5858d4d9c386f072060e7e4e123a89ae78bdfae",
+          "values": "sha256:f60ddd592f719e6ac30b39e46a0846496d99aa2583701f5ffdf91ee09e9e51bb",
+          "state": "pass",
+          "ended": "2026-12-18T19:51:07+00:00"
+        },
+        "arm": {
+          "app": "surrealdb",
+          "site": "arm",
+          "started": "2026-12-18T19:47:33+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:53+00:00",
+              "pod": "sha256:3e5e5c93cf778970b3ab18cd28a696f5dfa9a4b2c3915c2e0efb23c19579abe9",
+              "image": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:58+00:00",
+              "pod": "sha256:f311794f99fd566d6f29b2b8d9bcac04fb4d1315dc75282db345d253334e3e8e",
+              "image": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:fd0ab260410f8c31bf054a51b5858d4d9c386f072060e7e4e123a89ae78bdfae",
+          "values": "sha256:97daeb94832a2a7d8d879e83dea1184583f2672ad25457a43f18532b4a5fd78a",
+          "state": "pass",
+          "ended": "2026-12-18T19:48:15+00:00"
+        },
+        "amd": {
+          "app": "surrealdb",
+          "site": "amd",
+          "started": "2026-12-18T19:47:28+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:39+00:00",
+              "pod": "sha256:ea867fbe14e2331cb3059f9277a81db34f77b7fe8cfda4febc578d9f88fb72fa",
+              "image": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:43+00:00",
+              "pod": "sha256:c9c0cfb3a299aae66bca53168d406aa5bc427275895ac85fd0b7e1379c2afee3",
+              "image": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:fd0ab260410f8c31bf054a51b5858d4d9c386f072060e7e4e123a89ae78bdfae",
+          "values": "sha256:94ab0ee49f62b6a371d90cec67539e7790dea0fb6340268e034a7593972df9b2",
+          "state": "pass",
+          "ended": "2026-12-18T19:48:00+00:00"
+        }
+      }
+    },
+    "thanos": {
+      "source": "sha256:fa6a47e61bf160b77d5b4ef0cc553e78cd215127290463bdf75d92d7aa5e6d00",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 4
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 4
+        }
+      }
+    },
+    "trino": {
+      "source": "sha256:99002b441c5c8b2ba12df03e72ec0ea8372e733a567ef05460c17219f0fd1ff2",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "trivy": {
+      "source": "sha256:6b518c0b8f6a6775c4e8b67451d412cedd0443e2c9090584c0f50a1bba61b2ea",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "unleash": {
+      "source": "sha256:5e3bbc514786fd55c33555f20bd125b7d69284d22f3be8c946d473775b3ee1e2",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "valkey": {
+      "source": "sha256:e3e5e5b3af5b7480033967162bfd81aefea75edf6748358b86f20c888b57ca4c",
+      "runs": {
+        "pi5": {
+          "app": "valkey",
+          "site": "pi5",
+          "started": "2026-12-18T19:46:03+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:47:00+00:00",
+              "pod": "sha256:c221ff0d629670c8fb1a811ad5e89bafdf88f10501261ef6d856b218c3a4eb11",
+              "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:21+00:00",
+              "pod": "sha256:e806a4c8ad159beffb8b44546302f5c55e25471ded4353a188f76cac38a7cb2c",
+              "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:89b798eca9e9aac3a7cd5e168bd4c79131210fbcffb10a8548f8ac46665bf106",
+          "values": "sha256:b52bee19ad5bed06f06fe44cb35634556549b4aca93ffbcfd2840057c606ca14",
+          "state": "pass",
+          "ended": "2026-12-18T19:48:51+00:00"
+        },
+        "arm": {
+          "app": "valkey",
+          "site": "arm",
+          "started": "2026-12-18T19:45:15+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:45:42+00:00",
+              "pod": "sha256:1a63d372af578b922faa3b5c09905b34df3f0d390cd8dccd0a3d6d1035b66124",
+              "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:45:55+00:00",
+              "pod": "sha256:d917898b1e4409cc93f8f0400e843fe93ca9313a617c8cea07957fa64cc4f4a2",
+              "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:89b798eca9e9aac3a7cd5e168bd4c79131210fbcffb10a8548f8ac46665bf106",
+          "values": "sha256:5aa757cb6b3461e5b95ac550b341a263d0e422fe79d15f17c58ffef0ac0bdb22",
+          "state": "pass",
+          "ended": "2026-12-18T19:46:22+00:00"
+        },
+        "amd": {
+          "app": "valkey",
+          "site": "amd",
+          "started": "2026-12-18T19:45:17+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:45:40+00:00",
+              "pod": "sha256:98a80f8452fad442b3047d516b9ea1a1596741001c0c76d65fd3cd199346a0fc",
+              "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:45:53+00:00",
+              "pod": "sha256:5333cd8bedcdd894c95852be05cbf97be69ba44e5dbfbc2aa34823b509519714",
+              "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:89b798eca9e9aac3a7cd5e168bd4c79131210fbcffb10a8548f8ac46665bf106",
+          "values": "sha256:ee283f72de9c3e28f2ecd6e62b3c25f525b859868a92f3e1207ec2c02e5e7ca0",
+          "state": "pass",
+          "ended": "2026-12-18T19:46:21+00:00"
+        }
+      }
+    },
+    "victoria-logs-single": {
+      "source": "sha256:e0bc4a7dfbda849b1498916b13a76bc43654965b9026e4d7b3ba0e113f21defb",
+      "runs": {
+        "pi5": {
+          "app": "victoria-logs-single",
+          "site": "pi5",
+          "started": "2026-12-18T20:17:21+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:17:57+00:00",
+              "pod": "sha256:cdf186cd39a781ba71c6d284fbf48b014984613d2b13df44c175122d8fd4c96f",
+              "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:18:28+00:00",
+              "pod": "sha256:6104c6b6df3e78fb72e710b7e9c6e60f2b61691bde936fa1adb2ed6fc21a1d36",
+              "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:34e7f0a2ea03bc5c7669d2ea53707050f83ae9192619b744431dd255e431d4d3",
+          "values": "sha256:bc25109024dbebde2d29ff1d82f041ea865701574d34ddcf945b16fc562c57ff",
+          "state": "pass",
+          "ended": "2026-12-18T20:19:00+00:00"
+        },
+        "arm": {
+          "app": "victoria-logs-single",
+          "site": "arm",
+          "started": "2026-12-18T19:50:38+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:50:59+00:00",
+              "pod": "sha256:832830f8eb203092448ca0cd2c3910ae53c854fa09dc95eacad671122f57d834",
+              "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:51:25+00:00",
+              "pod": "sha256:b7ea674f435dd8086fe37186202fcbca7f29554721096c152eefa1b65000fa21",
+              "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:34e7f0a2ea03bc5c7669d2ea53707050f83ae9192619b744431dd255e431d4d3",
+          "values": "sha256:da89f79faf26215b72bf1ebcdcc68ad518acb0e58270ed8a21fa3a82d1733c81",
+          "state": "pass",
+          "ended": "2026-12-18T19:52:32+00:00"
+        },
+        "amd": {
+          "app": "victoria-logs-single",
+          "site": "amd",
+          "started": "2026-12-18T19:50:38+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:50:56+00:00",
+              "pod": "sha256:e16d55938cfaff627defd3d1b0a3bcd7e64e1e39ae6f494fd3869d6978b17203",
+              "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:51:22+00:00",
+              "pod": "sha256:b0717269f353961fda1c3ee2ae1a7f61e6ed2116825ce5698b5788c182739ce1",
+              "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:34e7f0a2ea03bc5c7669d2ea53707050f83ae9192619b744431dd255e431d4d3",
+          "values": "sha256:bc29375088fe1959a938df843e04a54d3191bc47a962239a51a6c1242e05d2ab",
+          "state": "pass",
+          "ended": "2026-12-18T19:52:27+00:00"
+        }
+      }
+    },
+    "victoria-metrics-single": {
+      "source": "sha256:cfd14aa98aad56ac3965601387a6b1966181f5c6678994afba8c4d20e789ffeb",
+      "runs": {
+        "pi5": {
+          "app": "victoria-metrics-single",
+          "site": "pi5",
+          "started": "2026-12-18T19:48:52+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:50:00+00:00",
+              "pod": "sha256:b9ba416fb8a9d1fe8f52dfc4817575185d59aad449a7e46199c38b7ebf7d3148",
+              "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:50:39+00:00",
+              "pod": "sha256:a1e042ded30b6d6a66d933191144b140c2bf32c9c92452b5994754fe438640d7",
+              "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:c45a0756bf0e263e72f1f8edb8bc07792ae7c1d68ffbe862443c96e00c4b494c",
+          "values": "sha256:20c9d502485e9f1947a0c422919404c8bc9805091b34bbf10b6c8c806a72cc4e",
+          "state": "pass",
+          "ended": "2026-12-18T19:51:11+00:00"
+        },
+        "arm": {
+          "app": "victoria-metrics-single",
+          "site": "arm",
+          "started": "2026-12-18T19:46:22+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:46:53+00:00",
+              "pod": "sha256:5b8521a8cb35dff30a35fdda6e033dd19c9c0409b2935789694ebf2d5997d4fa",
+              "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:16+00:00",
+              "pod": "sha256:23dc19e638ee2f4f537a36b83663c7af5c72ffb020bb0cee33167212651683b4",
+              "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:c45a0756bf0e263e72f1f8edb8bc07792ae7c1d68ffbe862443c96e00c4b494c",
+          "values": "sha256:f309dbbb85efc5e9df2b6e916eb93e45a5bc3c9c6dcc99f443fa8f20adc613c0",
+          "state": "pass",
+          "ended": "2026-12-18T19:47:47+00:00"
+        },
+        "amd": {
+          "app": "victoria-metrics-single",
+          "site": "amd",
+          "started": "2026-12-18T19:46:21+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:46:51+00:00",
+              "pod": "sha256:5f290317f051b8ecabe2eda7c58ed5a6a57a357cecb7a32b28729960019a82c4",
+              "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:47:11+00:00",
+              "pod": "sha256:c0fb03a22ab99dcc651757fbbe75a08a7b1f3b61b6811f5e30d2747bdcb00c07",
+              "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
+            }
+          ],
+          "cleanup": true,
+          "stage": "preview",
+          "archive": "sha256:c45a0756bf0e263e72f1f8edb8bc07792ae7c1d68ffbe862443c96e00c4b494c",
+          "values": "sha256:f32e1a8a03807e780c08d0bcd120bd56995ff170649c18235dc02f99652a38f7",
+          "state": "pass",
+          "ended": "2026-12-18T19:47:40+00:00"
+        }
+      }
+    },
+    "victoria-traces-single": {
+      "source": "sha256:d4911c2143c845aa9f35c379f7212d2d70c586039c1ff578ebdac35a6047c981",
+      "runs": {
+        "pi5": {
+          "app": "victoria-traces-single",
+          "site": "pi5",
+          "started": "2026-12-18T19:58:45+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:00:03+00:00",
+              "pod": "sha256:02fc306212d8e4c6ffc0e673d4f4215c18a579114f9fb0aae6527e9192bdce1d",
+              "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:00:44+00:00",
+              "pod": "sha256:c25064ecd006baad6b60dadc792b9ee84f42074a8cd30ad83a007218e38563bc",
+              "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:8259cbc1e2f106d309f848d65384860a8798fa22a2c26f48b44095a28aa0f3a5",
+          "values": "sha256:95a2a9a1d8f6bc8ed2b6309175e173cb723b7757fda43dd7443c9cb93d6b4679",
+          "state": "pass",
+          "ended": "2026-12-18T20:03:16+00:00"
+        },
+        "arm": {
+          "app": "victoria-traces-single",
+          "site": "arm",
+          "started": "2026-12-18T19:51:18+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:51:52+00:00",
+              "pod": "sha256:a6b0db0b85a5f28c0694eab83a9d06258af4ecf49207bc6fbe199b88c8121ac8",
+              "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:52:17+00:00",
+              "pod": "sha256:1079716e5eff266fa477d8c42a5ced64de794cc23e87ea1ddd8b12403526703f",
+              "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:8259cbc1e2f106d309f848d65384860a8798fa22a2c26f48b44095a28aa0f3a5",
+          "values": "sha256:ee2ef29b1f2981c58611b2d9fd210dd85de05fbda0030a3425c8513221b33817",
+          "state": "pass",
+          "ended": "2026-12-18T19:53:16+00:00"
+        },
+        "amd": {
+          "app": "victoria-traces-single",
+          "site": "amd",
+          "started": "2026-12-18T19:51:01+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:51:32+00:00",
+              "pod": "sha256:9b4d1747f2020182da7cb05b4bd9e23f6908a94caa035f3e8a541cd06a52bb8a",
+              "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:51:55+00:00",
+              "pod": "sha256:edfd8a78306b4066671c82f362d6e949fe487c0a46ee36017dbf0406a1e983a5",
+              "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+            }
+          ],
+          "cleanup": true,
+          "stage": "native",
+          "archive": "sha256:8259cbc1e2f106d309f848d65384860a8798fa22a2c26f48b44095a28aa0f3a5",
+          "values": "sha256:bf35a02dd9f6f5fd46e03ce0ddebe3b87787e3d85de554d9624fd8ddf5647402",
+          "state": "pass",
+          "ended": "2026-12-18T19:52:53+00:00"
+        }
+      }
+    },
+    "vikunja": {
+      "source": "sha256:799fc61ca26dd3a0302536bb16294fe1c7ec2aa0180fea04a4dd4739973a8d55",
+      "runs": {
+        "pi5": {
+          "app": "vikunja",
+          "site": "pi5",
+          "started": "2026-12-18T20:04:48+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:05:46+00:00",
+              "pod": "sha256:c3d9c802b1dba455775151d616fee6b9c0073d8bcc33031e1def3a6e2e8d1459",
+              "image": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:06:11+00:00",
+              "pod": "sha256:0d36239bf91479389daf1049ae77f95a5cf6bbd1ad8505c73e2e219687bd6d25",
+              "image": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:053ea9b92e9da39a5464f404267c2cac88afa6651176818f4036079011bb3295",
+          "values": "sha256:f78a3cd58acf483b1cdc101387afc23e4f8068432fbb9a57ed4fe5b56fb89c0f",
+          "state": "pass",
+          "ended": "2026-12-18T20:07:45+00:00"
+        },
+        "arm": {
+          "app": "vikunja",
+          "site": "arm",
+          "started": "2026-12-18T19:51:49+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:52:13+00:00",
+              "pod": "sha256:1c724c4884f0eea48c16166492bc708ebd70e9d73bed51132bf61de64b8fcd7e",
+              "image": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:52:18+00:00",
+              "pod": "sha256:655e62851a3162fc60f0088e9a321f5c7a216768120f2c6dfe4f3efffcfa86af",
+              "image": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:053ea9b92e9da39a5464f404267c2cac88afa6651176818f4036079011bb3295",
+          "values": "sha256:ed7b33a453f7ecc7bc0e5397702afae7e2c96d7ef6b01b62e18c4813499f0d52",
+          "state": "pass",
+          "ended": "2026-12-18T19:52:47+00:00"
+        },
+        "amd": {
+          "app": "vikunja",
+          "site": "amd",
+          "started": "2026-12-18T19:50:50+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:51:02+00:00",
+              "pod": "sha256:83b58a31e0ef77adb390333eb0f3d1755163b89d8e3d4dfb6e70112aefa0237f",
+              "image": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:51:06+00:00",
+              "pod": "sha256:6555ffa9a55a5d3474595752074d5b5849c003ad3417031fb75d55ee0d1a368e",
+              "image": "sha256:35d937baf3b5d5803bed6b9e11d007448b7b536df9e4346dc35551e1072636c3"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:053ea9b92e9da39a5464f404267c2cac88afa6651176818f4036079011bb3295",
+          "values": "sha256:f1be3c7c640fb56c8e323dc164630bc4ba2b3ce460cce143e334e19069d6dcc6",
+          "state": "pass",
+          "ended": "2026-12-18T19:51:33+00:00"
+        }
+      }
+    },
+    "vllm-stack": {
+      "source": "sha256:413947cb143c0b59744b0a387a5b826c0f02d76b2618131da62bf6df00163d49",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "weblate": {
+      "source": "sha256:0527606795075a5a9859044d7e3c4f799a3a3305e54ebf53a8d71b3821f75d63",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 2
+        }
+      }
+    },
+    "wger": {
+      "source": "sha256:0b92350e59dcce8d07d3a6c3b01c3bd92f9cc7908daeff6f1b0069bdc46cab59",
+      "checks": {
+        "pi5": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 11
+        },
+        "kubelab": {
+          "screen": "tags",
+          "status": "accepted",
+          "count": 11
+        }
+      }
+    },
+    "zammad": {
+      "source": "sha256:3edaaa5e698d48ee20672b759312f2641d9519ee7b26ad5466e90d0bf0a5e54e",
+      "checks": {
+        "pi5": {
+          "screen": "api",
+          "status": "accepted",
+          "count": 9
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 9
+        }
+      }
+    },
+    "zigbee2mqtt": {
+      "source": "sha256:7642f0b3d2a5af7d9d3fb41b91a8e32bf6a45508b416d5b806a05c893bcc54fc",
+      "checks": {
+        "pi5": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 1
+        },
+        "kubelab": {
+          "screen": "review",
+          "status": "accepted",
+          "count": 1
+        }
+      }
+    },
+    "zitadel": {
+      "source": "sha256:b9503b97eb44588ecd4a7289350a729a9bae02b622e33cb6448ad3b0290bceb2",
+      "checks": {
+        "pi5": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        },
+        "kubelab": {
+          "screen": "checked",
+          "status": "accepted",
+          "count": 5
+        }
+      }
+    },
+    "zot": {
+      "source": "sha256:06a7c2380865c762d65b1f11676b9666b92ff65a8800e71a9ae5c2ae7aa57195",
+      "runs": {
+        "pi5": {
+          "app": "zot",
+          "site": "pi5",
+          "started": "2026-12-18T20:40:12+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T20:41:02+00:00",
+              "pod": "sha256:ac3fe64be7987809941d3f1ef5a7ca5334239597c9e6f3907ac24ae45e847cd9",
+              "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T20:41:49+00:00",
+              "pod": "sha256:02df0bedaa5d114b65b33ed4bd0ee1a8b9b88aa500334017b49ce275a00c4d8d",
+              "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:6a2dd8789e8e46e2775ecc6718e464abfc9b06a8c8142bb37bbc3536924292df",
+          "values": "sha256:50e9eb7a1f138ec05b02e20f77da0bacbcd3788fbedac9fec3934007c4215f56",
+          "state": "pass",
+          "ended": "2026-12-18T20:42:11+00:00"
+        },
+        "arm": {
+          "app": "zot",
+          "site": "arm",
+          "started": "2026-12-18T19:56:39+00:00",
+          "arch": "arm64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:57:03+00:00",
+              "pod": "sha256:4d0187d8b85c854dfab23facc54c488c5d9bb6f8706ba815de0176ee9c88542e",
+              "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:57:19+00:00",
+              "pod": "sha256:246948e34bbf02c998590dbb5fed97e9bda13fd6d9fd75c5496de46a4c92eb7f",
+              "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:6a2dd8789e8e46e2775ecc6718e464abfc9b06a8c8142bb37bbc3536924292df",
+          "values": "sha256:16e78e266b8b159c2d86f2841bf30d6758fe2133ed5f909d8db26ed58da6b92e",
+          "state": "pass",
+          "ended": "2026-12-18T19:57:35+00:00"
+        },
+        "amd": {
+          "app": "zot",
+          "site": "amd",
+          "started": "2026-12-18T19:54:26+00:00",
+          "arch": "amd64",
+          "steps": [
+            {
+              "phase": "install",
+              "at": "2026-12-18T19:54:43+00:00",
+              "pod": "sha256:5b436305ce0540bc5c07b719087754f99d4c9dbf4807d36a15fe7a183eb532ca",
+              "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
+            },
+            {
+              "phase": "restart",
+              "at": "2026-12-18T19:55:00+00:00",
+              "pod": "sha256:d616708f23ad4ce1e9516a01e0d73f6d8864e99d25c1113f8b9317d34c360bc3",
+              "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
+            }
+          ],
+          "cleanup": true,
+          "stage": "initial",
+          "archive": "sha256:6a2dd8789e8e46e2775ecc6718e464abfc9b06a8c8142bb37bbc3536924292df",
+          "values": "sha256:263cf35ac9b5517fba2a20a9ae27e1bbb83a54c5cd5b704285f6514985e79967",
+          "state": "pass",
+          "ended": "2026-12-18T19:55:31+00:00"
+        }
+      }
+    }
+  }
+}

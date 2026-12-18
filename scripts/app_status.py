@@ -183,6 +183,8 @@ def markdown(rows, receipt):
             f"{states['Lab']} with lab trials only · {len(rows) - states['Lab'] - states['Preview']} awaiting complete trials"
         ),
         "",
+        "See the [Pi5 and Kubelab test matrix](labs/README.md) for individual Helm, fixture and dry-run results.",
+        "",
         "| Evidence | AMD64 | ARM64 |",
         "| --- | ---: | ---: |",
         f"| Lab or Preview | {totals['amd64']} | {totals['arm64']} |",
