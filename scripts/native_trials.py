@@ -9,7 +9,7 @@ from datetime import datetime
 from pathlib import Path
 
 from candidates import HEX, ROOT, digest, encode, read, require
-from helm_intake import catalog, url
+from helm_intake import catalog, check_labels, url
 from helm_intake import render as screen
 from lab_intake import PLATFORMS, STAGES
 
@@ -170,7 +170,7 @@ def render(source, trial, archives, previous=False):
             "render drift",
         )
     docs = [d for d in yaml.safe_load_all(raw) if d]
-    facts = inventory(docs, {source["images"][0]["ref"]})
+    facts = inventory(check_labels(docs), {source["images"][0]["ref"]})
     allowed = {
         "ConfigMap",
         "Secret",

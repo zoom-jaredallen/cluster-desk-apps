@@ -19,10 +19,14 @@
     "archive": "https://github.com/opensearch-project/helm-charts/releases/download/opensearch-dashboards-3.10.0/opensearch-dashboards-3.10.0.tgz",
     "archiveDigest": "sha256:02a1adc978fce8a1e91fe94ec328dc8fd2d51ac0ca00d497c98c5ba2b8d975d6"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "3.10.0@sha256:e4370aec7ab2eef7b99678101d0fa0c686669f3d85817bfefc97f5822ac05393"
+    }
+  },
   "images": [
     {
-      "rendered": "opensearchproject/opensearch-dashboards:3.10.0",
+      "rendered": "opensearchproject/opensearch-dashboards:3.10.0@sha256:e4370aec7ab2eef7b99678101d0fa0c686669f3d85817bfefc97f5822ac05393",
       "ref": "opensearchproject/opensearch-dashboards:3.10.0@sha256:e4370aec7ab2eef7b99678101d0fa0c686669f3d85817bfefc97f5822ac05393",
       "platforms": {
         "amd64": "sha256:9ed1bbbf78ca911cedb0d265efc9d2d81a3b43b1e4ea3f878184311c51c15fb5",
@@ -50,6 +54,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

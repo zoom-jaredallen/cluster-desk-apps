@@ -19,10 +19,19 @@
     "archive": "https://github.com/prometheus-community/helm-charts/releases/download/alertmanager-2.6.0/alertmanager-2.6.0.tgz",
     "archiveDigest": "sha256:24e0fa7bddcc999913277b22c84d40e209d6b97baaeaca638f9f772c80a4d8a2"
   },
-  "values": {},
+  "values": {
+    "configmapReload": {
+      "image": {
+        "tag": "v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d"
+      }
+    },
+    "image": {
+      "tag": "v0.35.1@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09"
+    }
+  },
   "images": [
     {
-      "rendered": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
+      "rendered": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d",
       "ref": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d",
       "platforms": {
         "amd64": "sha256:db1967492a25fd81bbbc3ed15932879a56f4ad421bbe22923087dd6776ad2fe2",
@@ -30,7 +39,7 @@
       }
     },
     {
-      "rendered": "quay.io/prometheus/alertmanager:v0.35.1",
+      "rendered": "quay.io/prometheus/alertmanager:v0.35.1@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09",
       "ref": "quay.io/prometheus/alertmanager:v0.35.1@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09",
       "platforms": {
         "amd64": "sha256:9c6c44a21180ab1aad3e3dd94a868ff0ac1870304414593d14bca5066eecf77d",
@@ -57,6 +66,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 2
+    "mutableImages": 0
   }
 }

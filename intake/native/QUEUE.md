@@ -2,6 +2,16 @@
 
 The [source directory](../helm/CATALOG.md) links each project to its pinned archive, image inventory and acceptance task. The [preflight results](preflight.lock) cover all 61 application charts using the intake values. This queue describes what to prepare before running each remaining native trial. It records review needs, not observed application failures.
 
+## Image pinning
+
+Of the 45 remaining profiles, 40 now render every observed workload image by digest. OpenCost already did so. The other 39 use upstream values to select the reviewed index, without modifying the chart archives. The offline checks compare all rendered container and init container references with the reviewed set. This excludes Helm tests and workloads created later by an operator or application.
+
+Five profiles still have tags that can move. Their recorded image manifests are useful for comparison only. Keep them out of installation until the rendered references are immutable.
+
+- CHouse UI and Karakeep's Meilisearch dependency copied a tag plus digest into a version label. The resulting label was invalid.
+- CockroachDB and OpenSearch rejected the digest-bearing version during templating. Keep version checks enabled.
+- Grafana Mimir's rendered images differed from the expected references after applying the proposed values. Resolve the subchart overrides before testing.
+
 ## Single-service fixtures
 
 | Chart | Next check before deployment |

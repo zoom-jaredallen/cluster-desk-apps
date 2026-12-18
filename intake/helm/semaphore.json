@@ -19,10 +19,14 @@
     "archive": "https://github.com/semaphoreui/charts/releases/download/semaphore-17.0.0/semaphore-17.0.0.tgz",
     "archiveDigest": "sha256:13e64ae404ddcf8d8b4e5c200e90c2aa9ab877462068fa849702be385f5cb350"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "v2.20.24@sha256:c547d31cba238bee4a9f2b5eec9d0f42b2d5ecb399377a2e63008500d74fbf3a"
+    }
+  },
   "images": [
     {
-      "rendered": "semaphoreui/semaphore:v2.20.24",
+      "rendered": "semaphoreui/semaphore:v2.20.24@sha256:c547d31cba238bee4a9f2b5eec9d0f42b2d5ecb399377a2e63008500d74fbf3a",
       "ref": "semaphoreui/semaphore:v2.20.24@sha256:c547d31cba238bee4a9f2b5eec9d0f42b2d5ecb399377a2e63008500d74fbf3a",
       "platforms": {
         "amd64": "sha256:5f525947b0c7fda15d0209f4d33aa38bee5857d8ce807e0912b12ed46f3796bf",
@@ -51,6 +55,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

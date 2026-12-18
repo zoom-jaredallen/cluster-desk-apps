@@ -31,11 +31,23 @@
     },
     "alertmanager": {
       "enabled": false
+    },
+    "configmapReload": {
+      "prometheus": {
+        "image": {
+          "tag": "v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d"
+        }
+      }
+    },
+    "server": {
+      "image": {
+        "tag": "v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438"
+      }
     }
   },
   "images": [
     {
-      "rendered": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
+      "rendered": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d",
       "ref": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d",
       "platforms": {
         "amd64": "sha256:db1967492a25fd81bbbc3ed15932879a56f4ad421bbe22923087dd6776ad2fe2",
@@ -43,7 +55,7 @@
       }
     },
     {
-      "rendered": "quay.io/prometheus/prometheus:v3.17.0",
+      "rendered": "quay.io/prometheus/prometheus:v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438",
       "ref": "quay.io/prometheus/prometheus:v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438",
       "platforms": {
         "amd64": "sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9",
@@ -73,6 +85,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 2
+    "mutableImages": 0
   }
 }

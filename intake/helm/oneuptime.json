@@ -19,10 +19,34 @@
     "archive": "https://helm-chart.oneuptime.com/oneuptime-18.7.3.tgz",
     "archiveDigest": "sha256:60a790da0a0d77a207e7355df888f1588601fc1e4a03918ed3b9bf0311656897"
   },
-  "values": {},
+  "values": {
+    "clickhouse": {
+      "image": {
+        "tag": "26.7.38.18@sha256:503d89887bcc767ad3f00864259f57a6ee842c3ebedc53a62889f5ed6cdc1360"
+      }
+    },
+    "image": {
+      "overrides": {
+        "app": "docker.io/oneuptime/app:18.7.3@sha256:ef83485537a378b00c1fb37a368bd8ace12ae3fb95cd33c8826ca279da7304c9",
+        "nginx": "docker.io/oneuptime/nginx:18.7.3@sha256:e4abab0b43a0079395e5632707d21125304fa0545afaa5d21abd60407dcc0208",
+        "probe": "docker.io/oneuptime/probe:18.7.3@sha256:80e8ced21f59d6afcbd0e115e9d7e7b9d1d416e037da884c75ee951b5c78d7ab",
+        "runner": "docker.io/oneuptime/runner:18.7.3@sha256:5f4fd10a0d990bdeb503fbc3f0b86f2c0753de5a8730e459df4eabda8b7fd77e"
+      }
+    },
+    "postgresql": {
+      "image": {
+        "tag": "15@sha256:3b20550d48c2ef3e63b1ad306b2189e13cea84344278a91d40ad1ece79ccea81"
+      }
+    },
+    "valkey": {
+      "image": {
+        "tag": "9.1-alpine@sha256:032c1b5d24d87497ad29fb4aeaad05205cf04a3659fa2971fb7a0c33644e6fee"
+      }
+    }
+  },
   "images": [
     {
-      "rendered": "clickhouse/clickhouse-server:26.7.38.18",
+      "rendered": "clickhouse/clickhouse-server:26.7.38.18@sha256:503d89887bcc767ad3f00864259f57a6ee842c3ebedc53a62889f5ed6cdc1360",
       "ref": "clickhouse/clickhouse-server:26.7.38.18@sha256:503d89887bcc767ad3f00864259f57a6ee842c3ebedc53a62889f5ed6cdc1360",
       "platforms": {
         "amd64": "sha256:58d709fe05c3f85bdaf988d04aee5b78154915819b707d10b439bb64d051364c",
@@ -30,7 +54,7 @@
       }
     },
     {
-      "rendered": "docker.io/oneuptime/app:18.7.3",
+      "rendered": "docker.io/oneuptime/app:18.7.3@sha256:ef83485537a378b00c1fb37a368bd8ace12ae3fb95cd33c8826ca279da7304c9",
       "ref": "docker.io/oneuptime/app:18.7.3@sha256:ef83485537a378b00c1fb37a368bd8ace12ae3fb95cd33c8826ca279da7304c9",
       "platforms": {
         "amd64": "sha256:6247d74a3ce366d7acd646d93760de9efa9245020ed550694fdf2aa5100abd5a",
@@ -38,7 +62,7 @@
       }
     },
     {
-      "rendered": "docker.io/oneuptime/nginx:18.7.3",
+      "rendered": "docker.io/oneuptime/nginx:18.7.3@sha256:e4abab0b43a0079395e5632707d21125304fa0545afaa5d21abd60407dcc0208",
       "ref": "docker.io/oneuptime/nginx:18.7.3@sha256:e4abab0b43a0079395e5632707d21125304fa0545afaa5d21abd60407dcc0208",
       "platforms": {
         "amd64": "sha256:523bd15b29c5b7bc2eaede3dea3c921718814fcc6e1a74df55b7c7aac23b650c",
@@ -46,7 +70,7 @@
       }
     },
     {
-      "rendered": "docker.io/oneuptime/probe:18.7.3",
+      "rendered": "docker.io/oneuptime/probe:18.7.3@sha256:80e8ced21f59d6afcbd0e115e9d7e7b9d1d416e037da884c75ee951b5c78d7ab",
       "ref": "docker.io/oneuptime/probe:18.7.3@sha256:80e8ced21f59d6afcbd0e115e9d7e7b9d1d416e037da884c75ee951b5c78d7ab",
       "platforms": {
         "amd64": "sha256:7298f9105d42cd0f5812d6510b651c67d71e4f94fc9dd798556d04088f741e4b",
@@ -54,7 +78,7 @@
       }
     },
     {
-      "rendered": "docker.io/oneuptime/runner:18.7.3",
+      "rendered": "docker.io/oneuptime/runner:18.7.3@sha256:5f4fd10a0d990bdeb503fbc3f0b86f2c0753de5a8730e459df4eabda8b7fd77e",
       "ref": "docker.io/oneuptime/runner:18.7.3@sha256:5f4fd10a0d990bdeb503fbc3f0b86f2c0753de5a8730e459df4eabda8b7fd77e",
       "platforms": {
         "amd64": "sha256:0fc23f0c71c25adeba7fbc328e2ae4e1789588840d086ec2eb157dd625cc5045",
@@ -62,7 +86,7 @@
       }
     },
     {
-      "rendered": "postgres:15",
+      "rendered": "postgres:15@sha256:3b20550d48c2ef3e63b1ad306b2189e13cea84344278a91d40ad1ece79ccea81",
       "ref": "postgres:15@sha256:3b20550d48c2ef3e63b1ad306b2189e13cea84344278a91d40ad1ece79ccea81",
       "platforms": {
         "amd64": "sha256:cb8c53f99ac70c123639a8b2700689866853d50bd8669c65dbdd4a834c7a19bf",
@@ -70,7 +94,7 @@
       }
     },
     {
-      "rendered": "valkey/valkey:9.1-alpine",
+      "rendered": "valkey/valkey:9.1-alpine@sha256:032c1b5d24d87497ad29fb4aeaad05205cf04a3659fa2971fb7a0c33644e6fee",
       "ref": "valkey/valkey:9.1-alpine@sha256:032c1b5d24d87497ad29fb4aeaad05205cf04a3659fa2971fb7a0c33644e6fee",
       "platforms": {
         "amd64": "sha256:7126b43351de7226b13c946ca9fe5d5ba7f4d6bcb6860034ce0507ca438777b9",
@@ -115,6 +139,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 9,
     "testImagesOutsideLock": 0,
-    "mutableImages": 7
+    "mutableImages": 0
   }
 }

@@ -19,10 +19,14 @@
     "archive": "https://github.com/skyhook-io/helm-charts/releases/download/radar-1.24.1/radar-1.24.1.tgz",
     "archiveDigest": "sha256:341191f3874e0462e05863550367fd2b7fda3330907e149e9ae63fac1b27272d"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "1.24.1@sha256:227a3d659bf2fd3b50553eadb3052d6f809640566554a293fe4c6b5d0f7d5ef2"
+    }
+  },
   "images": [
     {
-      "rendered": "ghcr.io/skyhook-io/radar:1.24.1",
+      "rendered": "ghcr.io/skyhook-io/radar:1.24.1@sha256:227a3d659bf2fd3b50553eadb3052d6f809640566554a293fe4c6b5d0f7d5ef2",
       "ref": "ghcr.io/skyhook-io/radar:1.24.1@sha256:227a3d659bf2fd3b50553eadb3052d6f809640566554a293fe4c6b5d0f7d5ef2",
       "platforms": {
         "amd64": "sha256:885fbdcfba0efb28ddeab7739c813062871cd5c6389b655f2e0db431232c368e",
@@ -51,6 +55,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

@@ -19,10 +19,14 @@
     "archive": "https://github.com/aquasecurity/helm-charts/releases/download/trivy-0.29.0/trivy-0.29.0.tgz",
     "archiveDigest": "sha256:d4a7f118752c70c387c34f829a2748931606bfd560d4d0d0408e9da01774cfa2"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36"
+    }
+  },
   "images": [
     {
-      "rendered": "docker.io/aquasec/trivy:0.77.0",
+      "rendered": "docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
       "ref": "docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
       "platforms": {
         "amd64": "sha256:2549d88efbca87517ad102cbd43e741624b5ecd04cb86fa17798774f5a80844c",
@@ -54,6 +58,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 0,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

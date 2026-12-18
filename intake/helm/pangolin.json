@@ -19,10 +19,43 @@
     "archive": "https://github.com/fosrl/helm-charts/releases/download/pangolin-0.4.0/pangolin-0.4.0.tgz",
     "archiveDigest": "sha256:6d23b4ea83e8f1b87cf66c4a74ac962be1ec9c1361643648f64957bde6dfe701"
   },
-  "values": {},
+  "values": {
+    "controller": {
+      "waitForPangolin": {
+        "image": {
+          "tag": "8.8.0@sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd"
+        }
+      }
+    },
+    "gerbil": {
+      "waitForPangolin": {
+        "image": {
+          "tag": "8.8.0@sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd"
+        }
+      }
+    },
+    "images": {
+      "gerbil": {
+        "tag": "1.6.0@sha256:420f5210b6d1a6d3035f15c3938b5289fee5aeff51ffdcb9b217838338908885"
+      },
+      "pangolinPostgresql": {
+        "tag": "postgresql-1.28.1@sha256:347789e9faad9235e9319c5565f5d3fa42eb2dba73e1535a57134d0a2350a8c5"
+      },
+      "controller": {
+        "tag": "0.1.0@sha256:05df3326e2cc71171a4487443adf876e50d75e6d758f19deaaea6a7a74cb270e"
+      }
+    },
+    "pangolin": {
+      "databaseWait": {
+        "image": {
+          "tag": "17@sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49"
+        }
+      }
+    }
+  },
   "images": [
     {
-      "rendered": "docker.io/curlimages/curl:8.8.0",
+      "rendered": "docker.io/curlimages/curl:8.8.0@sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd",
       "ref": "docker.io/curlimages/curl:8.8.0@sha256:73e4d532ea62d7505c5865b517d3704966ffe916609bedc22af6833dc9969bcd",
       "platforms": {
         "amd64": "sha256:cbe461f2f26e573c5f4296c5f6c904011e3f1296dabf53e73b3f126d689c3463",
@@ -30,7 +63,7 @@
       }
     },
     {
-      "rendered": "docker.io/fosrl/gerbil:1.6.0",
+      "rendered": "docker.io/fosrl/gerbil:1.6.0@sha256:420f5210b6d1a6d3035f15c3938b5289fee5aeff51ffdcb9b217838338908885",
       "ref": "docker.io/fosrl/gerbil:1.6.0@sha256:420f5210b6d1a6d3035f15c3938b5289fee5aeff51ffdcb9b217838338908885",
       "platforms": {
         "arm64": "sha256:4180c2ba9e68ac1111081395d2e2dd3436169bf0683347e0f9d77fc36fee97fd",
@@ -38,7 +71,7 @@
       }
     },
     {
-      "rendered": "docker.io/fosrl/pangolin:postgresql-1.28.1",
+      "rendered": "docker.io/fosrl/pangolin:postgresql-1.28.1@sha256:347789e9faad9235e9319c5565f5d3fa42eb2dba73e1535a57134d0a2350a8c5",
       "ref": "docker.io/fosrl/pangolin:postgresql-1.28.1@sha256:347789e9faad9235e9319c5565f5d3fa42eb2dba73e1535a57134d0a2350a8c5",
       "platforms": {
         "arm64": "sha256:a9324ebad3f664c89657153b48d5c54570ea5acd2cf31ea204a6d71a53a6a995",
@@ -46,7 +79,7 @@
       }
     },
     {
-      "rendered": "docker.io/postgres:17",
+      "rendered": "docker.io/postgres:17@sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49",
       "ref": "docker.io/postgres:17@sha256:2c8b5bd9fc09bfde001dd6a6f7cd19294a20be098d555b64c945a1de8a233a49",
       "platforms": {
         "amd64": "sha256:453e9d90d9d4b57b9d83871a4dcbf0e1f54e1e5b86d7fbe88164610933e64d66",
@@ -54,7 +87,7 @@
       }
     },
     {
-      "rendered": "ghcr.io/fosrl/pangolin-kube-controller:0.1.0",
+      "rendered": "ghcr.io/fosrl/pangolin-kube-controller:0.1.0@sha256:05df3326e2cc71171a4487443adf876e50d75e6d758f19deaaea6a7a74cb270e",
       "ref": "ghcr.io/fosrl/pangolin-kube-controller:0.1.0@sha256:05df3326e2cc71171a4487443adf876e50d75e6d758f19deaaea6a7a74cb270e",
       "platforms": {
         "amd64": "sha256:f927378227d9c7b0760fbcba6f89741e73c579d217792161ab2d7bdc0755985c",
@@ -99,6 +132,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 5
+    "mutableImages": 0
   }
 }

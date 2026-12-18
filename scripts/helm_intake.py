@@ -121,12 +121,14 @@ def validate(item, observed):
     for image in item["images"]:
         ref, pin = image["ref"].rsplit("@", 1)
         rendered = image["rendered"]
+        # Some charts omit the tag when their native digest setting is used.
+        repository = ref.rsplit(":", 1)[0] if ":" in ref.rsplit("/", 1)[-1] else ref
         platforms = image["platforms"]
         require(
             set(image) == {"ref", "rendered", "platforms"}
             and HEX.fullmatch(pin)
             and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._:/-]+", ref)
-            and rendered in (ref, image["ref"])
+            and rendered in (ref, image["ref"], repository + "@" + pin)
             and rendered not in seen
             and set(platforms) == {"amd64", "arm64"}
             and len(set(platforms.values())) == 2
@@ -168,6 +170,28 @@ def catalog(update=False):
         )
     require(pin == index["digest"], "intake records changed")
     return rows
+
+
+def check_labels(documents):
+    """Reject chart versions that propagate an image digest into resource or pod labels."""
+    for doc in documents:
+        if not doc:
+            continue
+        spec = doc.get("spec") or {}
+        if doc.get("kind") == "CronJob":
+            spec = spec["jobTemplate"]["spec"]
+        for resource in (doc, spec.get("template") or {}):
+            labels = (resource.get("metadata") or {}).get("labels") or {}
+            require(
+                all(
+                    isinstance(value, str)
+                    and len(value) <= 63
+                    and re.fullmatch(r"(?:[A-Za-z0-9](?:[A-Za-z0-9_.-]*[A-Za-z0-9])?)?", value)
+                    for value in labels.values()
+                ),
+                "invalid Kubernetes label value",
+            )
+        yield doc
 
 
 def render(item, directory, *, lab=False):
@@ -220,7 +244,7 @@ def render(item, directory, *, lab=False):
 
         output = run()
         expected = {i["rendered"] for i in item["images"]}
-        facts = inventory(yaml.safe_load_all(output), expected)
+        facts = inventory(check_labels(yaml.safe_load_all(output)), expected)
         require(facts == item["inventory"], "resource inventory changed")
         if not lab:
             return
@@ -236,7 +260,10 @@ def render(item, directory, *, lab=False):
                 raise
             status = "blocked"
         else:
-            require(inventory(yaml.safe_load_all(upgrade), expected) == facts, "upgrade inventory changed")
+            require(
+                inventory(check_labels(yaml.safe_load_all(upgrade)), expected) == facts,
+                "upgrade inventory changed",
+            )
             status = "same inventory"
         return {
             "sourceDigest": digest(encode(item)),

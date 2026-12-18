@@ -22,11 +22,21 @@
   "values": {
     "natsBox": {
       "enabled": false
+    },
+    "container": {
+      "image": {
+        "tag": "2.15.3-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
+      }
+    },
+    "reloader": {
+      "image": {
+        "tag": "0.25.0@sha256:24bacde6b844f8875f93424ed153d33b3d9e9367fcccc14b683eb71fab3a4d8c"
+      }
     }
   },
   "images": [
     {
-      "rendered": "nats:2.15.3-alpine",
+      "rendered": "nats:2.15.3-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a",
       "ref": "nats:2.15.3-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a",
       "platforms": {
         "amd64": "sha256:4d116f873a8aa17a0903b01a73b670c1d48d8164dbd18b92641b6b2bea3ca576",
@@ -34,7 +44,7 @@
       }
     },
     {
-      "rendered": "natsio/nats-server-config-reloader:0.25.0",
+      "rendered": "natsio/nats-server-config-reloader:0.25.0@sha256:24bacde6b844f8875f93424ed153d33b3d9e9367fcccc14b683eb71fab3a4d8c",
       "ref": "natsio/nats-server-config-reloader:0.25.0@sha256:24bacde6b844f8875f93424ed153d33b3d9e9367fcccc14b683eb71fab3a4d8c",
       "platforms": {
         "amd64": "sha256:1bc6f5eae6d24749efa7770963459309dac610d01388272c349cb382088f8046",
@@ -62,6 +72,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 2
+    "mutableImages": 0
   }
 }

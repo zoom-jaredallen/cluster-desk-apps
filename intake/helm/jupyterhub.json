@@ -19,10 +19,57 @@
     "archive": "https://jupyterhub.github.io/helm-chart/jupyterhub-4.5.0.tgz",
     "archiveDigest": "sha256:f8fbd92030a2d147618d8bfb8571c7a0715fc5b36ac16f185fdd99e31d7e04a1"
   },
-  "values": {},
+  "values": {
+    "proxy": {
+      "chp": {
+        "image": {
+          "tag": "5.4.0@sha256:7977d796d372642aa9eb962ff36590b3019f8f24493fcf9f1d07d2c81e8e6080"
+        }
+      }
+    },
+    "hub": {
+      "image": {
+        "tag": "4.5.0@sha256:91ea918ba4d69f371289dd6875512fe1b576116ab94c0f6df80f1221cce2c1e9"
+      }
+    },
+    "prePuller": {
+      "hook": {
+        "image": {
+          "tag": "4.5.0@sha256:37cb75bb9c2e0673188082bb5f5aadad01b131ecc09d232481411554df16317c"
+        }
+      },
+      "pause": {
+        "image": {
+          "tag": "3.10.1@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c"
+        }
+      }
+    },
+    "singleuser": {
+      "networkTools": {
+        "image": {
+          "tag": "4.5.0@sha256:fed936d35fca386b7e7edd958015253c6bfedde727fdceff9122f6bf05e6dfb7"
+        }
+      },
+      "image": {
+        "tag": "4.5.0@sha256:2f45469d86f24b976caaf41c104b3b2797b9fc8da4ccf4a1fa6fb2922b776b9a"
+      }
+    },
+    "scheduling": {
+      "userScheduler": {
+        "image": {
+          "tag": "v1.30.14@sha256:74a5cf9cfa9fcc2246f68c650f1f5c7add20da2145f13800fd97ba1d69fc06c8"
+        }
+      },
+      "userPlaceholder": {
+        "image": {
+          "tag": "3.10.1@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c"
+        }
+      }
+    }
+  },
   "images": [
     {
-      "rendered": "quay.io/jupyterhub/configurable-http-proxy:5.4.0",
+      "rendered": "quay.io/jupyterhub/configurable-http-proxy:5.4.0@sha256:7977d796d372642aa9eb962ff36590b3019f8f24493fcf9f1d07d2c81e8e6080",
       "ref": "quay.io/jupyterhub/configurable-http-proxy:5.4.0@sha256:7977d796d372642aa9eb962ff36590b3019f8f24493fcf9f1d07d2c81e8e6080",
       "platforms": {
         "amd64": "sha256:2bfe0a36563aaf7251142921af39c587505d2f848b59f6aedff2cfcdff698b23",
@@ -30,7 +77,7 @@
       }
     },
     {
-      "rendered": "quay.io/jupyterhub/k8s-hub:4.5.0",
+      "rendered": "quay.io/jupyterhub/k8s-hub:4.5.0@sha256:91ea918ba4d69f371289dd6875512fe1b576116ab94c0f6df80f1221cce2c1e9",
       "ref": "quay.io/jupyterhub/k8s-hub:4.5.0@sha256:91ea918ba4d69f371289dd6875512fe1b576116ab94c0f6df80f1221cce2c1e9",
       "platforms": {
         "amd64": "sha256:480420b6020fbfa6c3d644b492332b79592fb3534ddeb8a67af996b8d7ae5e25",
@@ -38,7 +85,7 @@
       }
     },
     {
-      "rendered": "quay.io/jupyterhub/k8s-image-awaiter:4.5.0",
+      "rendered": "quay.io/jupyterhub/k8s-image-awaiter:4.5.0@sha256:37cb75bb9c2e0673188082bb5f5aadad01b131ecc09d232481411554df16317c",
       "ref": "quay.io/jupyterhub/k8s-image-awaiter:4.5.0@sha256:37cb75bb9c2e0673188082bb5f5aadad01b131ecc09d232481411554df16317c",
       "platforms": {
         "amd64": "sha256:0c8eea38c3bde59913ff6ddfe8846d66ec34a77c8c4faf48ad0911059b08b6da",
@@ -46,7 +93,7 @@
       }
     },
     {
-      "rendered": "quay.io/jupyterhub/k8s-network-tools:4.5.0",
+      "rendered": "quay.io/jupyterhub/k8s-network-tools:4.5.0@sha256:fed936d35fca386b7e7edd958015253c6bfedde727fdceff9122f6bf05e6dfb7",
       "ref": "quay.io/jupyterhub/k8s-network-tools:4.5.0@sha256:fed936d35fca386b7e7edd958015253c6bfedde727fdceff9122f6bf05e6dfb7",
       "platforms": {
         "amd64": "sha256:5015db9be1c68d53d402555254d82757cb19f54b1503a9a856011931f8aa51f5",
@@ -54,7 +101,7 @@
       }
     },
     {
-      "rendered": "quay.io/jupyterhub/k8s-singleuser-sample:4.5.0",
+      "rendered": "quay.io/jupyterhub/k8s-singleuser-sample:4.5.0@sha256:2f45469d86f24b976caaf41c104b3b2797b9fc8da4ccf4a1fa6fb2922b776b9a",
       "ref": "quay.io/jupyterhub/k8s-singleuser-sample:4.5.0@sha256:2f45469d86f24b976caaf41c104b3b2797b9fc8da4ccf4a1fa6fb2922b776b9a",
       "platforms": {
         "amd64": "sha256:251fcb618179e3fa24c89005e94c6eee058e45616d95dcc8a7a90517424e4cc0",
@@ -62,7 +109,7 @@
       }
     },
     {
-      "rendered": "registry.k8s.io/kube-scheduler:v1.30.14",
+      "rendered": "registry.k8s.io/kube-scheduler:v1.30.14@sha256:74a5cf9cfa9fcc2246f68c650f1f5c7add20da2145f13800fd97ba1d69fc06c8",
       "ref": "registry.k8s.io/kube-scheduler:v1.30.14@sha256:74a5cf9cfa9fcc2246f68c650f1f5c7add20da2145f13800fd97ba1d69fc06c8",
       "platforms": {
         "amd64": "sha256:3ef801c98543df86e2fc160ffd5748bb20179766720b558bcf8401eb447044db",
@@ -70,7 +117,7 @@
       }
     },
     {
-      "rendered": "registry.k8s.io/pause:3.10.1",
+      "rendered": "registry.k8s.io/pause:3.10.1@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c",
       "ref": "registry.k8s.io/pause:3.10.1@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c",
       "platforms": {
         "amd64": "sha256:e5b941ef8f71de54dc3a13398226c269ba217d06650a21bd3afcf9d890cf1f41",
@@ -113,6 +160,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 5,
     "testImagesOutsideLock": 0,
-    "mutableImages": 7
+    "mutableImages": 0
   }
 }

@@ -30,11 +30,23 @@
           }
         }
       }
+    },
+    "dind": {
+      "base": {
+        "rootless": {
+          "image": {
+            "tag": "dind-rootless@sha256:e56c5ebc87cf108b571f65b11955793eeeda593c7ef40565e368a222c28f9ad9"
+          }
+        }
+      }
+    },
+    "image": {
+      "tag": "v2.1.0@sha256:8c147902ddba73aa0937664325f5634746ee77dab413b31c427e166c5a339b93"
     }
   },
   "images": [
     {
-      "rendered": "docker:dind-rootless",
+      "rendered": "docker:dind-rootless@sha256:e56c5ebc87cf108b571f65b11955793eeeda593c7ef40565e368a222c28f9ad9",
       "ref": "docker:dind-rootless@sha256:e56c5ebc87cf108b571f65b11955793eeeda593c7ef40565e368a222c28f9ad9",
       "platforms": {
         "amd64": "sha256:24fc2980cf7bff010d111b5afe9c96a0fc8c0aa8423c4b8f5b0369a0465ad8e3",
@@ -42,7 +54,7 @@
       }
     },
     {
-      "rendered": "kestra/kestra:v2.1.0",
+      "rendered": "kestra/kestra:v2.1.0@sha256:8c147902ddba73aa0937664325f5634746ee77dab413b31c427e166c5a339b93",
       "ref": "kestra/kestra:v2.1.0@sha256:8c147902ddba73aa0937664325f5634746ee77dab413b31c427e166c5a339b93",
       "platforms": {
         "amd64": "sha256:0b2e3e466ad40f6c60baa1bbe1b52502252cd9a3e2ea7dd95fd554890495ba1c",
@@ -71,6 +83,6 @@
     "hostAccess": 1,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 2
+    "mutableImages": 0
   }
 }

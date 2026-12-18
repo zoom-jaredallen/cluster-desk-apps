@@ -19,10 +19,14 @@
     "archive": "https://github.com/hivemq/helm-charts/releases/download/hivemq-edge-0.1.40/hivemq-edge-0.1.40.tgz",
     "archiveDigest": "sha256:ca44db0824946eb16a275c7697638ee895c6c31b44cd035aafdac6ec6c55c7ed"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "2026.18@sha256:73a5021c29298499bbf814a86584f3536c90a7c1fdbf9b9c873170711529dd26"
+    }
+  },
   "images": [
     {
-      "rendered": "hivemq/hivemq-edge:2026.18",
+      "rendered": "hivemq/hivemq-edge:2026.18@sha256:73a5021c29298499bbf814a86584f3536c90a7c1fdbf9b9c873170711529dd26",
       "ref": "hivemq/hivemq-edge:2026.18@sha256:73a5021c29298499bbf814a86584f3536c90a7c1fdbf9b9c873170711529dd26",
       "platforms": {
         "amd64": "sha256:3dcbcb3f8b728973b96f47c8157501eeefd0ddcde8cdf1c99f0492a1a70c800d",
@@ -54,6 +58,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

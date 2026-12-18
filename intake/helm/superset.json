@@ -19,10 +19,24 @@
     "archive": "https://github.com/apache/superset/releases/download/superset-helm-chart-0.22.7/superset-0.22.7.tgz",
     "archiveDigest": "sha256:c5d9a74942f56d735493839a4293206ca287fa23f58da0b10114883b6cea9048"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "6.1.0@sha256:16b50bbef6648912a79e3293d418fefa743ce555d36c5af6b85d859119ed7f88"
+    },
+    "postgresql": {
+      "image": {
+        "tag": "14.17.0-debian-12-r3@sha256:769d9d755a41e845d00c8eda9bd2c0945ee9c437d64cc215db7a4bd05cd17f17"
+      }
+    },
+    "redis": {
+      "image": {
+        "tag": "7.0.10-debian-11-r4@sha256:224a79826b42869bdc72a70933efd840c5a5f10a70caafca68e57be6901e36fb"
+      }
+    }
+  },
   "images": [
     {
-      "rendered": "apachesuperset.docker.scarf.sh/apache/superset:6.1.0",
+      "rendered": "apachesuperset.docker.scarf.sh/apache/superset:6.1.0@sha256:16b50bbef6648912a79e3293d418fefa743ce555d36c5af6b85d859119ed7f88",
       "ref": "apachesuperset.docker.scarf.sh/apache/superset:6.1.0@sha256:16b50bbef6648912a79e3293d418fefa743ce555d36c5af6b85d859119ed7f88",
       "platforms": {
         "arm64": "sha256:cc424513bf159c860b1db27655f40aa82fc270be35038cbcbe5272cdcaedb37d",
@@ -30,7 +44,7 @@
       }
     },
     {
-      "rendered": "docker.io/bitnamilegacy/postgresql:14.17.0-debian-12-r3",
+      "rendered": "docker.io/bitnamilegacy/postgresql:14.17.0-debian-12-r3@sha256:769d9d755a41e845d00c8eda9bd2c0945ee9c437d64cc215db7a4bd05cd17f17",
       "ref": "docker.io/bitnamilegacy/postgresql:14.17.0-debian-12-r3@sha256:769d9d755a41e845d00c8eda9bd2c0945ee9c437d64cc215db7a4bd05cd17f17",
       "platforms": {
         "amd64": "sha256:277def15c4f58098f7f1829c60afc6a52e96ac92796d076dc5d06eecce761c26",
@@ -38,7 +52,7 @@
       }
     },
     {
-      "rendered": "docker.io/bitnamilegacy/redis:7.0.10-debian-11-r4",
+      "rendered": "docker.io/bitnamilegacy/redis:7.0.10-debian-11-r4@sha256:224a79826b42869bdc72a70933efd840c5a5f10a70caafca68e57be6901e36fb",
       "ref": "docker.io/bitnamilegacy/redis:7.0.10-debian-11-r4@sha256:224a79826b42869bdc72a70933efd840c5a5f10a70caafca68e57be6901e36fb",
       "platforms": {
         "amd64": "sha256:78676be401330d1728bc567c164a2c5448c04ef2ce0aa8ca6c76be23ea28752d",
@@ -72,6 +86,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 4,
     "testImagesOutsideLock": 0,
-    "mutableImages": 3
+    "mutableImages": 0
   }
 }

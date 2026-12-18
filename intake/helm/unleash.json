@@ -19,10 +19,19 @@
     "archive": "https://github.com/Unleash/helm-charts/releases/download/unleash-5.6.9/unleash-5.6.9.tgz",
     "archiveDigest": "sha256:3633ac9fca4cd7aa436b29a0d41f02e18a4caa71afef498a4366793fa883c46f"
   },
-  "values": {},
+  "values": {
+    "postgresql": {
+      "image": {
+        "tag": "18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5"
+      }
+    },
+    "image": {
+      "tag": "7.5.0@sha256:9adb37e399ba9dc3d6f740ac2234616013ad30a64d9eeae695be4f25e124b731"
+    }
+  },
   "images": [
     {
-      "rendered": "docker.io/postgres:18-alpine",
+      "rendered": "docker.io/postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
       "ref": "docker.io/postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5",
       "platforms": {
         "amd64": "sha256:e36f9d7e8a6e720033ec2c0e2592d0bcbdd805a9dc76f03345ff107388c4af79",
@@ -30,7 +39,7 @@
       }
     },
     {
-      "rendered": "unleashorg/unleash-server:7.5.0",
+      "rendered": "unleashorg/unleash-server:7.5.0@sha256:9adb37e399ba9dc3d6f740ac2234616013ad30a64d9eeae695be4f25e124b731",
       "ref": "unleashorg/unleash-server:7.5.0@sha256:9adb37e399ba9dc3d6f740ac2234616013ad30a64d9eeae695be4f25e124b731",
       "platforms": {
         "amd64": "sha256:873d9c6c50ceed5e19d38d7331ca9a069e0cea997cbc0df18b59f37fad7cb9d0",
@@ -59,6 +68,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 2
+    "mutableImages": 0
   }
 }

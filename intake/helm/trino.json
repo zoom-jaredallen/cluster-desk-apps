@@ -22,11 +22,14 @@
   "values": {
     "server": {
       "workers": 1
+    },
+    "image": {
+      "tag": "484@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1"
     }
   },
   "images": [
     {
-      "rendered": "trinodb/trino:484",
+      "rendered": "trinodb/trino:484@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
       "ref": "trinodb/trino:484@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
       "platforms": {
         "amd64": "sha256:53ae4217c7cf8447d620ac5d84c3d1f5b1f60677d1fd369ee5b6572fb08bceae",
@@ -54,6 +57,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 2,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

@@ -19,10 +19,14 @@
     "archive": "https://github.com/gomods/athens-charts/releases/download/athens-proxy-0.19.0/athens-proxy-0.19.0.tgz",
     "archiveDigest": "sha256:e6838ba6f660fa969dccdb3f42d2b1b729bbc2ad57207cf4cf35458110b6f72c"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "v0.20.0@sha256:3620ce7230c723bdeac51f112541a659bf44923416b02f69cabf981fd9c0324a"
+    }
+  },
   "images": [
     {
-      "rendered": "docker.io/gomods/athens:v0.20.0",
+      "rendered": "docker.io/gomods/athens:v0.20.0@sha256:3620ce7230c723bdeac51f112541a659bf44923416b02f69cabf981fd9c0324a",
       "ref": "docker.io/gomods/athens:v0.20.0@sha256:3620ce7230c723bdeac51f112541a659bf44923416b02f69cabf981fd9c0324a",
       "platforms": {
         "amd64": "sha256:c5f8bf703716a603d65c71ec03c426a1466c91c4d061ec8f84e93cb2f963f6ba",
@@ -49,6 +53,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

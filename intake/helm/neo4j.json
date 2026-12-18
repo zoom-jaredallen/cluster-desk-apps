@@ -27,11 +27,14 @@
       "data": {
         "mode": "defaultStorageClass"
       }
+    },
+    "image": {
+      "customImage": "neo4j:2026.11.0@sha256:c105b85158dc45022ad53f976d59feb00502d128292f1b75fe61aaa13b4847a2"
     }
   },
   "images": [
     {
-      "rendered": "neo4j:2026.11.0",
+      "rendered": "neo4j:2026.11.0@sha256:c105b85158dc45022ad53f976d59feb00502d128292f1b75fe61aaa13b4847a2",
       "ref": "neo4j:2026.11.0@sha256:c105b85158dc45022ad53f976d59feb00502d128292f1b75fe61aaa13b4847a2",
       "platforms": {
         "amd64": "sha256:1d3f7f7ac5e7786b674675fbc2868fab48c0468aa6a09c7f2948c99ea9c36699",
@@ -60,6 +63,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

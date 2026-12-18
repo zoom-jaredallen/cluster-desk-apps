@@ -19,10 +19,14 @@
     "archive": "https://docs.betterdb.com/charts/betterdb-monitor-0.60.0.tgz",
     "archiveDigest": "sha256:ae04f22f6a47c69bcca9aa25a196e0ec863a6627f67b3990b83af4d69b273bee"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "0.60.0-no-ai@sha256:281c36d42fbc6e988077d1764f730b384b654ba52e9f0761acf30209ae5ebbc1"
+    }
+  },
   "images": [
     {
-      "rendered": "betterdb/monitor:0.60.0-no-ai",
+      "rendered": "betterdb/monitor:0.60.0-no-ai@sha256:281c36d42fbc6e988077d1764f730b384b654ba52e9f0761acf30209ae5ebbc1",
       "ref": "betterdb/monitor:0.60.0-no-ai@sha256:281c36d42fbc6e988077d1764f730b384b654ba52e9f0761acf30209ae5ebbc1",
       "platforms": {
         "arm64": "sha256:d3ba61612fcc0c7ff30bdb9eb1927b0412ad4a3662f06a25e50bf127dbb9f150",
@@ -47,6 +51,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

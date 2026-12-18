@@ -31,11 +31,26 @@
     },
     "standalone": {
       "messageQueue": "rocksmq"
+    },
+    "etcd": {
+      "image": {
+        "tag": "3.5.25-r2@sha256:103c470ff624f1aa781e62eca9ed36c41f716c9ff837434148c3fa94183a2225"
+      }
+    },
+    "image": {
+      "all": {
+        "tag": "v3.0.8@sha256:39abb1ad0b8672e97c2ed9befad7cae08bbc02e78c5e78bbd20f2d192dbad470"
+      }
+    },
+    "minio": {
+      "image": {
+        "tag": "RELEASE.2024-12-18T13-15-44Z@sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3"
+      }
     }
   },
   "images": [
     {
-      "rendered": "docker.io/milvusdb/etcd:3.5.25-r2",
+      "rendered": "docker.io/milvusdb/etcd:3.5.25-r2@sha256:103c470ff624f1aa781e62eca9ed36c41f716c9ff837434148c3fa94183a2225",
       "ref": "docker.io/milvusdb/etcd:3.5.25-r2@sha256:103c470ff624f1aa781e62eca9ed36c41f716c9ff837434148c3fa94183a2225",
       "platforms": {
         "amd64": "sha256:7c19564f4a0b92e7ff8b0bae4cd8ceab7a258b453f9f2a5356db909b6f851ed6",
@@ -43,7 +58,7 @@
       }
     },
     {
-      "rendered": "milvusdb/milvus:v3.0.8",
+      "rendered": "milvusdb/milvus:v3.0.8@sha256:39abb1ad0b8672e97c2ed9befad7cae08bbc02e78c5e78bbd20f2d192dbad470",
       "ref": "milvusdb/milvus:v3.0.8@sha256:39abb1ad0b8672e97c2ed9befad7cae08bbc02e78c5e78bbd20f2d192dbad470",
       "platforms": {
         "amd64": "sha256:83995ce2a06b2c94b399b364dec053d3d2cd59733945f2a7cb91a0cf5a6ca6ec",
@@ -51,7 +66,7 @@
       }
     },
     {
-      "rendered": "milvusdb/minio:RELEASE.2024-12-18T13-15-44Z",
+      "rendered": "milvusdb/minio:RELEASE.2024-12-18T13-15-44Z@sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3",
       "ref": "milvusdb/minio:RELEASE.2024-12-18T13-15-44Z@sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3",
       "platforms": {
         "arm64": "sha256:dca4c608031e569387ebb9dbc5738542a4ddd68f57464c1f7ad5a2d31cefcb8d",
@@ -87,6 +102,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 3,
     "testImagesOutsideLock": 0,
-    "mutableImages": 3
+    "mutableImages": 0
   }
 }

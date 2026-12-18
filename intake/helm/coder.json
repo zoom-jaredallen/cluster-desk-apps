@@ -19,10 +19,16 @@
     "archive": "https://helm.coder.com/v2/coder_helm_2.40.2.tgz",
     "archiveDigest": "sha256:bba93565fd7e55e64a258f61c419145fa07851853d19f5bf6d95bd4d7b2e20a2"
   },
-  "values": {},
+  "values": {
+    "coder": {
+      "image": {
+        "tag": "v2.40.2@sha256:16a783a01a206a836e1fce306786b49f54c75b772aeb0fe98cc95853d033fdb5"
+      }
+    }
+  },
   "images": [
     {
-      "rendered": "ghcr.io/coder/coder:v2.40.2",
+      "rendered": "ghcr.io/coder/coder:v2.40.2@sha256:16a783a01a206a836e1fce306786b49f54c75b772aeb0fe98cc95853d033fdb5",
       "ref": "ghcr.io/coder/coder:v2.40.2@sha256:16a783a01a206a836e1fce306786b49f54c75b772aeb0fe98cc95853d033fdb5",
       "platforms": {
         "arm64": "sha256:343d3a6a851340298e01614d8f18f9c09b63cc942c32f4d6689f1d19817d7b9b",
@@ -50,6 +56,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

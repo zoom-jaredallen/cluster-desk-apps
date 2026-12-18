@@ -19,10 +19,23 @@
     "archive": "https://github.com/zammad/zammad-helm/releases/download/zammad-20.0.2/zammad-20.0.2.tgz",
     "archiveDigest": "sha256:cce408ba3cee8a9ddb87e532c6152f23c4b7e419d436a2d609e5aa58389375d4"
   },
-  "values": {},
+  "values": {
+    "zammadConfig": {
+      "initContainers": {
+        "volumePermissions": {
+          "image": {
+            "tag": "3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a"
+          }
+        }
+      }
+    },
+    "image": {
+      "tag": "7.2.2-0023@sha256:6cc6553b10b8f6620227c42a17d1139351ad57aeeeac9d13de8aec935974e38d"
+    }
+  },
   "images": [
     {
-      "rendered": "alpine:3.24.3",
+      "rendered": "alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a",
       "ref": "alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a",
       "platforms": {
         "amd64": "sha256:c26612752c78b18faacd63c7d50f4592c2e7b0f25e0e20e82bd74e465c57ab0d",
@@ -54,7 +67,7 @@
       }
     },
     {
-      "rendered": "ghcr.io/zammad/zammad:7.2.2-0023",
+      "rendered": "ghcr.io/zammad/zammad:7.2.2-0023@sha256:6cc6553b10b8f6620227c42a17d1139351ad57aeeeac9d13de8aec935974e38d",
       "ref": "ghcr.io/zammad/zammad:7.2.2-0023@sha256:6cc6553b10b8f6620227c42a17d1139351ad57aeeeac9d13de8aec935974e38d",
       "platforms": {
         "amd64": "sha256:f73137ab63d8e583b5618caa81162c1e4cb73254d4ad3284d222ebfe0809f2a4",
@@ -96,6 +109,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 8,
     "testImagesOutsideLock": 0,
-    "mutableImages": 2
+    "mutableImages": 0
   }
 }

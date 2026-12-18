@@ -5,7 +5,7 @@ from copy import deepcopy
 from datetime import date, timedelta
 
 from candidates import ROOT, read
-from helm_intake import FOLDER, browse, catalog, matches, validate
+from helm_intake import FOLDER, browse, catalog, check_labels, matches, validate
 
 
 class IntakeTests(unittest.TestCase):
@@ -21,6 +21,22 @@ class IntakeTests(unittest.TestCase):
         self.assertTrue(ids.isdisjoint(read(ROOT / "preview/offers.json")))
         self.assertNotIn("plex", ids)
         self.assertEqual(browse(self.rows), (FOLDER / "CATALOG.md").read_text())
+
+    def test_label_drift(self):
+        doc = {"kind": "Deployment", "spec": {"template": {"metadata": {"labels": {"version": "v1.0"}}}}}
+        self.assertEqual(list(check_labels([doc])), [doc])
+        for value in ("v1@sha256:" + "a" * 64, "a" * 64, "v1:bad", "-start", True):
+            doc["spec"]["template"]["metadata"]["labels"]["version"] = value
+            with self.subTest(label=value), self.assertRaises(ValueError):
+                list(check_labels([doc]))
+
+    def test_digest_only_render(self):
+        row = deepcopy(next(r for r in self.rows if r["id"] == "pyroscope"))
+        image = next(i for i in row["images"] if "/alloy@" in i["rendered"])
+        validate(row, self.observed)
+        image["rendered"] = "unrelated.io/alloy@" + image["ref"].split("@")[-1]
+        with self.assertRaises(ValueError):
+            validate(row, self.observed)
 
     def test_search(self):
         row = next(r for r in self.rows if r["id"] == "milvus")

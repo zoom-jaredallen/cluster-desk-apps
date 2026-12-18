@@ -20,10 +20,16 @@
     "archiveDigest": "sha256:4854c867e12d64096aa1753629490b35ca3f0b2c74fa9bda793997ef555b9565",
     "manifestDigest": "sha256:8e948193c517b21499115a1ddfcff796cdb5b74da1fb6726445c3d6b41af1d2a"
   },
-  "values": {},
+  "values": {
+    "backstage": {
+      "image": {
+        "tag": "1.55.2@sha256:68f2025a3f2774e04d58a65a948ccd04a93ddab7b7977be850e9df6d3beae6e3"
+      }
+    }
+  },
   "images": [
     {
-      "rendered": "ghcr.io/backstage/backstage:1.55.2",
+      "rendered": "ghcr.io/backstage/backstage:1.55.2@sha256:68f2025a3f2774e04d58a65a948ccd04a93ddab7b7977be850e9df6d3beae6e3",
       "ref": "ghcr.io/backstage/backstage:1.55.2@sha256:68f2025a3f2774e04d58a65a948ccd04a93ddab7b7977be850e9df6d3beae6e3",
       "platforms": {
         "amd64": "sha256:86eb662f78a1d8c9a629b1bd94c0f3b565e44831219b296e09626ff618119189",
@@ -50,6 +56,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

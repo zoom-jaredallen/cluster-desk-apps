@@ -19,10 +19,36 @@
     "archive": "https://github.com/penpot/penpot-helm/releases/download/penpot-1.17.0/penpot-1.17.0.tgz",
     "archiveDigest": "sha256:901b6d196e9b339489b241dbbee606911c70b6d031dcfdf252cb9d59737a6b0d"
   },
-  "values": {},
+  "values": {
+    "adminConsole": {
+      "image": {
+        "tag": "2.20.0@sha256:a63f5abc131274612235360ae94e062cda3f7c9dd2a05c097ebd9cbe18779e39"
+      }
+    },
+    "backend": {
+      "image": {
+        "tag": "2.20.0@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291"
+      }
+    },
+    "exporter": {
+      "image": {
+        "tag": "2.20.0@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75"
+      }
+    },
+    "frontend": {
+      "image": {
+        "tag": "2.20.0@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e"
+      }
+    },
+    "mcp": {
+      "image": {
+        "tag": "2.20.0@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55"
+      }
+    }
+  },
   "images": [
     {
-      "rendered": "penpotapp/admin-console:2.20.0",
+      "rendered": "penpotapp/admin-console:2.20.0@sha256:a63f5abc131274612235360ae94e062cda3f7c9dd2a05c097ebd9cbe18779e39",
       "ref": "penpotapp/admin-console:2.20.0@sha256:a63f5abc131274612235360ae94e062cda3f7c9dd2a05c097ebd9cbe18779e39",
       "platforms": {
         "amd64": "sha256:8701b2539f5a60f4a65bae13c94c6951708165ea59301c1ecbd68092bffc00d3",
@@ -30,7 +56,7 @@
       }
     },
     {
-      "rendered": "penpotapp/backend:2.20.0",
+      "rendered": "penpotapp/backend:2.20.0@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
       "ref": "penpotapp/backend:2.20.0@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
       "platforms": {
         "amd64": "sha256:a2d70713267e46a8d196b2993ef94d194335ef3eb9c81266640a0142a3defaa9",
@@ -38,7 +64,7 @@
       }
     },
     {
-      "rendered": "penpotapp/exporter:2.20.0",
+      "rendered": "penpotapp/exporter:2.20.0@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
       "ref": "penpotapp/exporter:2.20.0@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
       "platforms": {
         "amd64": "sha256:7a7374a251c9401371aa720c28ab5e150a94ad0a00201eeda53b012864459af2",
@@ -46,7 +72,7 @@
       }
     },
     {
-      "rendered": "penpotapp/frontend:2.20.0",
+      "rendered": "penpotapp/frontend:2.20.0@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
       "ref": "penpotapp/frontend:2.20.0@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
       "platforms": {
         "amd64": "sha256:a8dbddd09a181eaa0c65e3f644d414c266c06174afd43567759a2076b9c6e5d2",
@@ -54,7 +80,7 @@
       }
     },
     {
-      "rendered": "penpotapp/mcp:2.20.0",
+      "rendered": "penpotapp/mcp:2.20.0@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
       "ref": "penpotapp/mcp:2.20.0@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
       "platforms": {
         "amd64": "sha256:1617ea99f7686fb0a4806e03085a132aba01cbba60fceb4dae4eb3772fcf1677",
@@ -86,6 +112,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 5,
     "testImagesOutsideLock": 0,
-    "mutableImages": 5
+    "mutableImages": 0
   }
 }

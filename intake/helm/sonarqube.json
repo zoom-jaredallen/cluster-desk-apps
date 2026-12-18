@@ -24,11 +24,14 @@
       "enabled": true
     },
     "monitoringPasscodeSecretName": "sonar",
-    "monitoringPasscodeSecretKey": "monitor"
+    "monitoringPasscodeSecretKey": "monitor",
+    "image": {
+      "tag": "26.12.0.136340-community@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc"
+    }
   },
   "images": [
     {
-      "rendered": "sonarqube:26.12.0.136340-community",
+      "rendered": "sonarqube:26.12.0.136340-community@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc",
       "ref": "sonarqube:26.12.0.136340-community@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc",
       "platforms": {
         "amd64": "sha256:35e22784550520d6af0e9fce51e81dc1845656c016ec683dda20aaec6137a01c",
@@ -58,6 +61,6 @@
     "hostAccess": 1,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

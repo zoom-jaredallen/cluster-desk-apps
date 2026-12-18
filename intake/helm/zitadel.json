@@ -28,7 +28,20 @@
         "image": {
           "tag": "1.36.8@sha256:b8b23ddaa464e75889d71fcd8581d19bcad4d0b84d42ee7532afe2806031c034"
         }
+      },
+      "wait4x": {
+        "image": {
+          "tag": "3.6@sha256:bec7ac18547781d854562c3729d3195c3880116d6758c49fdf4573ad58805f14"
+        }
       }
+    },
+    "login": {
+      "image": {
+        "tag": "v4.19.2@sha256:ee98f024ddbebce788a7faf5a4b5571d20cbddf3bca8d3923091c424f2855737"
+      }
+    },
+    "image": {
+      "tag": "v4.19.2@sha256:956a298405189a8f6cd4ec92e8828b1bd10caa7da8b139c39d251d7053e33784"
     }
   },
   "images": [
@@ -41,7 +54,7 @@
       }
     },
     {
-      "rendered": "docker.io/wait4x/wait4x:3.6",
+      "rendered": "docker.io/wait4x/wait4x:3.6@sha256:bec7ac18547781d854562c3729d3195c3880116d6758c49fdf4573ad58805f14",
       "ref": "docker.io/wait4x/wait4x:3.6@sha256:bec7ac18547781d854562c3729d3195c3880116d6758c49fdf4573ad58805f14",
       "platforms": {
         "amd64": "sha256:4bf543a51a27f8f8ed242d0a44b89a740c983ec23d9ecd9c1c3b2147d48057a2",
@@ -49,7 +62,7 @@
       }
     },
     {
-      "rendered": "ghcr.io/zitadel/zitadel-login:v4.19.2",
+      "rendered": "ghcr.io/zitadel/zitadel-login:v4.19.2@sha256:ee98f024ddbebce788a7faf5a4b5571d20cbddf3bca8d3923091c424f2855737",
       "ref": "ghcr.io/zitadel/zitadel-login:v4.19.2@sha256:ee98f024ddbebce788a7faf5a4b5571d20cbddf3bca8d3923091c424f2855737",
       "platforms": {
         "amd64": "sha256:c41743eee0c978588ae1db83a6f6deed26fa42563ec60bce6bbd447f34611548",
@@ -57,7 +70,7 @@
       }
     },
     {
-      "rendered": "ghcr.io/zitadel/zitadel:v4.19.2",
+      "rendered": "ghcr.io/zitadel/zitadel:v4.19.2@sha256:956a298405189a8f6cd4ec92e8828b1bd10caa7da8b139c39d251d7053e33784",
       "ref": "ghcr.io/zitadel/zitadel:v4.19.2@sha256:956a298405189a8f6cd4ec92e8828b1bd10caa7da8b139c39d251d7053e33784",
       "platforms": {
         "amd64": "sha256:865210befc8659dbfca9427c577b49122bbd9df378f6029dcc34702047015509",
@@ -95,6 +108,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 5,
     "testImagesOutsideLock": 0,
-    "mutableImages": 3
+    "mutableImages": 0
   }
 }

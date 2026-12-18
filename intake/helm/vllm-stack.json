@@ -30,7 +30,7 @@
           "name": "small",
           "enabled": true,
           "repository": "vllm/vllm-openai-cpu",
-          "tag": "v0.35.0",
+          "tag": "v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
           "modelURL": "Qwen/Qwen2.5-0.5B-Instruct",
           "replicaCount": 1,
           "requestGPU": 0,
@@ -46,7 +46,7 @@
   },
   "images": [
     {
-      "rendered": "vllm/vllm-openai-cpu:v0.35.0",
+      "rendered": "vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
       "ref": "vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
       "platforms": {
         "arm64": "sha256:c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511",
@@ -78,6 +78,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }

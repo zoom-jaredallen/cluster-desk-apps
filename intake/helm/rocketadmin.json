@@ -19,10 +19,14 @@
     "archive": "https://github.com/rocket-admin/helm-chart/releases/download/rocketadmin-1.0.45/rocketadmin-1.0.45.tgz",
     "archiveDigest": "sha256:bfc478fbfb486ddf908e7fec58ec3c6593e9f6ed8848c6aa1f295640c0058c6b"
   },
-  "values": {},
+  "values": {
+    "image": {
+      "tag": "2.0.2@sha256:bf2291bf7c9da55977da70cca2f0369eb8bc80f0e1088df72aa3ae149f35d16d"
+    }
+  },
   "images": [
     {
-      "rendered": "rocketadmin/rocketadmin:2.0.2",
+      "rendered": "rocketadmin/rocketadmin:2.0.2@sha256:bf2291bf7c9da55977da70cca2f0369eb8bc80f0e1088df72aa3ae149f35d16d",
       "ref": "rocketadmin/rocketadmin:2.0.2@sha256:bf2291bf7c9da55977da70cca2f0369eb8bc80f0e1088df72aa3ae149f35d16d",
       "platforms": {
         "amd64": "sha256:c41bf82067f44f683c562c41612e728c83172f7e40f6331c182efed7b0fead16",
@@ -50,6 +54,6 @@
     "hostAccess": 0,
     "unverifiedAccounts": 1,
     "testImagesOutsideLock": 0,
-    "mutableImages": 1
+    "mutableImages": 0
   }
 }
