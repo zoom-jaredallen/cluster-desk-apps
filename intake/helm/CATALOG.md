@@ -16,6 +16,7 @@ These charts remain outside Preview. [Native trial results and limits](../native
 
 | Project | Chart | Function | Tags | Native trial |
 | --- | --- | --- | --- | --- |
+| [Apache Polaris](https://polaris.apache.org/) | [1.9.1](polaris.json) | Manage Apache Iceberg tables and control access to shared datasets. | iceberg, data-catalog | Pending |
 | [Apache Superset](https://superset.apache.org/) | [0.22.7](superset.json) | Explore datasets and publish interactive charts and dashboards. | sql, dashboards | Pending |
 | [BetterDB Monitor](https://betterdb.com/) | [0.60.0](betterdb-monitor.json) | Inspect cache performance and memory use for Redis or Valkey. | redis, valkey | Pending |
 | [CHouse UI](https://github.com/daun-gatal/chouse-ui/) | [2.1.5](chouse-ui.json) | Explore ClickHouse tables and run queries in a browser. | clickhouse, sql | Pending |
@@ -48,8 +49,11 @@ These charts remain outside Preview. [Native trial results and limits](../native
 | --- | --- | --- | --- | --- |
 | [Athens](https://github.com/gomods/athens/) | [0.19.0](athens-proxy.json) | Cache Go modules for repeatable builds. | go, cache | Pending |
 | [Backstage](https://backstage.io/) | [2.13.0](backstage.json) | Organize software services, owners and documentation in a developer portal. | portal, documentation | Pending |
+| [BeaverDeck](https://beaverdeck.io/) | [2.2.12](beaverdeck.json) | Explore Kubernetes workloads and investigate resource usage and application issues. | kubernetes, troubleshooting | Pending |
 | [Coder](https://coder.com/) | [2.40.2](coder.json) | Create remote development workspaces from templates. | workspaces, ide | Pending |
+| [Flagsmith](https://www.flagsmith.com/) | [0.86.0](flagsmith.json) | Use feature flags and remote configuration to change application behavior without redeploying. | feature-flags, configuration | Pending |
 | [Forgejo](https://forgejo.org/) | [17.3.4](forgejo.json) | Host Git repositories, issues and code reviews. | git, collaboration | [ARM64 + AMD64](../native/forgejo.json) |
+| [GoCD](https://www.gocd.org/) | [2.20.2](gocd.json) | Build and run continuous delivery pipelines and follow changes through each stage. | ci-cd, pipelines | Pending |
 | [Harbor](https://goharbor.io/) | [1.20.0](harbor.json) | Store container images and Helm charts in private projects. | oci, registry | Pending |
 | [Jenkins](https://www.jenkins.io/) | [5.15.18](jenkins.json) | Automate builds and tests with pipelines. | ci, builds | Pending |
 | [Microcks](https://microcks.io/) | [1.16.0](microcks.json) | Turn API specifications into mock services and contract tests. | api, mocking | Pending |
@@ -62,6 +66,7 @@ These charts remain outside Preview. [Native trial results and limits](../native
 | Project | Chart | Function | Tags | Native trial |
 | --- | --- | --- | --- | --- |
 | [HiveMQ Edge](https://www.hivemq.com/products/hivemq-edge/) | [0.1.40](hivemq-edge.json) | Connect field devices to an MQTT broker and route telemetry. | iot, mqtt | Pending |
+| [Kpow Community Edition](https://factorhouse.io/products/kpow/community-edition/) | [1.0.88](kpow-ce.json) | Inspect Apache Kafka topics, messages and consumer groups from a web console. | kafka, streams | Pending |
 | [Mercure](https://mercure.rocks/) | [1.1.9](mercure.json) | Push live updates to browser clients through server-sent events. | events, http | [ARM64 + AMD64](../native/mercure.json) |
 | [NATS](https://nats.io/) | [2.15.3](nats.json) | Exchange messages between services using subjects and subscriptions. | events, pubsub | Pending |
 
@@ -69,7 +74,9 @@ These charts remain outside Preview. [Native trial results and limits](../native
 
 | Project | Chart | Function | Tags | Native trial |
 | --- | --- | --- | --- | --- |
+| [AlertiGate](https://alertigate.com/) | [2.4.1](alertigate.json) | Triage Kubernetes alerts and inspect the workloads involved in an incident. | alerts, incident-response | Pending |
 | [Alertmanager](https://prometheus.io/docs/alerting/latest/alertmanager/) | [2.6.0](alertmanager.json) | Group related alerts and route notifications to the right receiver. | alerts, prometheus | Pending |
+| [Apache HertzBeat](https://hertzbeat.apache.org/) | [1.8.1](hertzbeat.json) | Monitor services and databases and get alerts when a check fails. | uptime, alerts | Pending |
 | [Cloudprober](https://cloudprober.org/) | [1.14.31](cloudprober.json) | Check the availability and latency of network services. | uptime, probes | [ARM64 + AMD64](../native/cloudprober.json) |
 | [OneUptime](https://oneuptime.com/) | [18.7.3](oneuptime.json) | Monitor services, manage incidents and publish status pages. | uptime, incidents | Pending |
 | [OpenCost](https://www.opencost.io/) | [2.5.36](opencost.json) | Estimate Kubernetes resource costs by workload and namespace. | cost, kubernetes | Pending |
@@ -82,6 +89,7 @@ These charts remain outside Preview. [Native trial results and limits](../native
 
 | Project | Chart | Function | Tags | Native trial |
 | --- | --- | --- | --- | --- |
+| [NetBox](https://netboxlabs.com/products/netbox/) | [8.5.0](netbox.json) | Keep an inventory of network devices, cables, IP addresses and racks. | ipam, inventory | Pending |
 | [Pangolin](https://pangolin.net/) | [0.4.0](pangolin.json) | Give authorized users access to private services through a secure gateway. | private-access, tunnels | Pending |
 
 ## Observability
@@ -105,6 +113,8 @@ These charts remain outside Preview. [Native trial results and limits](../native
 | [OliveTin](https://www.olivetin.app/) | [4.0.0](olivetin.json) | Run predefined tasks from buttons in a browser. | automation, home-lab | [ARM64 + AMD64](../native/olivetin.json) |
 | [OpenProject](https://www.openproject.org/) | [15.0.4](openproject.json) | Plan projects with work packages, boards and timelines. | planning, team | Pending |
 | [Penpot](https://penpot.app/) | [1.17.0](penpot.json) | Design interfaces and share interactive prototypes with collaborators. | design, team | Pending |
+| [Weblate](https://weblate.org/) | [1.1.1](weblate.json) | Translate software and documentation with your team and keep translations in version control. | translation, localization | Pending |
+| [wger](https://wger.de/) | [2.1.0](wger.json) | Plan workouts, log sets and track nutrition in a private training journal. | fitness, health | Pending |
 | [Zammad](https://zammad.org/) | [20.0.2](zammad.json) | Manage customer requests in a shared ticket queue. | support, team | Pending |
 
 ## Security

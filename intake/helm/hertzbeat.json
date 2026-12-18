@@ -1,0 +1,109 @@
+{
+  "id": "hertzbeat",
+  "name": "Apache HertzBeat",
+  "category": "monitoring",
+  "tags": [
+    "uptime",
+    "alerts"
+  ],
+  "website": "https://hertzbeat.apache.org/",
+  "description": "Monitor services and databases and get alerts when a check fails.",
+  "state": "awaiting-tests",
+  "task": "Monitor a private endpoint, simulate an outage and verify recovery with external notifications disabled.",
+  "chart": {
+    "repository": "https://charts.hertzbeat.apache.org",
+    "evidence": "https://artifacthub.io/packages/helm/hertzbeat/hertzbeat/1.8.1",
+    "version": "1.8.1",
+    "appVersion": "1.8.0",
+    "published": "2026-08-17",
+    "archive": "https://charts.hertzbeat.apache.org/hertzbeat-1.8.1.tgz",
+    "archiveDigest": "sha256:a5771d588da7b34235fd07a0a0a98c73a29d54fab3ea552501ee8e0ae836e8fc"
+  },
+  "values": {
+    "expose": {
+      "type": "ClusterIP",
+      "ingress": {
+        "enabled": false
+      }
+    },
+    "collector": {
+      "image": {
+        "tag": "1.8.0@sha256:a2bab1be574c8d245c10a9bc7f3a93828a33d2d75337ffd46310fae5f461a444"
+      }
+    },
+    "manager": {
+      "image": {
+        "tag": "1.8.0@sha256:75d48a62748fe42e4b2354e393ce567f51f7d46764b404763ec885cd23d74a0d"
+      }
+    },
+    "database": {
+      "image": {
+        "tag": "15@sha256:3b20550d48c2ef3e63b1ad306b2189e13cea84344278a91d40ad1ece79ccea81"
+      }
+    },
+    "tsdb": {
+      "image": {
+        "tag": "v1.95.1@sha256:f52723a08a44083f0500af83e9eeaad688b56bbba70af53e6b1ff0a4b4184773"
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "apache/hertzbeat-collector:1.8.0@sha256:a2bab1be574c8d245c10a9bc7f3a93828a33d2d75337ffd46310fae5f461a444",
+      "ref": "apache/hertzbeat-collector:1.8.0@sha256:a2bab1be574c8d245c10a9bc7f3a93828a33d2d75337ffd46310fae5f461a444",
+      "platforms": {
+        "arm64": "sha256:f0e6c75f9d350d9e15e785450f035e71ad2c5086555eff0d89dcb4bcfdb52ea9",
+        "amd64": "sha256:ab151a1b503998e1890b8e0c211a6c994947d19d179f0a40818b1e2fc431a32d"
+      }
+    },
+    {
+      "rendered": "apache/hertzbeat:1.8.0@sha256:75d48a62748fe42e4b2354e393ce567f51f7d46764b404763ec885cd23d74a0d",
+      "ref": "apache/hertzbeat:1.8.0@sha256:75d48a62748fe42e4b2354e393ce567f51f7d46764b404763ec885cd23d74a0d",
+      "platforms": {
+        "arm64": "sha256:7b809325c142adc827f01e65b468839275c9dc5b9ed465f7631f1da0723ddb0f",
+        "amd64": "sha256:f1eb4aa2f4586a3aa4bfe0ca121a494ffaa0ff208727892531fc23d35de2ad34"
+      }
+    },
+    {
+      "rendered": "postgres:15@sha256:3b20550d48c2ef3e63b1ad306b2189e13cea84344278a91d40ad1ece79ccea81",
+      "ref": "postgres:15@sha256:3b20550d48c2ef3e63b1ad306b2189e13cea84344278a91d40ad1ece79ccea81",
+      "platforms": {
+        "amd64": "sha256:cb8c53f99ac70c123639a8b2700689866853d50bd8669c65dbdd4a834c7a19bf",
+        "arm64": "sha256:4558a76a8ca16f0b2ce09ec07501b424e9739186f9d9fe43d7db6962601a0bc6"
+      }
+    },
+    {
+      "rendered": "victoriametrics/victoria-metrics:v1.95.1@sha256:f52723a08a44083f0500af83e9eeaad688b56bbba70af53e6b1ff0a4b4184773",
+      "ref": "victoriametrics/victoria-metrics:v1.95.1@sha256:f52723a08a44083f0500af83e9eeaad688b56bbba70af53e6b1ff0a4b4184773",
+      "platforms": {
+        "amd64": "sha256:0b6bf82beded369e0afb9dee4ac9fbb43683aa637b7f3f1f8bdae266f1dc339d",
+        "arm64": "sha256:8ae76dd217d66a003a8899a4082df4bc1c3d1a6ccdc265a7746eddc13add7702"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Service",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 2,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/1157",
+      "TCP/1158",
+      "TCP/5432",
+      "TCP/8428"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 4,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

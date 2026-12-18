@@ -1,16 +1,34 @@
 # Native qualification queue
 
-The [source directory](../helm/CATALOG.md) links each project to its pinned archive, image inventory and acceptance task. The [preflight results](preflight.lock) cover all 61 application charts using the intake values. This queue describes what to prepare before running each remaining native trial. It records review needs, not observed application failures.
+The [source directory](../helm/CATALOG.md) links each project to its pinned archive, image inventory and acceptance task. The [preflight results](preflight.lock) cover all 71 application charts using the intake values. This queue describes what to prepare before running each remaining native trial. It records review needs, not observed application failures.
 
 ## Image pinning
 
-Of the 45 remaining profiles, 40 now render every observed workload image by digest. OpenCost already did so. The other 39 use upstream values to select the reviewed index, without modifying the chart archives. The offline checks compare all rendered container and init container references with the reviewed set. This excludes Helm tests and workloads created later by an operator or application.
+Of the 55 remaining profiles, 49 render every observed workload image by digest. The chart archives remain unchanged. The offline checks compare all rendered container and init container references with the reviewed set. This excludes Helm tests and workloads created later by an operator or application.
 
-Five profiles still have tags that can move. Their recorded image manifests are useful for comparison only. Keep them out of installation until the rendered references are immutable.
+Six profiles still have tags that can move. Their recorded image manifests are useful for comparison only. Keep them out of installation until the rendered references are immutable.
 
 - CHouse UI and Karakeep's Meilisearch dependency copied a tag plus digest into a version label. The resulting label was invalid.
 - CockroachDB and OpenSearch rejected the digest-bearing version during templating. Keep version checks enabled.
 - Grafana Mimir's rendered images differed from the expected references after applying the proposed values. Resolve the subchart overrides before testing.
+- wger copied its server tag and digest into a version label. Only the server still uses a tag. Check upstream support for a separate digest value.
+
+## Latest intake
+
+All ten require native tasks and recovery checks on both architectures. The dependency hosts and Secret names are synthetic. These discovery values do not provision databases or credentials.
+
+| Chart | Next check before deployment |
+| --- | --- |
+| [NetBox](../helm/netbox.json) | Verify database and cache access using PostgreSQL and Valkey fixtures. Bind stable application keys and admin credentials through existing Secrets. Review the worker's API access. |
+| [Weblate](../helm/weblate.json) | Supply PostgreSQL through a private Secret. Keep the chart's Valkey service isolated and restore a repository and its translations together. |
+| [Flagsmith](../helm/flagsmith.json) | Bind existing Django and database Secrets, limit API and frontend identities and verify client key scope. |
+| [wger](../helm/wger.json) | Resolve the server pin, replace example credentials and review key generation, scheduled sync and database recovery. Use synthetic health data only. |
+| [GoCD](../helm/gocd.json) | The profile disables ingress and NodePort access. Scope controller permissions and isolate agents from host credentials. |
+| [Apache HertzBeat](../helm/hertzbeat.json) | Exercise the bundled PostgreSQL and time series storage with private endpoints and no outbound notifications. Check the chart and runtime versions separately. |
+| [Apache Polaris](../helm/polaris.json) | Review bootstrap identity and durable catalog storage. Verify warehouse access against private object storage. |
+| [AlertiGate](../helm/alertigate.json) | Resolve nonrepeatable bootstrap output, narrow worker permissions and prevent automated incident actions. |
+| [BeaverDeck](../helm/beaverdeck.json) | Restrict cluster access before running the read-only workload test. Review the persistence setting. |
+| [Kpow Community Edition](../helm/kpow-ce.json) | Confirm license requirements and isolate read-only credentials for a test Kafka broker. |
 
 ## Single-service fixtures
 

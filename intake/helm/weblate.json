@@ -1,0 +1,80 @@
+{
+  "id": "weblate",
+  "name": "Weblate",
+  "category": "productivity",
+  "tags": [
+    "translation",
+    "localization"
+  ],
+  "website": "https://weblate.org/",
+  "description": "Translate software and documentation with your team and keep translations in version control.",
+  "state": "awaiting-tests",
+  "task": "Translate a string in a private local repository and recover both the translation and its commit.",
+  "chart": {
+    "repository": "https://helm.weblate.org",
+    "evidence": "https://artifacthub.io/packages/helm/weblate/weblate/1.1.1",
+    "version": "1.1.1",
+    "appVersion": "2026.12.2.0",
+    "published": "2026-12-12",
+    "archive": "https://github.com/WeblateOrg/helm/releases/download/weblate-1.1.1/weblate-1.1.1.tgz",
+    "archiveDigest": "sha256:ed67128d7814e6554f726073edd27f15e96062eb1429a43e81fe04d88235c494"
+  },
+  "values": {
+    "postgresql": {
+      "enabled": false,
+      "postgresqlHost": "postgresql",
+      "auth": {
+        "existingSecret": "weblate-database"
+      }
+    },
+    "valkey": {
+      "image": {
+        "tag": "9.1.2@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd"
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/valkey/valkey:9.1.2@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd",
+      "ref": "docker.io/valkey/valkey:9.1.2@sha256:418652cfb58ef879d4978c33553735d7147016032d5aefaa14c828e611eb9dfd",
+      "platforms": {
+        "amd64": "sha256:ac9c858b86dc81f3482d53a9d854547379a5f41e012500f839ab257c399063e0",
+        "arm64": "sha256:5a6ac3cceea0d4cebe48911dfa5f393f49feea86a2c55c5ac6b0ba733a1713b6"
+      }
+    },
+    {
+      "rendered": "weblate/weblate:2026.12.2.0@sha256:16900ec3e38ca194e097cb68af140a04a40b803b85f81f83db29a6e641d2bf39",
+      "ref": "weblate/weblate:2026.12.2.0@sha256:16900ec3e38ca194e097cb68af140a04a40b803b85f81f83db29a6e641d2bf39",
+      "platforms": {
+        "amd64": "sha256:0983458af42c0e8c86c1aeb608b3ab0a3c221bacec7cc479e63fde2297f9bb57",
+        "arm64": "sha256:683925864a95d25910d320079ec8ccda19eec2ec420f9dc5f761c12e401e97a2"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/weblate-database"
+    ],
+    "createdClaims": 2,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/6379",
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 0,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

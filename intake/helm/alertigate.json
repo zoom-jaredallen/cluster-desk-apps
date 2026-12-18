@@ -1,0 +1,90 @@
+{
+  "id": "alertigate",
+  "name": "AlertiGate",
+  "category": "monitoring",
+  "tags": [
+    "alerts",
+    "incident-response"
+  ],
+  "website": "https://alertigate.com/",
+  "description": "Triage Kubernetes alerts and inspect the workloads involved in an incident.",
+  "state": "awaiting-tests",
+  "task": "Send an isolated alert, inspect the affected workload and verify unauthorized actions are denied.",
+  "chart": {
+    "repository": "oci://ghcr.io/feresberbeche/charts/alertigate",
+    "evidence": "https://artifacthub.io/packages/helm/alertigate/alertigate/2.4.1",
+    "version": "2.4.1",
+    "appVersion": "2.4.0",
+    "published": "2026-12-04",
+    "archive": "oci://ghcr.io/feresberbeche/charts/alertigate:2.4.1",
+    "archiveDigest": "sha256:40a17a93b979f3bf1815f17dafeb2de9a22ac5b5ddfdf162181b5a0014cd288f",
+    "manifestDigest": "sha256:a46df037e4fb000b800268ea9c52fd0006edbf9ccda14c1e525b2fc3969eb894"
+  },
+  "values": {
+    "postgresql": {
+      "image": {
+        "tag": "16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811"
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/library/postgres:16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811",
+      "ref": "docker.io/library/postgres:16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811",
+      "platforms": {
+        "amd64": "sha256:93ae0bbaa24901043cb60b584589bc6b899e162bce714b9a78b2d4db5bbce11a",
+        "arm64": "sha256:7229cf5d4a92515ec73652a78deff3f5de4ee54d2b7f304c38a8805fb9b7f579"
+      }
+    },
+    {
+      "rendered": "ghcr.io/feresberbeche/alertigate-worker@sha256:acca4292d9c2a2fce6d860dee865c3d058b8a9c7195f51c265569e8b7af3d358",
+      "ref": "ghcr.io/feresberbeche/alertigate-worker@sha256:acca4292d9c2a2fce6d860dee865c3d058b8a9c7195f51c265569e8b7af3d358",
+      "platforms": {
+        "arm64": "sha256:aa65d1f961e57202c14ac2556c54ee80f9632b031e6026a1f3b0dcedb593e551",
+        "amd64": "sha256:182618bd5718c688230a8bb270d6a45208eee018401da51fcd62e6b8e5fc1c22"
+      }
+    },
+    {
+      "rendered": "ghcr.io/feresberbeche/alertigate@sha256:e93e585ae5e082fbc819ebfffff4449e7c041a03784739ce8859dc4224ebaa20",
+      "ref": "ghcr.io/feresberbeche/alertigate@sha256:e93e585ae5e082fbc819ebfffff4449e7c041a03784739ce8859dc4224ebaa20",
+      "platforms": {
+        "arm64": "sha256:b3a099df3ee8c94cbe5c6d100b223a0d5b177652361ee816a2a8c94c49d89afb",
+        "amd64": "sha256:2d5478c46096bf4c0761cfa0b4dca02a53e898bc3e7ba372f12a2095458fe578"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "Job",
+      "NetworkPolicy",
+      "PersistentVolumeClaim",
+      "Role",
+      "RoleBinding",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ConfigMap/kube-root-ca.crt",
+      "Secret/alertigate-admin-token"
+    ],
+    "createdClaims": 2,
+    "createdSecrets": 2,
+    "servicePorts": [
+      "TCP/5432",
+      "TCP/8000"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

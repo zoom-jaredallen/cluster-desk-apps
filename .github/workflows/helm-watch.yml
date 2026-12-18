@@ -165,3 +165,17 @@ jobs:
         env:
           PREVIEW_ED25519: ${{ secrets.PREVIEW_ED25519 }}
       - run: scripts/registry.sh push
+      - name: Record the published architecture report
+        run: |
+          python3 -B scripts/app_status.py --snapshot "$RUNNER_TEMP/preview.json" --update
+          python3 -B scripts/app_status.py --json > "$RUNNER_TEMP/app-status.json"
+          cp intake/STATUS.md intake/preview-receipt.json "$RUNNER_TEMP/"
+          head -n 8 intake/STATUS.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: marketplace-app-status
+          path: |
+            ${{ runner.temp }}/STATUS.md
+            ${{ runner.temp }}/preview-receipt.json
+            ${{ runner.temp }}/app-status.json
+          if-no-files-found: error

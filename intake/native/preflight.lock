@@ -1,4 +1,9 @@
 {
+  "alertigate": {
+    "repeatable": false,
+    "sourceDigest": "sha256:ad37a4a3f5984c0b75448fbb6c274c6591250ae72a9bc5e4af733005b006225d",
+    "upgrade": "same inventory"
+  },
   "alertmanager": {
     "repeatable": true,
     "sourceDigest": "sha256:c2fd3ec532caa788cb36e8f9b21477f993e5bce5ef193f971c81ffa48dd9cc16",
@@ -17,6 +22,11 @@
   "backstage": {
     "repeatable": true,
     "sourceDigest": "sha256:8bc5c6e38683b08292cf3a1ab0acf1632db1a45961be325ac7bbe4039fb931ba",
+    "upgrade": "same inventory"
+  },
+  "beaverdeck": {
+    "repeatable": true,
+    "sourceDigest": "sha256:7078ca8419200b2cbb318bb6f2582318b6d8bc445564daa0ff6cd4138f0302ee",
     "upgrade": "same inventory"
   },
   "betterdb-monitor": {
@@ -44,10 +54,20 @@
     "sourceDigest": "sha256:3325a664f31a78605a8cb294d8ff2ca68722b6ba7346a342ba0df52f947bd09c",
     "upgrade": "same inventory"
   },
+  "flagsmith": {
+    "repeatable": true,
+    "sourceDigest": "sha256:83905b6264be8744f8243042b69bc1d6fd79e62ba38061f15c3c68003665c965",
+    "upgrade": "same inventory"
+  },
   "forgejo": {
     "repeatable": false,
     "sourceDigest": "sha256:759b10f93a77af7638d44356cb4d8fd9ecfb8fd6f1835878b618620a2c4b341a",
     "upgrade": "blocked"
+  },
+  "gocd": {
+    "repeatable": true,
+    "sourceDigest": "sha256:7be2d79e85104e2d669984270af0ff5beb47a5e645b965447c5f92d925c42c88",
+    "upgrade": "same inventory"
   },
   "graylog": {
     "repeatable": false,
@@ -57,6 +77,11 @@
   "harbor": {
     "repeatable": false,
     "sourceDigest": "sha256:ebeb4547e886c3a577ff243481e72a28cb9b1c8cba6fedff3288016c9b70f741",
+    "upgrade": "same inventory"
+  },
+  "hertzbeat": {
+    "repeatable": true,
+    "sourceDigest": "sha256:1256729fe4cc8d1654462f7fa7a226809bc5a4d8309b03dba8801401542f6f28",
     "upgrade": "same inventory"
   },
   "hivemq-edge": {
@@ -97,6 +122,11 @@
   "kestra": {
     "repeatable": true,
     "sourceDigest": "sha256:583f08431ef0291d2088911e1ff0782ac61a60517245a6ef1d11373c409d0624",
+    "upgrade": "same inventory"
+  },
+  "kpow-ce": {
+    "repeatable": true,
+    "sourceDigest": "sha256:e25651624285805c3bf185b775def6d9b2d79fc955bbcae5579cc2c5beb581b1",
     "upgrade": "same inventory"
   },
   "langfuse": {
@@ -147,6 +177,11 @@
   "neo4j": {
     "repeatable": false,
     "sourceDigest": "sha256:bfbac3f440df44c0a6684126ec58372c68bbac7b777041499bf1856da37d885d",
+    "upgrade": "same inventory"
+  },
+  "netbox": {
+    "repeatable": true,
+    "sourceDigest": "sha256:f978bceed7aa8d0e2d67a01114f9762405aae5459db4b303c5b713598df90685",
     "upgrade": "same inventory"
   },
   "nextcloud": {
@@ -207,6 +242,11 @@
   "perses": {
     "repeatable": true,
     "sourceDigest": "sha256:160c393c07ff9b7acb519498f253cf09b4f6dadc9d4290f7ade905c7a13a9b57",
+    "upgrade": "same inventory"
+  },
+  "polaris": {
+    "repeatable": true,
+    "sourceDigest": "sha256:89d4cf4a4fb785ebe4f72a50ae67008b4b22c191923a5afc31f2a55be5d87ec3",
     "upgrade": "same inventory"
   },
   "prometheus": {
@@ -292,6 +332,16 @@
   "vllm-stack": {
     "repeatable": true,
     "sourceDigest": "sha256:413947cb143c0b59744b0a387a5b826c0f02d76b2618131da62bf6df00163d49",
+    "upgrade": "same inventory"
+  },
+  "weblate": {
+    "repeatable": true,
+    "sourceDigest": "sha256:0527606795075a5a9859044d7e3c4f799a3a3305e54ebf53a8d71b3821f75d63",
+    "upgrade": "same inventory"
+  },
+  "wger": {
+    "repeatable": false,
+    "sourceDigest": "sha256:0b92350e59dcce8d07d3a6c3b01c3bd92f9cc7908daeff6f1b0069bdc46cab59",
     "upgrade": "same inventory"
   },
   "zammad": {

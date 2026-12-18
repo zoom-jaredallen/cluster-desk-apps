@@ -1,0 +1,59 @@
+{
+  "id": "polaris",
+  "name": "Apache Polaris",
+  "category": "analytics",
+  "tags": [
+    "iceberg",
+    "data-catalog"
+  ],
+  "website": "https://polaris.apache.org/",
+  "description": "Manage Apache Iceberg tables and control access to shared datasets.",
+  "state": "awaiting-tests",
+  "task": "Register an isolated catalog and confirm only its writer can create a table.",
+  "chart": {
+    "repository": "https://downloads.apache.org/polaris/helm-chart",
+    "evidence": "https://artifacthub.io/packages/helm/apache-polaris/polaris/1.9.1",
+    "version": "1.9.1",
+    "appVersion": "1.9.1",
+    "published": "2026-11-25",
+    "archive": "https://downloads.apache.org/polaris/helm-chart/1.9.1/polaris-1.9.1.tgz",
+    "archiveDigest": "sha256:a876404ccf5dd6483e0a67b4d7a4e4946b29313d9efe73875820a8acb729a1b1"
+  },
+  "values": {
+    "image": {
+      "tag": "1.9.0@sha256:bc548500f5ba8e798b7f8e107ad0b8fbd5b5c6d0c5437f56c5ca101219b796d0"
+    }
+  },
+  "images": [
+    {
+      "rendered": "apache/polaris:1.9.0@sha256:bc548500f5ba8e798b7f8e107ad0b8fbd5b5c6d0c5437f56c5ca101219b796d0",
+      "ref": "apache/polaris:1.9.0@sha256:bc548500f5ba8e798b7f8e107ad0b8fbd5b5c6d0c5437f56c5ca101219b796d0",
+      "platforms": {
+        "amd64": "sha256:5dabc353c16c7c4acc9de4087b63d85bbf0a40986aa86bd7f393219919834dcd",
+        "arm64": "sha256:14bcb2f3f59980cd72dbbdcbc58f51c15753780d1a0d3bf54164fa32e74d91e3"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8181",
+      "TCP/8182"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

@@ -2,9 +2,17 @@
 
 Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/zoom-jaredallen/cluster-desk-apps/pkgs/container/cluster-desk-apps) by default from RC68. [Preview revision 4](https://github.com/zoom-jaredallen/cluster-desk-apps/actions/runs/50252917270) lists 13 apps including Grafana and VictoriaLogs. Twelve have native profiles. Plex is pending. The 14 source recipes include Homarr, which remains outside Preview. A listing never grants access to a cluster. Stable publication and automatic upgrades are disabled.
 
-Browse [61 application charts in 12 categories](intake/helm/CATALOG.md) and 15 supporting charts. [16 applications completed native trials](intake/native/README.md) on ARM64 and AMD64. [45 await native trials](intake/native/QUEUE.md). These charts remain outside signed Preview.
+The [application tracker](intake/STATUS.md) covers **100 distinct projects**. It separates AMD64 and ARM64 lab results from published Preview qualification. Twenty-four projects have lab trials only. Twelve have signed Preview profiles. The other 64 await complete trials.
+
+Browse [71 application charts in 12 categories](intake/helm/CATALOG.md) and 15 supporting charts. [16 applications completed native trials](intake/native/README.md) on ARM64 and AMD64. [55 await native trials](intake/native/QUEUE.md). These charts remain outside signed Preview.
 
 See the [ten new application trials](intake/next-ten/README.md) for native ARM64 and AMD64 results, and [catalog artwork](preview/icons/README.md) for reviewed image sources. These records do not change the signed catalog.
+
+## Refresh the application tracker
+
+Run `python3 -B scripts/app_status.py --update` after updating trial evidence. Use `--json` for a machine-readable inventory. Candidate CI checks that the committed table matches the recorded evidence. The signed package version takes priority over a newer recipe or chart under review.
+
+After publication, the Helm workflow returns a `marketplace-app-status` artifact with the report, JSON inventory and receipt. The committed tracker stays at its recorded revision until refreshed. To verify a downloaded signed snapshot, run `python3 -B scripts/app_status.py --snapshot /path/to/preview.json` with the publisher's Python dependencies. To refresh the receipt and table together, add `--update` and review both changes. The receipt is an unsigned summary of the verified snapshot. It cannot authorize installation.
 
 ## Promote an application
 

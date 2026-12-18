@@ -1,6 +1,6 @@
 # Native Helm trials · 18 December 2026
 
-**16 applications ran on both ARM64 and AMD64 in Kubelab.** The [other 45](QUEUE.md) have static checks only. The 15 supporting charts have a separate review path. None of this batch is signed for installation. [Preview](../../preview/offers.json) is unchanged. Plex stays pending and automatic upgrades stay off.
+**16 applications ran on both ARM64 and AMD64 in Kubelab.** The [other 55](QUEUE.md) have static checks only. The 15 supporting charts have a separate review path. None of this batch is signed for installation. [Preview](../../preview/offers.json) is unchanged. Plex stays pending and automatic upgrades stay off.
 
 ## Results and limits
 
@@ -31,7 +31,7 @@ Chart 0.2.0 required an explicit upgrade acknowledgement. Only the disposable 3.
 ## How to interpret the evidence
 
 1. Verify the upstream chart archive and the referenced image index, child manifests and configurations. The [preflight](preflight.lock) compares the intake values with Kubernetes 1.36.3 using Helm 3.19.0. This complements the 1.34.0 [source checks](../helm/README.md).
-2. Render the intake values twice and simulate an upgrade render. Eighteen charts varied between the two runs, including ZITADEL. ZITADEL originally selected a kubectl helper by cluster version. The registry had no alpine/k8s 1.36.3 tag. The lab profile now pins the 1.36.8 index and verifies both Linux variants. Thanos now omits its optional PrometheusRule because the lab lacks that API. Both fixes use upstream values. Verify helper compatibility separately for other Kubernetes versions. Forgejo requires existing credentials and InfluxDB requires an upgrade decision. Equal resource inventories do not establish identical manifests or upgrade safety.
+2. Render the intake values twice and simulate an upgrade render. Twenty charts varied between the two runs, including ZITADEL. ZITADEL originally selected a kubectl helper by cluster version. The registry had no alpine/k8s 1.36.3 tag. The lab profile now pins the 1.36.8 index and verifies both Linux variants. Thanos now omits its optional PrometheusRule because the lab lacks that API. Both fixes use upstream values. Verify helper compatibility separately for other Kubernetes versions. Forgejo requires existing credentials and InfluxDB requires an upgrade decision. Equal resource inventories do not establish identical manifests or upgrade safety.
 3. For the selected trials, install unmodified upstream archives with reviewed overrides through K3s HelmChart on native workers in separate temporary namespaces. Use private Services, tokenless accounts, restricted network policies, loopback port forwards, disposable credentials and bounded resources. The lab alone supplied placement, tolerations and fixture inputs. The stored values omit placement and are unsuitable for direct deployment.
 4. Check image and native architecture, run the task, replace the pod and repeat, change the CPU request from 100m to 110m and revert it. Stop writers and remove the chart. For the 11 volume-backed profiles, copy data to fresh local claims and verify the new bindings before repeating the task. Reinstall the other five from empty state. Application-specific limits above still apply.
 5. Manually deploy the prior chart and return to the current chart. Check the Helm release versions, fresh pods and task results. Audit the final image, service type and identity. Remove the chart, isolated namespace and test volumes. No changes to installed user applications are involved.
@@ -39,7 +39,7 @@ Chart 0.2.0 required an explicit upgrade acknowledgement. Only the disposable 3.
 
 ## Offline verification
 
-Run from the repository root. Supply local archives named by application ID with the .tgz extension. Use all 76 sources for the intake check, 61 app archives for preflight and the matching previous chart for each trial. Supply the registry metadata described in the [intake guide](../helm/README.md).
+Run from the repository root. Supply local archives named by application ID with the .tgz extension. Use all 86 sources for the intake check, 71 app archives for preflight and the matching previous chart for each trial. Supply the registry metadata described in the [intake guide](../helm/README.md).
 
 ```sh
 make validate

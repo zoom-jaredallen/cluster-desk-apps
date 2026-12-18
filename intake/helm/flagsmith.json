@@ -1,0 +1,94 @@
+{
+  "id": "flagsmith",
+  "name": "Flagsmith",
+  "category": "developer",
+  "tags": [
+    "feature-flags",
+    "configuration"
+  ],
+  "website": "https://www.flagsmith.com/",
+  "description": "Use feature flags and remote configuration to change application behavior without redeploying.",
+  "state": "awaiting-tests",
+  "task": "Switch a flag for one environment and confirm that a client key cannot edit it.",
+  "chart": {
+    "repository": "https://flagsmith.github.io/flagsmith-charts",
+    "evidence": "https://artifacthub.io/packages/helm/flagsmith/flagsmith/0.86.0",
+    "version": "0.86.0",
+    "appVersion": "2.297.1",
+    "published": "2026-12-15",
+    "archive": "https://github.com/Flagsmith/flagsmith-charts/releases/download/flagsmith-0.86.0/flagsmith-0.86.0.tgz",
+    "archiveDigest": "sha256:991fb3cbc11416219b092594121151eabfbcb1e3c57f7f8914b1181a01c56c67"
+  },
+  "values": {
+    "api": {
+      "secretKeyFromExistingSecret": {
+        "enabled": true,
+        "name": "flagsmith-keys",
+        "key": "django"
+      },
+      "image": {
+        "tag": "2.297.1@sha256:edcc193331a17a4fe3bfe753b2963abd6d4687a7155b2b19fe67fa9db81584c0"
+      }
+    },
+    "devPostgresql": {
+      "enabled": false
+    },
+    "databaseExternal": {
+      "enabled": true,
+      "urlFromExistingSecret": {
+        "enabled": true,
+        "name": "flagsmith-database",
+        "key": "url"
+      }
+    },
+    "frontend": {
+      "image": {
+        "tag": "2.297.1@sha256:4551a16316bfbb55b74fdec6d500a11b31ceb8758f039e9bd195d5979553d7bb"
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.flagsmith.com/flagsmith/flagsmith-api:2.297.1@sha256:edcc193331a17a4fe3bfe753b2963abd6d4687a7155b2b19fe67fa9db81584c0",
+      "ref": "docker.flagsmith.com/flagsmith/flagsmith-api:2.297.1@sha256:edcc193331a17a4fe3bfe753b2963abd6d4687a7155b2b19fe67fa9db81584c0",
+      "platforms": {
+        "amd64": "sha256:54090ba751bb1b9f8806e0356d954fe0dde308efdcf0c19a05eea67c388ba3b3",
+        "arm64": "sha256:2bbcc5583e413a83d7b70643ab99ffc7ff80d4412516ab99cb226ef88f2db368"
+      }
+    },
+    {
+      "rendered": "docker.flagsmith.com/flagsmith/flagsmith-frontend:2.297.1@sha256:4551a16316bfbb55b74fdec6d500a11b31ceb8758f039e9bd195d5979553d7bb",
+      "ref": "docker.flagsmith.com/flagsmith/flagsmith-frontend:2.297.1@sha256:4551a16316bfbb55b74fdec6d500a11b31ceb8758f039e9bd195d5979553d7bb",
+      "platforms": {
+        "amd64": "sha256:4ab4eaf39730a74ae234cdece2bdd07dd69792b955bcc6ff1bc8e9239debab7f",
+        "arm64": "sha256:0a375272ad40c5b5a30bf4fd4e358354c6538739d4f0d3a1580117fa68abd035"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "HorizontalPodAutoscaler",
+      "Secret",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/flagsmith-database",
+      "Secret/flagsmith-keys"
+    ],
+    "createdClaims": 0,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/8000",
+      "TCP/8080",
+      "TCP/9100"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

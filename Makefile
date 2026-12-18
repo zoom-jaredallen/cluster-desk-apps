@@ -4,6 +4,7 @@ PYTHON ?= python3
 validate:
 	$(PYTHON) -B scripts/helm_intake.py
 	$(PYTHON) -B scripts/native_trials.py
+	$(PYTHON) -B scripts/app_status.py
 	$(PYTHON) -B scripts/candidates.py
 	$(PYTHON) -B scripts/screening.py
 	$(PYTHON) -B scripts/review.py

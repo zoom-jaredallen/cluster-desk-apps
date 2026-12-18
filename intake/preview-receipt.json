@@ -1,0 +1,84 @@
+{
+  "entries": {
+    "emqx": {
+      "chart": "6.3.3",
+      "package": "sha256:db95ce3067840efc30e2364bda64dc37b11753b1b8a594fc63c27f68f1c6e42a",
+      "proof": "sha256:b12d18eb033864095c77fa16a00b750817dfbf4b6a59b93066eeb0b2122834e5",
+      "title": "EMQX"
+    },
+    "grafana": {
+      "chart": "15.4.0",
+      "package": "sha256:a561e66020de803e0f8dce346c4e7841815023d111b3c8906b23e2cc11c51684",
+      "proof": "sha256:ba02a0bf597aea9571bbc3ac6f157350bc4c4d67c2f7d853ed682a7112bc5bdc",
+      "title": "Grafana"
+    },
+    "headlamp": {
+      "chart": "0.46.0",
+      "package": "sha256:1d1f59b8256219824762f926ed64b548896c3859be5bc0d7bc6934a27abb7fc5",
+      "proof": "sha256:ca02e8caf874f2e5384197129d572c479df68fbd63bbbc536ac81440d15ae5fc",
+      "title": "Headlamp"
+    },
+    "jellyfin": {
+      "chart": "3.7.0",
+      "package": "sha256:98636bc8c23440983685f523918b8e13160d4e8c08c3470cf2980cca99ca4c73",
+      "proof": "sha256:6a1f2b44de9f32d9ee01f17ebbbcd3c957c966c67ddc6a51e3b0d25910d6059b",
+      "title": "Jellyfin"
+    },
+    "open-webui": {
+      "chart": "19.0.0",
+      "package": "sha256:d13e39c77c66070b5234020722ac56d36e1b2f475e48b5ba91f5d8520013f5b3",
+      "proof": "sha256:54706d9c7b7ce4ad44d82624bf0ab20b3e64de720b9dac143041045f03a1aa70",
+      "title": "Open WebUI"
+    },
+    "plex": {
+      "blocked": true,
+      "chart": "1.9.0",
+      "package": "sha256:f8da000d06f848c0d11b836012f86bfaf8cb93802a9b934ac565fc61c8c48f75",
+      "title": "Plex Media Server"
+    },
+    "renovate": {
+      "chart": "47.31.1",
+      "package": "sha256:45b005d1c8b73bd1086b1a426c5dd22fe8a03143c33603a85e5716f5a465b185",
+      "proof": "sha256:8e809003b3d7b29695b2b4ad3ce92dad9d275248b9360878edd633a05cb5f867",
+      "title": "Renovate"
+    },
+    "rustfs": {
+      "chart": "1.0.7",
+      "package": "sha256:15dffdd9fbff2749dae3b1ff9bf6a9e7178fe436ff431ece9e059fbd14c9e2ba",
+      "proof": "sha256:2cc5430a8c30c1510418d3f48844aee917e261e7d5c521a7d8c9aba1f299a69f",
+      "title": "RustFS"
+    },
+    "seerr": {
+      "chart": "3.11.1",
+      "package": "sha256:70ed2d51d48124d73ae09dd9f50699f4e7a2e63eefaa12907921c2f9c2abf79d",
+      "proof": "sha256:bf49a988ad0d405d09b460648a3416a0edc40e6be236a95b76f5bc66aae2b7b8",
+      "title": "Seerr"
+    },
+    "stirling-pdf": {
+      "chart": "4.1.0",
+      "package": "sha256:ffb44c2ada3089930454d2aef8c49dac8b9c0850d3e29b355ae6a081602cb73a",
+      "proof": "sha256:43693e5aecb3f7e6e6f167ff327f128881ea1227e42e92ebc71e56d82ccbfc76",
+      "title": "Stirling PDF"
+    },
+    "valkey": {
+      "chart": "1.1.1",
+      "package": "sha256:9c6be81c7bc6e3fca4dd9f3b12f5e8d862342c52f48de423e39f517dc22adeac",
+      "proof": "sha256:76332435792684867b91bbf06d9c66d53af2e096ff21d276a63a52c1da4647ce",
+      "title": "Valkey"
+    },
+    "victoria-logs-single": {
+      "chart": "0.13.15",
+      "package": "sha256:2ce3b843ca9b15c28f400a36046a88343c273cca3b8b88ea3bd8ec0cfd666e84",
+      "proof": "sha256:a8fe224c46d763e931548303f3bb22385335a30cec5c69b3c73157db7e9dacb6",
+      "title": "VictoriaLogs"
+    },
+    "victoria-metrics-single": {
+      "chart": "0.53.0",
+      "package": "sha256:816d5eb7108ac7c34d5408691de7833e7328e6f5d3b86d4507dc2281e7e334c8",
+      "proof": "sha256:488b820415fecc58f19b0cde81992bd7c0cb1e9fd97d574732d9e8f8dc323b90",
+      "title": "VictoriaMetrics"
+    }
+  },
+  "revision": 4,
+  "snapshot": "sha256:4daf5ea3b6729f0990dcaa75a3ace88886395f71971dee3941dc6bd8c7d558e5"
+}

@@ -1,0 +1,57 @@
+{
+  "id": "kpow-ce",
+  "name": "Kpow Community Edition",
+  "category": "messaging",
+  "tags": [
+    "kafka",
+    "streams"
+  ],
+  "website": "https://factorhouse.io/products/kpow/community-edition/",
+  "description": "Inspect Apache Kafka topics, messages and consumer groups from a web console.",
+  "state": "awaiting-tests",
+  "task": "Read a synthetic message with a restricted Kafka account and confirm that deleting the topic is denied.",
+  "chart": {
+    "repository": "https://charts.factorhouse.io",
+    "evidence": "https://artifacthub.io/packages/helm/factorhouse/kpow-ce/1.0.88",
+    "version": "1.0.88",
+    "appVersion": "97.3",
+    "published": "2026-12-17",
+    "archive": "https://github.com/factorhouse/helm-charts/releases/download/kpow-ce-1.0.88/kpow-ce-1.0.88.tgz",
+    "archiveDigest": "sha256:c94f042b13ab05e54691e33e5f6ca2911edd5519591cfbc5bfb92b7e92400c0e"
+  },
+  "values": {
+    "image": {
+      "tag": "97.3@sha256:48bc5264f8c9f2dbb4a99164ce71ed85dab3e88afe34e11f096b8f9dfa8d5db5"
+    }
+  },
+  "images": [
+    {
+      "rendered": "factorhouse/kpow-ce:97.3@sha256:48bc5264f8c9f2dbb4a99164ce71ed85dab3e88afe34e11f096b8f9dfa8d5db5",
+      "ref": "factorhouse/kpow-ce:97.3@sha256:48bc5264f8c9f2dbb4a99164ce71ed85dab3e88afe34e11f096b8f9dfa8d5db5",
+      "platforms": {
+        "amd64": "sha256:616f5904da9db69d2f7be1b4df08c3f8214dd1bc926b19649656ef06231c8767",
+        "arm64": "sha256:0a99ee726db9f0bae1ca00c2040a10f294a2526d8631db4e9e819265e085d7a4"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/3000"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 0,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

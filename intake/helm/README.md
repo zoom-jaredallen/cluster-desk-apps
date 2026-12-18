@@ -1,8 +1,8 @@
 # Helm chart intake
 
-**18 December 2026 · 61 application charts across 12 categories · 15 supporting charts**
+**18 December 2026 · 71 application charts across 12 categories · 15 supporting charts**
 
-The immutable source records retain their intake state. [16 native trials](../native/README.md) and the [remaining 45 applications](../native/QUEUE.md) are tracked separately. Only separately signed [Preview decisions](../../preview/offers.json) can reach Marketplace. Nothing here grants installation, triggers a test cluster or upgrades an installed release. The [existing trials](../next-ten/README.md) remain a separate workstream.
+The immutable source records retain their intake state. [16 native trials](../native/README.md) and the [remaining 55 applications](../native/QUEUE.md) are tracked separately. Only separately signed [Preview decisions](../../preview/offers.json) can reach Marketplace. Nothing here grants installation, triggers a test cluster or upgrades an installed release. The [existing trials](../next-ten/README.md) remain a separate workstream.
 
 [Browse by category](CATALOG.md) or search the chart names, descriptions and tags from the repository root.
 
@@ -17,8 +17,12 @@ python3 -B scripts/helm_intake.py --category developer --query git
 - Each entry links to the project and an upstream repository index or a versioned [Artifact Hub](https://artifacthub.io/docs/topics/repositories/) record marked official under a verified publisher. Include project-designated maintainers such as Grafana Community. A stable chart version published within 180 days of the snapshot is a maintenance signal. It gives no assurance about the support lifetime of every bundled image.
 - Verify the chart archive against its index or OCI chart layer. Match the name, version and declared application version. Keep OCI manifest and archive digests separate. vLLM declares no application version, so the CPU image is specified in the fixture.
 - Render the reviewed archive with Helm 3.19.0, Kubernetes 1.34 capabilities, the chart ID as release and namespace, CRDs included and Helm test hooks excluded. Keep schema validation enabled. The records capture a resource inventory and exact rendered container references, including init containers. Store no rendered secrets. The small values overrides are inputs for discovery only.
-- For each image, match the immutable registry index to its Linux AMD64 and ARM64 child manifests and check each image configuration. The 150 image references resolve to 148 distinct pinned references. A tag in the rendered chart can still move. Use the recorded digest during qualification and stop on drift. Dynamically launched jobs, notebook servers, plugins, operator-created workloads and model downloads require separate review.
+- For each image, match the immutable registry index to its Linux AMD64 and ARM64 child manifests and check each image configuration. The 177 image references resolve to 172 distinct pinned references. A tag in the rendered chart can still move. Use the recorded digest during qualification and stop on drift. Dynamically launched jobs, notebook servers, plugins, operator-created workloads and model downloads require separate review.
 - Count the standard Nextcloud chart as an alternative packaging route for the existing Nextcloud AIO project. Count the 15 supporting charts separately. These figures measure charts and do not increase the qualified application count.
+
+## Latest intake
+
+[Ten additional candidates](../native/QUEUE.md#latest-intake) cover fitness, translation, network inventory, development, monitoring, data catalogs and messaging. Each record includes the official chart source, project site, Helm values, image pins for both platforms and a task for native testing. These ten have static checks only. Follow the [application tracker](../STATUS.md) for per-architecture results.
 
 ## First native test groups
 

@@ -1,0 +1,84 @@
+{
+  "id": "gocd",
+  "name": "GoCD",
+  "category": "developer",
+  "tags": [
+    "ci-cd",
+    "pipelines"
+  ],
+  "website": "https://www.gocd.org/",
+  "description": "Build and run continuous delivery pipelines and follow changes through each stage.",
+  "state": "awaiting-tests",
+  "task": "Run a local two-stage build on an isolated agent and retrieve its artifact without access to other namespaces.",
+  "chart": {
+    "repository": "https://gocd.github.io/helm-chart",
+    "evidence": "https://artifacthub.io/packages/helm/gocd/gocd/2.20.2",
+    "version": "2.20.2",
+    "appVersion": "26.2.0",
+    "published": "2026-12-05",
+    "archive": "https://github.com/gocd/helm-chart/releases/download/gocd-2.20.2/gocd-2.20.2.tgz",
+    "archiveDigest": "sha256:53ab1e738d75789f49a7942a3adab282a6c7003ae6590ab71ee30caeeac71adf"
+  },
+  "values": {
+    "server": {
+      "service": {
+        "type": "ClusterIP"
+      },
+      "ingress": {
+        "enabled": false
+      },
+      "image": {
+        "tag": "v26.2.0@sha256:a82aa7f1ab23305bb44a94dd87f4f8223900c63029f16414b475e177d3c1f20e"
+      }
+    },
+    "agent": {
+      "image": {
+        "tag": "v26.2.0@sha256:cfd173a15f3fcf859a0dd8cb3092ea0d8efb1dd866fcff80d6a3826b7a5699aa"
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/gocd/gocd-agent-wolfi:v26.2.0@sha256:cfd173a15f3fcf859a0dd8cb3092ea0d8efb1dd866fcff80d6a3826b7a5699aa",
+      "ref": "docker.io/gocd/gocd-agent-wolfi:v26.2.0@sha256:cfd173a15f3fcf859a0dd8cb3092ea0d8efb1dd866fcff80d6a3826b7a5699aa",
+      "platforms": {
+        "amd64": "sha256:f760bf1866531198dba4920f99974d85c2f9294c67246d18aa0a8d7f6a9a8cff",
+        "arm64": "sha256:cd352a60ce0c3525d108af112e34418a548e3e5aa805856fa8326ea3c6725e3f"
+      }
+    },
+    {
+      "rendered": "docker.io/gocd/gocd-server:v26.2.0@sha256:a82aa7f1ab23305bb44a94dd87f4f8223900c63029f16414b475e177d3c1f20e",
+      "ref": "docker.io/gocd/gocd-server:v26.2.0@sha256:a82aa7f1ab23305bb44a94dd87f4f8223900c63029f16414b475e177d3c1f20e",
+      "platforms": {
+        "amd64": "sha256:54eec31d0ad656661be422c957f77660d30f674f175a7047ecae30a8e290f06f",
+        "arm64": "sha256:003273d715036143084559b729f03e1067fd664f9ea6d7fce1e6c254b1ecbda1"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8153"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

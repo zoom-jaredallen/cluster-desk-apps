@@ -1,0 +1,170 @@
+{
+  "id": "wger",
+  "name": "wger",
+  "category": "productivity",
+  "tags": [
+    "fitness",
+    "health"
+  ],
+  "website": "https://wger.de/",
+  "description": "Plan workouts, log sets and track nutrition in a private training journal.",
+  "state": "awaiting-tests",
+  "task": "Record a synthetic workout, check separation between two accounts and restore the log.",
+  "chart": {
+    "repository": "https://wger-project.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/wger/wger/2.1.0",
+    "version": "2.1.0",
+    "appVersion": "2.7",
+    "published": "2026-10-24",
+    "archive": "https://github.com/wger-project/helm-charts/releases/download/wger-2.1.0/wger-2.1.0.tgz",
+    "archiveDigest": "sha256:f23ec87023109ec6b836bf39f9288caf70168101c3369c905128c157fb66dbfd"
+  },
+  "values": {
+    "powersync": {
+      "image": {
+        "tag": "1.31.1@sha256:c08305a4f413291589de54b1b0ab08dcf41cac8eeb6bb07c81713271f65db62d"
+      }
+    },
+    "app": {
+      "jwt": {
+        "keygenImage": "docker.io/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f"
+      },
+      "global": {
+        "initImage": "docker.io/busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028"
+      }
+    },
+    "postgres": {
+      "image": {
+        "tag": "15.18@sha256:6eb0add3b77c081df18aa518ce43df58fdcc40f2e6d868a6fd08038dc7acd425"
+      }
+    },
+    "redis": {
+      "image": {
+        "tag": "8.10.2@sha256:97ec88159e6d7cfb5ddef9015386087d58a912de80112f06ebdfa78fa5989901"
+      }
+    },
+    "anubis": {
+      "image": {
+        "tag": "v1.28.1@sha256:1744c03a918160a28b0d2e8c1656de6585f4071b30b4c3b0d51d02282c9b7c25"
+      }
+    },
+    "nginx": {
+      "image": "nginx:stable@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442"
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+      "ref": "docker.io/alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f",
+      "platforms": {
+        "amd64": "sha256:9db2934886712d877c932e07249c75a59e6ca27adfbccc05261987a17bef2d63",
+        "arm64": "sha256:e233f2058b0628266762f745a2c17e623b418e0090f47d223909d1f9a7d4367e"
+      }
+    },
+    {
+      "rendered": "docker.io/busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+      "ref": "docker.io/busybox:1.37@sha256:5b0da975d434fb4475a57a353c505122dffbe8b066b7414a3a4391e20bc41028",
+      "platforms": {
+        "amd64": "sha256:aa0fa572d0630601cc88d8f42cd617c4703cef2448bef4a1dbfdcd7c64c39e8a",
+        "arm64": "sha256:049bef498eca568213ceea298e0548f7c0fdf95aa5fd4e5e69688b8fc4b723a4"
+      }
+    },
+    {
+      "rendered": "docker.io/journeyapps/powersync-service:1.31.1@sha256:c08305a4f413291589de54b1b0ab08dcf41cac8eeb6bb07c81713271f65db62d",
+      "ref": "docker.io/journeyapps/powersync-service:1.31.1@sha256:c08305a4f413291589de54b1b0ab08dcf41cac8eeb6bb07c81713271f65db62d",
+      "platforms": {
+        "arm64": "sha256:978df3a7aedebebb5df9704a805fb2014ecce49b184dd7521b42ff1eaf1e898e",
+        "amd64": "sha256:e7de2030efd6db88f2652cfd3c6fdd72559100a8172637cacbd537cfbe94d19f"
+      }
+    },
+    {
+      "rendered": "docker.io/postgres:15.18@sha256:6eb0add3b77c081df18aa518ce43df58fdcc40f2e6d868a6fd08038dc7acd425",
+      "ref": "docker.io/postgres:15.18@sha256:6eb0add3b77c081df18aa518ce43df58fdcc40f2e6d868a6fd08038dc7acd425",
+      "platforms": {
+        "amd64": "sha256:2c64f6d1be50ea37f722d27b936abc6557e5fb95c995514bd9c43490ef8160ef",
+        "arm64": "sha256:5708c35fea4837dd0be5d078f3fae751062edf80bc3b5d76a57f11dcfaf86bdb"
+      }
+    },
+    {
+      "rendered": "docker.io/redis:8.10.2@sha256:97ec88159e6d7cfb5ddef9015386087d58a912de80112f06ebdfa78fa5989901",
+      "ref": "docker.io/redis:8.10.2@sha256:97ec88159e6d7cfb5ddef9015386087d58a912de80112f06ebdfa78fa5989901",
+      "platforms": {
+        "amd64": "sha256:13ad9044b4b2fd2abe4c5aad8c384b0504a71006fa33f023fc68998453a2eeca",
+        "arm64": "sha256:701d27eed8cbd5042c98ec4035146ed036c2390a31ddd9f3f617b4a5e316e12d"
+      }
+    },
+    {
+      "rendered": "docker.io/wger/server:2.7",
+      "ref": "docker.io/wger/server:2.7@sha256:1c5789b93bfe5eed0b7287255782d9177027b255de2b22b59f511a693a48db04",
+      "platforms": {
+        "amd64": "sha256:112a5a87010d39124c8c31499745184c283f0e5bc56b672d2eda84c7131e8300",
+        "arm64": "sha256:59d0e574ab9497e00b065e1ceba8ed9bc532a0802ed2bd30859b6157897aae2c"
+      }
+    },
+    {
+      "rendered": "ghcr.io/techarohq/anubis:v1.28.1@sha256:1744c03a918160a28b0d2e8c1656de6585f4071b30b4c3b0d51d02282c9b7c25",
+      "ref": "ghcr.io/techarohq/anubis:v1.28.1@sha256:1744c03a918160a28b0d2e8c1656de6585f4071b30b4c3b0d51d02282c9b7c25",
+      "platforms": {
+        "amd64": "sha256:c72e3f9179a298e63a047abb8290892fc083df07353906ea680c589da945a9fa",
+        "arm64": "sha256:4cbdb1450148ce0e9082781e38e9262e6f169ae198df622a92c781bc28f67e0b"
+      }
+    },
+    {
+      "rendered": "nginx:stable@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442",
+      "ref": "nginx:stable@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442",
+      "platforms": {
+        "amd64": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+        "arm64": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "CronJob",
+      "Deployment",
+      "Job",
+      "PersistentVolumeClaim",
+      "Role",
+      "RoleBinding",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 9,
+    "externalServices": 0,
+    "externalInputs": [
+      "ConfigMap/wger-anubis-configmap",
+      "ConfigMap/wger-nginx-configmap",
+      "ConfigMap/wger-pg-init",
+      "ConfigMap/wger-powersync-configmap",
+      "PersistentVolumeClaim/wger-celery-beat",
+      "PersistentVolumeClaim/wger-media",
+      "PersistentVolumeClaim/wger-static",
+      "Secret/wger-anubis",
+      "Secret/wger-django",
+      "Secret/wger-jwt",
+      "Secret/wger-postgres",
+      "Secret/wger-powersync",
+      "ServiceAccount/default",
+      "ServiceAccount/wger-keygen"
+    ],
+    "createdClaims": 5,
+    "createdSecrets": 5,
+    "servicePorts": [
+      "TCP/3000",
+      "TCP/5432",
+      "TCP/6379",
+      "TCP/80",
+      "TCP/8000",
+      "TCP/8080",
+      "TCP/9090"
+    ],
+    "activeSchedules": 1,
+    "hostAccess": 0,
+    "unverifiedAccounts": 11,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

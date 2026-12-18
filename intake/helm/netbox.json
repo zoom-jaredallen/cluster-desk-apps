@@ -1,0 +1,116 @@
+{
+  "id": "netbox",
+  "name": "NetBox",
+  "category": "networking",
+  "tags": [
+    "ipam",
+    "inventory"
+  ],
+  "website": "https://netboxlabs.com/products/netbox/",
+  "description": "Keep an inventory of network devices, cables, IP addresses and racks.",
+  "state": "awaiting-tests",
+  "task": "Reserve a test address, attach it to a device and confirm a viewer cannot edit the assignment.",
+  "chart": {
+    "repository": "https://charts.netbox.oss.netboxlabs.com",
+    "evidence": "https://artifacthub.io/packages/helm/netbox/netbox/8.5.0",
+    "version": "8.5.0",
+    "appVersion": "v4.7.7",
+    "published": "2026-12-18",
+    "archive": "https://github.com/netbox-community/netbox-chart/releases/download/netbox-8.5.0/netbox-8.5.0.tgz",
+    "archiveDigest": "sha256:9bbd9475201e94bc0fd16eeb8e7f21a1de0d7d0bc14eb2ea82ea7ee7339375b8"
+  },
+  "values": {
+    "postgresql": {
+      "enabled": false
+    },
+    "valkey": {
+      "enabled": false
+    },
+    "externalDatabase": {
+      "host": "postgresql",
+      "existingSecretName": "netbox-database"
+    },
+    "tasksDatabase": {
+      "host": "valkey",
+      "existingSecretName": "netbox-cache"
+    },
+    "cachingDatabase": {
+      "host": "valkey",
+      "existingSecretName": "netbox-cache"
+    },
+    "existingSecret": "netbox-keys",
+    "superuser": {
+      "existingSecret": "netbox-admin"
+    },
+    "init": {
+      "image": {
+        "tag": "1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5"
+      }
+    },
+    "worker": {
+      "waitForBackend": {
+        "image": {
+          "tag": "v1.36.2@sha256:06c7a7a9772737494ae1e0c3af90f1b5385630c147e47c1c7cea92f4bed55fbe"
+        }
+      }
+    },
+    "image": {
+      "tag": "v4.7.7@sha256:7d19f1abc91d3819b110b387a6610614274d90bfa106ef33c9f30ec46e52bb43"
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5",
+      "ref": "docker.io/busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5",
+      "platforms": {
+        "amd64": "sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339",
+        "arm64": "sha256:5516c7597abcdb5e2e266dc8a8a7347621cd98a74be46e9006b9f3626f8cf83b"
+      }
+    },
+    {
+      "rendered": "docker.io/rancher/kubectl:v1.36.2@sha256:06c7a7a9772737494ae1e0c3af90f1b5385630c147e47c1c7cea92f4bed55fbe",
+      "ref": "docker.io/rancher/kubectl:v1.36.2@sha256:06c7a7a9772737494ae1e0c3af90f1b5385630c147e47c1c7cea92f4bed55fbe",
+      "platforms": {
+        "amd64": "sha256:4cec4ed6f94a448b9461f5e7e7b7fec44ca1807b23b7f36b216dd6c5487893b1",
+        "arm64": "sha256:e252c9ff5e138dc31ea630c336cb70d6dbff862a72c13667a89431549f5622e7"
+      }
+    },
+    {
+      "rendered": "ghcr.io/netbox-community/netbox:v4.7.7@sha256:7d19f1abc91d3819b110b387a6610614274d90bfa106ef33c9f30ec46e52bb43",
+      "ref": "ghcr.io/netbox-community/netbox:v4.7.7@sha256:7d19f1abc91d3819b110b387a6610614274d90bfa106ef33c9f30ec46e52bb43",
+      "platforms": {
+        "amd64": "sha256:88c563715b484c3f7752746fde5ba25b8ba84dfd0e4a8f5d196a127573d1bb40",
+        "arm64": "sha256:578cd98f588dd6f4f92dc107c02131b351d14ff012e317ca153a38802f5c1a93"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/netbox-admin",
+      "Secret/netbox-cache",
+      "Secret/netbox-database",
+      "Secret/netbox-keys"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "id": "beaverdeck",
+  "name": "BeaverDeck",
+  "category": "developer",
+  "tags": [
+    "kubernetes",
+    "troubleshooting"
+  ],
+  "website": "https://beaverdeck.io/",
+  "description": "Explore Kubernetes workloads and investigate resource usage and application issues.",
+  "state": "awaiting-tests",
+  "task": "Inspect a test deployment and deny access to unrelated namespaces and secret data.",
+  "chart": {
+    "repository": "oci://ghcr.io/arequs/charts/beaverdeck",
+    "evidence": "https://artifacthub.io/packages/helm/beaverdeck/beaverdeck/2.2.12",
+    "version": "2.2.12",
+    "appVersion": "1.6.5",
+    "published": "2026-11-17",
+    "archive": "oci://ghcr.io/arequs/charts/beaverdeck:2.2.12",
+    "archiveDigest": "sha256:2ca8bb027b9301054f83ba79ea48d35717e25cd0eaaceeefd71ccf48792f47be",
+    "manifestDigest": "sha256:e89ba4dd115e2191053744d788dadc0b548feacfd9aa4af0941aedf12a35038f"
+  },
+  "values": {
+    "image": {
+      "tag": "1.6.5@sha256:dab55dadd78b0ae94bb220c7ae81e6e73e72a0070da70a6f1c260baedd148131"
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/arequs/beaverdeck:1.6.5@sha256:dab55dadd78b0ae94bb220c7ae81e6e73e72a0070da70a6f1c260baedd148131",
+      "ref": "docker.io/arequs/beaverdeck:1.6.5@sha256:dab55dadd78b0ae94bb220c7ae81e6e73e72a0070da70a6f1c260baedd148131",
+      "platforms": {
+        "amd64": "sha256:35d07bfe78626dcff9c18f2a304df496953afbfb290f2c3f4c5b1ecb929c00ee",
+        "arm64": "sha256:2260ffd7a9093dbf745ae2c3cab4df368478434c33c0e1c93640ccf6531bfdf0"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}
