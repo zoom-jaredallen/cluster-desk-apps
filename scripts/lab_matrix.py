@@ -122,6 +122,22 @@ def validate(data, rows, receipt):
     return results
 
 
+def follow_up(rows, results):
+    """Group exceptions by outcome and target without turning a dry run into a failure."""
+    groups = {}
+    for row in rows:
+        labels = results[row["id"]]
+        for label in dict.fromkeys(labels):
+            if label in ("Helm", "Dry run", "Pending"):
+                continue
+            affected = tuple(LABELS[key] for key, outcome in zip(TARGETS, labels) if outcome == label)
+            groups.setdefault((label, affected), []).append(row["title"])
+    return [
+        f"- **{label}** ({'all targets' if len(affected) == len(TARGETS) else ', '.join(affected)}) — {', '.join(names)}"
+        for (label, affected), names in sorted(groups.items())
+    ]
+
+
 def markdown(data, rows, receipt):
     results = validate(data, rows, receipt)
     counters = [Counter(col) for col in zip(*results.values())]
@@ -149,6 +165,11 @@ def markdown(data, rows, receipt):
         "Pi5 used microSD for application storage and the container image store. "
         "The [Jellyfin SSD comparison](METHOD.md#jellyfin-on-pi5) is separate. "
         "Renovate required a cached image to meet its job deadline on Pi5.",
+        "", "## Compatibility follow-up", "",
+        "The [issue log](COMPATIBILITY.md) tracks proposed fixes, workarounds and retest criteria. "
+        "These exceptions reflect the latest recorded attempt on each target.",
+        "",
+        *(follow_up(rows, results) or ["No exceptions recorded."]),
         "", "## Reading the table", "",
         "- **Helm** means the native controller installed the chart, the app check passed twice on "
         "different pods and cleanup completed. Renovate ran two local dry runs with scheduling suspended.",

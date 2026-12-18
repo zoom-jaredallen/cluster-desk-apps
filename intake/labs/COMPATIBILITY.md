@@ -1,0 +1,53 @@
+# Marketplace compatibility issues
+
+Updated 18 December 2026 UTC against the [100-app lab run](https://github.com/zoom-jaredallen/cluster-desk-apps/tree/86eef67/intake/labs). Start with **Jellyfin on Pi5** and **immutable image selection**. The first affects an existing Preview app. The second could unblock several charts without maintaining forks.
+
+The [current exceptions](README.md#compatibility-follow-up) come from the latest recorded runs. This log also retains earlier failures, workarounds and proposed improvements. A workaround stays open until the ordinary deployment path passes. A closed issue clears only the check described here. [Qualification](../../QUALIFICATION.md) remains separate.
+
+## Open blockers
+
+Numbers identify issues permanently. Scope each hold to the affected chart, configuration and target. The [matrix](README.md#application-results) lists chart versions and results by architecture.
+
+| ID | Affected deployment and evidence | Proposed improvement | Close when |
+| --- | --- | --- | --- |
+| C01 | [Jellyfin 3.7.0 on Pi5](METHOD.md#jellyfin-on-pi5) exited with code 133 during migration on both microSD and NVMe. After restart on microSD, health returned 200 while public info returned 503. Both Kubelab architectures passed. | Check public info before offering Open. Compare runtime, migration logs and security events with Kubelab ARM64. The cause is unknown. Keep AppArmor enabled. | Fresh Pi5 installs complete migration on each advertised storage class. Public info returns the expected server identity before and after restart. |
+| C02 | [Memos and Meilisearch](METHOD.md#scope) needed changes after rendering on all targets. [CHouse UI, Karakeep and wger](../native/QUEUE.md#image-pinning) have a related label problem. A digest in the tag produces an invalid label. | Prefer upstream values that separate image digest from version metadata. Request upstream support where missing. Include dependency images. | Each chart renders valid labels and pinned images through values alone. Verify each affected chart through native Helm on both architectures. |
+| C03 | [CockroachDB and OpenSearch](../native/QUEUE.md#image-pinning) reject digest-bearing versions. Grafana Mimir rendered unexpected images. | Keep version checks enabled. Separate version comparison from image selection and inspect Mimir subchart overrides. | Two renders match the reviewed image inventory, including helpers and init containers, with both platform manifests verified. |
+| C04 | [pgAdmin 4 on Kubelab](../next-ten/README.md#results-and-remaining-conditions) ignored placement values. Only the Pi5 run used native Helm without a workload patch. | Check upstream node selector and toleration support. Detect ignored placement before creating storage. | Both Kubelab targets schedule the unchanged chart on the intended architecture and reconnect after restart without manually patching workloads. |
+| C05 | [Rocketadmin 1.0.45](METHOD.md#preflight-group) placed initialDelaySeconds under httpGet. Both API servers rejected the workload. | Use an upstream chart with the delay on the probe itself. | Strict server dry runs accept the workload on both clusters and the actual readiness check works. |
+| C06 | [Authelia](../../review/authelia.json) and [Immich](../../review/immich.json) stopped at offline schema validation. | Prefer self-contained upstream schemas. Keep remote retrieval and validation bypasses disabled. | The two archives each validate and render offline with valid inputs and reject an intentionally invalid input. |
+| C07 | [Graylog and Zammad on Pi5](METHOD.md#preflight-group) need MongoDBCommunity and Elasticsearch APIs respectively. Ordinary workload dry runs missed those resources. | Check all required API kinds during planning. Offer a chart-supported external service when available. Avoid silently installing operators. | A missing API yields an actionable explanation before installation. With prerequisites present, the full resource set validates and the application connects. |
+| C08 | [InfluxDB 3 Core on Kubelab](../native/README.md#influxdb-recovery-boundary) returned 401 after restoring under a different name and reverting to chart 0.1.1. | Preserve node identity and data paths across recovery. Keep renamed rollback unavailable until verified. | A restored copy survives the supported rollback and return on each architecture. The original authorized token reads the expected records. |
+
+## Workarounds to retest
+
+These cases passed a narrower test. The [rerun notes](METHOD.md#rerun-notes) document the conditions.
+
+| ID | Observation | Improvement and acceptance check |
+| --- | --- | --- |
+| C09 | Pi5 Grafana migrations and Meilisearch replacement struggled under concurrent I/O. Both passed serially. Open WebUI took nearly 12 minutes to pull. | Record image download, extraction, claim binding and migration times separately. Compare serial and concurrent runs with fresh claims on microSD and Longhorn. Record the image store device independently. Only recommend a storage default after repeated cold starts. |
+| C10 | Pi5 Renovate missed its five-minute deadline with an empty cache. Two cached runs passed. | Test a reviewed pre-pull or a bounded startup allowance. Require a cold and a warm dry run with no repository changes. Keep scheduling disabled. |
+| C11 | Pi5 Gitea needed a full stop before restart. [Earlier Kubelab trials](../next-ten/README.md#results-and-remaining-conditions) encountered a queue lock during rolling replacement. | Prefer an upstream single-writer strategy and explain downtime. Verify private clone and commit identity after replacement on all three targets without manual scaling. |
+| C12 | The disposable PostgreSQL service for pgAdmin failed during Pi5 initialization. Audit logs recorded denied signals. A memory-backed database started directly passed. | Repeat with the intended persistent database and existing security policy. Require normal initialization, credential checks and data recovery after restart before claiming database durability. |
+| C13 | Pi5 Mercure needed more time for both subscriptions to connect. | Wait for a connection acknowledgement from both test clients before publishing. Repeat before and after restart and verify only the authorized subscriber receives the event. |
+| C14 | [Tempo on Kubelab AMD64](../native/README.md#results-and-limits) initially failed to mount default storage. Explicit local storage worked. | Check storage topology against node placement before installation. Verify a new claim mounts on each advertised target and retained traces survive replacement. |
+
+## Improvements to test next
+
+These are gaps in coverage. They do not establish application defects.
+
+| ID | Scope | Proposed check |
+| --- | --- | --- |
+| C15 | Managed installation and access | Run each eligible signed package through Marketplace on both labs. Verify the proposed namespace, storage, Secrets, private route, Open after refresh and cleanup. Record sign-in or permission failures separately from application failures. |
+| C16 | [Application checks](METHOD.md#what-the-checks-exercised) | Extend health checks with synthetic tasks. Convert a PDF, exercise a Seerr request, test authorized local media in Jellyfin and run a small supported model in Open WebUI. Record resource limits and retained state. |
+| C17 | NATS and Alertmanager | Test pinned reloaders, restricted subjects and an isolated receiver. Check JetStream persistence only if offered. Keep outbound notifications off. |
+| C18 | [Homarr](../../applications/homarr/README.md), [authentik](../../review/authentik.json), [Beszel](../../review/beszel.json), [Netdata](../../review/netdata.json), [SeaweedFS](../../review/seaweedfs.json) and [Zigbee2MQTT](../../review/zigbee2mqtt.json) | Follow the linked reviews for service accounts, host access, recovery and device requirements. Demonstrate each task with the least necessary permissions. Record unsupported configurations before offering installation. |
+| C19 | [Reproducible chart rendering](../native/README.md#how-to-interpret-the-evidence) | Compare two clean renders and an upgrade render. Explain differences, bind existing Secrets where supported and verify helper images for each server version. Fail review on unexpected identity, access or credential changes. |
+
+Use the [native queue](../native/QUEUE.md) for remaining per-chart prerequisites. Plex stays pending by owner request. Account claim and playback are excluded.
+
+## Maintaining the log
+
+After each run, refresh the [matrix](METHOD.md#evidence-boundaries), reconcile its exceptions here and record retries even when the final attempt passed. For a new issue, use the next unused ID and include the date, app and chart, target, storage if relevant, observed symptom, proposed change and passing check. Link sanitized evidence. Keep suspected causes distinct from observations.
+
+When a check passes, move its entry to a dated **Resolved** section with the version, targets and evidence link. Split partially fixed groups so unresolved configurations stay visible. Reopen the same ID if the issue returns. Keep credentials, internal endpoints and raw logs out of this repository.

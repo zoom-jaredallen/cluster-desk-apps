@@ -12,6 +12,18 @@ Pi5 ran K3s 1.37.3. Kubelab ran K3s 1.36.3. The [observations](results.json) inc
 
 Pi5 used microSD for application storage and the container image store. The [Jellyfin SSD comparison](METHOD.md#jellyfin-on-pi5) is separate. Renovate required a cached image to meet its job deadline on Pi5.
 
+## Compatibility follow-up
+
+The [issue log](COMPATIBILITY.md) tracks proposed fixes, workarounds and retest criteria. These exceptions reflect the latest recorded attempt on each target.
+
+- **Dry run · Missing API** (Pi5 ARM64) — Graylog, Zammad
+- **Dry run · Mutable tag** (all targets) — CHouse UI, CockroachDB, Grafana Mimir, Karakeep, OpenSearch, wger
+- **Fixture** (Kubelab ARM64, Kubelab AMD64) — pgAdmin 4
+- **Fixture** (all targets) — Meilisearch, Memos
+- **Held (install task)** (Pi5 ARM64) — Jellyfin
+- **Rejected** (all targets) — Rocketadmin
+- **Schema** (all targets) — Authelia, Immich
+
 ## Reading the table
 
 - **Helm** means the native controller installed the chart, the app check passed twice on different pods and cleanup completed. Renovate ran two local dry runs with scheduling suspended.

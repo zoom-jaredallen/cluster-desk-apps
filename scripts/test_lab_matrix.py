@@ -3,7 +3,7 @@
 import unittest
 from copy import deepcopy
 
-from lab_matrix import RECEIPT, REPORT, RESULTS, inventory, markdown, read, validate
+from lab_matrix import RECEIPT, REPORT, RESULTS, follow_up, inventory, markdown, read, validate
 
 
 class MatrixTests(unittest.TestCase):
@@ -28,6 +28,19 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(results["rocketadmin"], ["Rejected"] * 3)
         self.assertEqual(results["memos"][1:], ["Fixture", "Fixture"])
         self.assertEqual(results["headlamp"], ["Helm"] * 3)
+
+    def test_follow_up_by_target(self):
+        results = validate(self.data, self.rows, self.receipt)
+        items = follow_up(self.rows, results)
+        self.assertIn("- **Held (install task)** (Pi5 ARM64) — Jellyfin", items)
+        self.assertIn("- **Fixture** (Kubelab ARM64, Kubelab AMD64) — pgAdmin 4", items)
+        self.assertIn("- **Dry run · Missing API** (Pi5 ARM64) — Graylog, Zammad", items)
+        self.assertEqual(sum("Memos" in item for item in items), 1)
+        self.assertFalse(any("Plex" in item for item in items))
+
+    def test_follow_up_clears_on_retest(self):
+        rows = [{"id": "demo", "title": "Demo"}]
+        self.assertEqual(follow_up(rows, {"demo": ["Helm", "Dry run", "Dry run"]}), [])
 
     def test_missing_target(self):
         del self.apps["headlamp"]["runs"]["pi5"]
