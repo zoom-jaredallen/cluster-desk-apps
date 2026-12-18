@@ -1,0 +1,185 @@
+{
+  "id": "loki",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:b34c3e7d9f38131696ff8fc27fc0094cbadfb3f74082fbba3412a747ed60d76b",
+  "previousChart": {
+    "version": "22.3.0",
+    "archive": "https://github.com/grafana-community/helm-charts/releases/download/loki-22.3.0/loki-22.3.0.tgz",
+    "archiveDigest": "sha256:2d4b5494f3db2b93b3b08620f48656cbe834b3435a41e4ab5ea0004bec9aefa5"
+  },
+  "values": {
+    "loki": {
+      "commonConfig": {
+        "replication_factor": 1
+      },
+      "storage": {
+        "type": "filesystem"
+      },
+      "schemaConfig": {
+        "configs": [
+          {
+            "from": "2024-01-01",
+            "store": "tsdb",
+            "object_store": "filesystem",
+            "schema": "v13",
+            "index": {
+              "prefix": "index_",
+              "period": "24h"
+            }
+          }
+        ]
+      },
+      "image": {
+        "tag": "3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+      }
+    },
+    "singleBinary": {
+      "replicas": 1,
+      "automountServiceAccountToken": false,
+      "persistence": {
+        "size": "2Gi",
+        "storageClass": "local-path"
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    },
+    "chunksCache": {
+      "enabled": false
+    },
+    "resultsCache": {
+      "enabled": false
+    },
+    "lokiCanary": {
+      "enabled": false
+    },
+    "test": {
+      "enabled": false
+    },
+    "write": {
+      "replicas": 0
+    },
+    "read": {
+      "replicas": 0
+    },
+    "backend": {
+      "replicas": 0
+    },
+    "gateway": {
+      "enabled": false
+    },
+    "sidecar": {
+      "rules": {
+        "enabled": false
+      }
+    },
+    "defaults": {
+      "automountServiceAccountToken": false
+    },
+    "serviceAccount": {
+      "create": true,
+      "automountServiceAccountToken": false
+    },
+    "rbac": {
+      "namespaced": true
+    }
+  },
+  "portableRenderDigest": "sha256:f677427ad5cdf65c24bd00ec1c680727cd99cc0c88114adca7d14e0e22dc4631",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:09:12+00:00",
+      "initialValuesDigest": "sha256:489e0402f450b986796fc1e7dccf40b21b41b4ddc2af3c38e6c01f63f26e9503",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:11:58+00:00",
+          "podDigest": "sha256:54db8237a1fe1c90f970d91faff69d6a283d86ac16c4f82263d0c01714f24844",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        },
+        "restart": {
+          "at": "2026-12-18T09:12:42+00:00",
+          "podDigest": "sha256:eb92369634e28c2667292813e80623f8e768f7e67a0fe9f8642b63976e327b0a",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        },
+        "change": {
+          "at": "2026-12-18T09:13:42+00:00",
+          "podDigest": "sha256:7c5babda41e415e93cf1930ad9f0af5d74c7157ecb39e9dbd4c1b726c3d2d4af",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        },
+        "revert": {
+          "at": "2026-12-18T09:14:34+00:00",
+          "podDigest": "sha256:2e7c182c7dde484d1c9e6b89b7aee7f32340abddff2a242e237a4918766ea884",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        }
+      },
+      "restore": "2026-12-18T09:15:44+00:00",
+      "previous": {
+        "at": "2026-12-18T09:16:39+00:00",
+        "podDigest": "sha256:e68ead128a90bd4055baba20477a4855d0647070325a6c85f2919597fdf75d38",
+        "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+        "revision": 2,
+        "version": "22.3.0"
+      },
+      "current": {
+        "at": "2026-12-18T09:17:40+00:00",
+        "podDigest": "sha256:8d8c6bca3533f8b7af0ab33b3362522ffcf504d26bd59ff0eef6c26dd5758b9e",
+        "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+        "revision": 3,
+        "version": "22.4.0"
+      },
+      "audit": "2026-12-18T09:17:41+00:00",
+      "cleanup": "2026-12-18T09:18:19+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:09:12+00:00",
+      "initialValuesDigest": "sha256:5bc1222fcb8ab4b56b73af147edc7072f3afd1947a92b308859f2b0c1b8e3e87",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:11:58+00:00",
+          "podDigest": "sha256:9c7c1aa8ad57451fef7a7b808d066b93ebade8353b7845d41cc75510787cb286",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        },
+        "restart": {
+          "at": "2026-12-18T09:12:46+00:00",
+          "podDigest": "sha256:25ae3f1120a46f91ad41e0fb7d577ae222b6da9cf6e24b02ff0cabe77cd13905",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        },
+        "change": {
+          "at": "2026-12-18T09:13:43+00:00",
+          "podDigest": "sha256:e2d47933e53eb4c6016b72a51b6e58af46b3cf9a30480eea4e7c2d70cfacef78",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        },
+        "revert": {
+          "at": "2026-12-18T09:14:51+00:00",
+          "podDigest": "sha256:a53ab8591a26cb3b720f21301cc9afbe9f1e8e6734a99d63819b9fb8c51a61e1",
+          "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
+        }
+      },
+      "restore": "2026-12-18T09:16:08+00:00",
+      "previous": {
+        "at": "2026-12-18T09:17:08+00:00",
+        "podDigest": "sha256:0c4c1eca314f37ae7db542ac4329f6c87e4e5b247ee3f251147d6ba469ea40d7",
+        "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+        "revision": 2,
+        "version": "22.3.0"
+      },
+      "current": {
+        "at": "2026-12-18T09:18:16+00:00",
+        "podDigest": "sha256:395463ed0a5b2506c087c54de83ecd9536941f8439b6ca4aa0a37ee53c5e2bdc",
+        "observedImage": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+        "revision": 3,
+        "version": "22.4.0"
+      },
+      "audit": "2026-12-18T09:18:19+00:00",
+      "cleanup": "2026-12-18T09:19:04+00:00"
+    }
+  }
+}

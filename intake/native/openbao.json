@@ -1,0 +1,155 @@
+{
+  "id": "openbao",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:da380cc383d383867fb6576a9fa68d280b43d6b1a35deea36086dae26dbe1fc4",
+  "previousChart": {
+    "version": "0.30.8",
+    "archive": "https://github.com/openbao/openbao-helm/releases/download/openbao-0.30.8/openbao-0.30.8.tgz",
+    "archiveDigest": "sha256:a1a202d6300de36b3be9d924d52ba7dd24c6a1c7cd5b660b9bbda975f725f02b"
+  },
+  "values": {
+    "injector": {
+      "enabled": false
+    },
+    "server": {
+      "image": {
+        "tag": "2.7.4@sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+      },
+      "authDelegator": {
+        "enabled": false
+      },
+      "serviceAccount": {
+        "create": false,
+        "name": "private",
+        "serviceDiscovery": {
+          "enabled": false
+        }
+      },
+      "standalone": {
+        "enabled": true
+      },
+      "dataStorage": {
+        "enabled": false
+      },
+      "volumes": [
+        {
+          "name": "store",
+          "persistentVolumeClaim": {
+            "claimName": "store"
+          }
+        }
+      ],
+      "volumeMounts": [
+        {
+          "name": "store",
+          "mountPath": "/openbao/data"
+        }
+      ],
+      "readinessProbe": {
+        "path": "/v1/sys/health?standbyok=true&sealedcode=204&uninitcode=204"
+      },
+      "updateStrategyType": "RollingUpdate",
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:5d8b343260e71a0f2e8f41e2a71831807a93fbd9f0768017ff86da5445c30797",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:15:07+00:00",
+      "initialValuesDigest": "sha256:043b5a17b3a1af607e578914b0e72ec647704cfccf3b35910d0e0bbb4696a0a7",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:15:51+00:00",
+          "podDigest": "sha256:47b64f19a4a875533eb6e8a98c112dbc649832bec0c8e631f1e9aba11130af3c",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        },
+        "restart": {
+          "at": "2026-12-18T09:16:06+00:00",
+          "podDigest": "sha256:a559dc6cdc0d5062a6fbbe616babc20d81265dba45025abc6d43f53b325fb642",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        },
+        "change": {
+          "at": "2026-12-18T09:16:29+00:00",
+          "podDigest": "sha256:f1756a5d0aee539d87275c4c9985954a5038eee20ef58aa80eacdf3ad4790a0d",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        },
+        "revert": {
+          "at": "2026-12-18T09:16:52+00:00",
+          "podDigest": "sha256:ffe641636242471f6c578c71a3a6b8ee773bcfb14c94243dd8c07c446da65904",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        }
+      },
+      "restore": "2026-12-18T09:17:29+00:00",
+      "previous": {
+        "at": "2026-12-18T09:17:51+00:00",
+        "podDigest": "sha256:543bfd860f61495beee9605b101ba3f30f9424fbebec517ecf29497254b10755",
+        "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908",
+        "revision": 2,
+        "version": "0.30.8"
+      },
+      "current": {
+        "at": "2026-12-18T09:18:15+00:00",
+        "podDigest": "sha256:80eb3862167facd1f5edbb0e3fdc4922c1cd052aa0c39d7731e66b3c02e0ff9c",
+        "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908",
+        "revision": 3,
+        "version": "0.30.9"
+      },
+      "audit": "2026-12-18T09:18:17+00:00",
+      "cleanup": "2026-12-18T09:19:05+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:15:07+00:00",
+      "initialValuesDigest": "sha256:80c133f3d6f3c9c0401e09bd5403fc24eed761182a6c25730390f93d097fb029",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:16:11+00:00",
+          "podDigest": "sha256:459217438ab4fef98ac2fb755caf3421160e4321d3ea27407fbedf2ed018e666",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        },
+        "restart": {
+          "at": "2026-12-18T09:16:32+00:00",
+          "podDigest": "sha256:f080e5953793cb565f785eeaabe13961bdbd6a28a379751d5b6fa46780ef3c0d",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        },
+        "change": {
+          "at": "2026-12-18T09:17:00+00:00",
+          "podDigest": "sha256:1df1a84e5425283696b5aafa293523a0231af7a5e4886ddda06f3de97a915e87",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        },
+        "revert": {
+          "at": "2026-12-18T09:17:23+00:00",
+          "podDigest": "sha256:4374de2111d475586c86cd9d707c381be308fdfbcbc95913d66d217b948abad5",
+          "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908"
+        }
+      },
+      "restore": "2026-12-18T09:18:09+00:00",
+      "previous": {
+        "at": "2026-12-18T09:18:43+00:00",
+        "podDigest": "sha256:d340c859ee8c534df717b079ba64be2ec93f89f197c8c8605db81f27325bfa76",
+        "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908",
+        "revision": 2,
+        "version": "0.30.8"
+      },
+      "current": {
+        "at": "2026-12-18T09:19:11+00:00",
+        "podDigest": "sha256:0f958f68cc889ce35df3a474e5c70d38192d0893c14d677e7b098740c7348387",
+        "observedImage": "sha256:6e7c059d654591ae0bc342e9d86d7f8e8c63ecc3353d1b7ea9087da302969908",
+        "revision": 3,
+        "version": "0.30.9"
+      },
+      "audit": "2026-12-18T09:19:12+00:00",
+      "cleanup": "2026-12-18T09:19:45+00:00"
+    }
+  }
+}

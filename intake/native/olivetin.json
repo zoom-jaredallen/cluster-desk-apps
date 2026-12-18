@@ -1,0 +1,140 @@
+{
+  "id": "olivetin",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:0751d32524034e533147248adc5e47060b1bd7056130a4d04b79b2c8f47d7a2c",
+  "previousChart": {
+    "archive": "https://github.com/OliveTin/OliveTin-HelmChart/releases/download/olivetin-3.1.0/olivetin-3.1.0.tgz",
+    "version": "3.1.0",
+    "archiveDigest": "sha256:fb28a846cb57045b5fa6d76d70e2065509eb3807b133abfa08368114c5d7e4f9"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": false,
+      "name": "private"
+    },
+    "image": {
+      "tag": "3000.19.0@sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+    },
+    "olivetin": {
+      "config": {
+        "rawYaml": {
+          "actions": [
+            {
+              "title": "Echo",
+              "id": "echo",
+              "shell": "echo fixed-test",
+              "arguments": [
+                {
+                  "name": "value",
+                  "type": "ascii_identifier",
+                  "default": "safe"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:cc643d4a7acba804d0804e7f732e8fc80912aa0f08d8b85fb94d12b761c01f2f",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:01:53+00:00",
+      "initialValuesDigest": "sha256:74b69ce984f6075e0881856d38615e2d439c261801218a5aebd4b676bd7b805e",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:40+00:00",
+          "podDigest": "sha256:a2227c6dad555b5621c2c249fa2d66b808f769e136b34c7dfc8075b6efa912ad",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        },
+        "restart": {
+          "at": "2026-12-18T09:05:22+00:00",
+          "podDigest": "sha256:744da3f67efa1f060064c393cb5196fd6005e9d4fa83f412f6a43685b6712a5b",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        },
+        "change": {
+          "at": "2026-12-18T09:05:31+00:00",
+          "podDigest": "sha256:7a0ce42fcd28acd244b81fd379ccd0b1012ea94bf7a2101b5dbecab0bcbc200d",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        },
+        "revert": {
+          "at": "2026-12-18T09:05:41+00:00",
+          "podDigest": "sha256:4d2c4ec0c4cba1e55b1e86c3293d51169c3aeead8d8478a95ee2df488773402a",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        }
+      },
+      "restore": "2026-12-18T09:07:01+00:00",
+      "previous": {
+        "at": "2026-12-18T09:07:44+00:00",
+        "podDigest": "sha256:6be6cc7573c97e91cee37c10632f464bea01b23bac84496c217533d6ecab6eb7",
+        "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e",
+        "revision": 2,
+        "version": "3.1.0"
+      },
+      "current": {
+        "at": "2026-12-18T09:07:52+00:00",
+        "podDigest": "sha256:caf1f27d954f0e0daad1162015413ba5ee8774373f9d6cd75a4fba111eeeb8bf",
+        "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e",
+        "revision": 3,
+        "version": "4.0.0"
+      },
+      "audit": "2026-12-18T09:08:54+00:00",
+      "cleanup": "2026-12-18T09:10:04+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:01:53+00:00",
+      "initialValuesDigest": "sha256:db21ba96694e0670bfe27e4b9e26d63a2dcd740fea85390aa29bfd7b043c10e6",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:40+00:00",
+          "podDigest": "sha256:714ee2b039cb346eab81e7726aa646338214858351643082274ab3c00f722817",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        },
+        "restart": {
+          "at": "2026-12-18T09:05:14+00:00",
+          "podDigest": "sha256:3452d405fa76ae06a6d32d52e1929a58f056ec30c5656533a41fb028d8c983ba",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        },
+        "change": {
+          "at": "2026-12-18T09:05:23+00:00",
+          "podDigest": "sha256:7003ced33233f8859cf706b8b7722bb021a3f381298d6ae280f65fdd38433a7c",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        },
+        "revert": {
+          "at": "2026-12-18T09:05:33+00:00",
+          "podDigest": "sha256:6211593bc2d239e9761705275a79ca7162cb70d3aa22fb6516d0cff5c6a899df",
+          "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
+        }
+      },
+      "restore": "2026-12-18T09:06:59+00:00",
+      "previous": {
+        "at": "2026-12-18T09:07:37+00:00",
+        "podDigest": "sha256:ae575d4b12c1b44fd016d11cecaa0cdd7744b0c5bde1e85e643e58d88a59dab8",
+        "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e",
+        "revision": 2,
+        "version": "3.1.0"
+      },
+      "current": {
+        "at": "2026-12-18T09:07:49+00:00",
+        "podDigest": "sha256:35d9ab3e893d7df649431347a31bc1032b07ae724370291459acd07e2a664c5a",
+        "observedImage": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e",
+        "revision": 3,
+        "version": "4.0.0"
+      },
+      "audit": "2026-12-18T09:08:54+00:00",
+      "cleanup": "2026-12-18T09:10:02+00:00"
+    }
+  }
+}

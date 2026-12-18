@@ -1,0 +1,127 @@
+{
+  "id": "victoria-traces-single",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:6262da8f19a6d5d7d68300d9e3a50fc1cead4ef8fea0f8c9ea7d8eba147e7a25",
+  "previousChart": {
+    "version": "0.1.12",
+    "archive": "https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-traces-single-0.1.12/victoria-traces-single-0.1.12.tgz",
+    "archiveDigest": "sha256:b6865649b0720a0e1d6826f60a3497d3707d82e45b68f11950681799929f9106"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": true,
+      "automountToken": false
+    },
+    "server": {
+      "image": {
+        "tag": "v0.13.0@sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+      },
+      "persistentVolume": {
+        "enabled": true,
+        "existingClaim": "store"
+      },
+      "retentionDiskSpaceUsage": "1GiB",
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:617944aaff6802acbf1a395c884471f87e5b65e521532680e1ceb4b47cb77e49",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:09:12+00:00",
+      "initialValuesDigest": "sha256:dc894f1ba6236afd0bbb9318da1a5fbecc1e606a135998af3fe5aa99b1fa2797",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:12:14+00:00",
+          "podDigest": "sha256:218d81096bea3db7f58c83ab0ebf1199fa8631229263b7c5532403bf29291039",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        },
+        "restart": {
+          "at": "2026-12-18T09:12:38+00:00",
+          "podDigest": "sha256:29d821604be2318dc91f9594aff61d55f1350169d51787c178ce17fa2ac4841d",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        },
+        "change": {
+          "at": "2026-12-18T09:13:08+00:00",
+          "podDigest": "sha256:0ff5f59006afb7d765e05f1886954a4aa61a9eef844a2422198ccd5fe94c7d01",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        },
+        "revert": {
+          "at": "2026-12-18T09:13:35+00:00",
+          "podDigest": "sha256:89a1de486fb42eaa13e74d4295f8a29e4686521a96e7966c0acb718329b2ea35",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        }
+      },
+      "restore": "2026-12-18T09:17:16+00:00",
+      "previous": {
+        "at": "2026-12-18T09:17:48+00:00",
+        "podDigest": "sha256:c0f8352d18953d43d119af6869a15ffd7010e3822f72ced7e7e279da514d7e00",
+        "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd",
+        "revision": 2,
+        "version": "0.1.12"
+      },
+      "current": {
+        "at": "2026-12-18T09:18:18+00:00",
+        "podDigest": "sha256:a23cf6556c7b1541877ef5d54e42e3626d2c5bdd78d8560fc4c55f95b13189eb",
+        "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd",
+        "revision": 3,
+        "version": "0.1.13"
+      },
+      "audit": "2026-12-18T09:18:20+00:00",
+      "cleanup": "2026-12-18T09:19:05+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:09:12+00:00",
+      "initialValuesDigest": "sha256:ffd0c8f88475db7fe5f778dc703734372aeecc096605f9d6608fa7fe61f4aeb0",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:12:34+00:00",
+          "podDigest": "sha256:fbe6d794946064282767fb84f8c0ec3fc1bbc2054a5ec58b75dced62c8ab1c70",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        },
+        "restart": {
+          "at": "2026-12-18T09:13:00+00:00",
+          "podDigest": "sha256:d4950cfa6d877a4a9cf4e69e4104f0bb845ed54119917ca6de4f69f8da1af52b",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        },
+        "change": {
+          "at": "2026-12-18T09:13:32+00:00",
+          "podDigest": "sha256:859865f0a818a6855fdfeb2a7e1a2512fa5014f259c413281fe3fd7f992c3bc9",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        },
+        "revert": {
+          "at": "2026-12-18T09:14:02+00:00",
+          "podDigest": "sha256:118792cc3e33fc0e4b50b04e3b2808bdd849482e4aec881cc410bde278c72ffb",
+          "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
+        }
+      },
+      "restore": "2026-12-18T09:17:17+00:00",
+      "previous": {
+        "at": "2026-12-18T09:17:54+00:00",
+        "podDigest": "sha256:afeb5a6342e7ce79a8717b584145cdc692e50e96ea1d3ee70cd873bc260cb4a3",
+        "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd",
+        "revision": 2,
+        "version": "0.1.12"
+      },
+      "current": {
+        "at": "2026-12-18T09:18:32+00:00",
+        "podDigest": "sha256:9be77a565bb81c56d00dc28f5c5c2c5aef0646f0cb20d242f22d2feb20194c6e",
+        "observedImage": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd",
+        "revision": 3,
+        "version": "0.1.13"
+      },
+      "audit": "2026-12-18T09:18:34+00:00",
+      "cleanup": "2026-12-18T09:19:49+00:00"
+    }
+  }
+}

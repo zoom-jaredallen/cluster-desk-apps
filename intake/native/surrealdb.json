@@ -1,0 +1,163 @@
+{
+  "id": "surrealdb",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:730110b9eddb2dd989862656fb75de6cda87a3933d66275a9a0367a558117706",
+  "previousChart": {
+    "version": "0.4.6",
+    "archive": "https://github.com/surrealdb/helm-charts/releases/download/surrealdb-0.4.6/surrealdb-0.4.6.tgz",
+    "archiveDigest": "sha256:fdc824c9da3341427c6d7b9b54cff0df8d6ebe2a7e157d7b1d8fc1ee96950ec7"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": false,
+      "name": "private"
+    },
+    "image": {
+      "tag": "v2.6.5@sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+    },
+    "surrealdb": {
+      "path": "rocksdb:/data/db"
+    },
+    "strategy": {
+      "type": "Recreate"
+    },
+    "podExtraEnv": [
+      {
+        "name": "SURREAL_USER",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "login",
+            "key": "username"
+          }
+        }
+      },
+      {
+        "name": "SURREAL_PASS",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "login",
+            "key": "password"
+          }
+        }
+      }
+    ],
+    "podSecurityContext": {
+      "fsGroup": 65532
+    },
+    "volumes": [
+      {
+        "name": "store",
+        "persistentVolumeClaim": {
+          "claimName": "store"
+        }
+      }
+    ],
+    "volumeMounts": [
+      {
+        "name": "store",
+        "mountPath": "/data"
+      }
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:1fc0da40d7b21880e7296a171c8ddc23e03eaae2fb8a85daddb81337b3997586",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:01:53+00:00",
+      "initialValuesDigest": "sha256:143caf9e0bc597a69bfcce9353ada46bd1db8df4c260d39ded62055cb96d98a3",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:39+00:00",
+          "podDigest": "sha256:d81d37ce55ea825c25c00662f7e129e03baa1811309c3a2d8b12be5fca59cb75",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        },
+        "restart": {
+          "at": "2026-12-18T09:05:01+00:00",
+          "podDigest": "sha256:caab0f903e63e6d56e8fb45a74f0369224da8c0a29a0b9a9ecf7216e0b5c6ea1",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        },
+        "change": {
+          "at": "2026-12-18T09:05:10+00:00",
+          "podDigest": "sha256:075fbeaf539f302239e6adc25b86f6126e6191f4ba2fd9bbc5850fc433d6f20b",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        },
+        "revert": {
+          "at": "2026-12-18T09:05:20+00:00",
+          "podDigest": "sha256:dbb4bba7ecc485d3f7db79fdd48348253b292bd44ae33f51296263273f382692",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        }
+      },
+      "restore": "2026-12-18T09:06:48+00:00",
+      "previous": {
+        "at": "2026-12-18T09:08:00+00:00",
+        "podDigest": "sha256:3b737f40eb26636dd69e8da364eb722e3fc45520424f1fd1d5e4b811a9473c10",
+        "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011",
+        "revision": 2,
+        "version": "0.4.6"
+      },
+      "current": {
+        "at": "2026-12-18T09:08:08+00:00",
+        "podDigest": "sha256:1ea6c6eea905d716384e12e78b91266adb3ac9e5baceebe4970a92f5fa7ba779",
+        "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011",
+        "revision": 3,
+        "version": "0.5.0"
+      },
+      "audit": "2026-12-18T09:08:53+00:00",
+      "cleanup": "2026-12-18T09:10:15+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:01:53+00:00",
+      "initialValuesDigest": "sha256:2e3bc9af8090ceae23444bc04e9cfb9d862bd92edfb9bdb80c50487db466852e",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:39+00:00",
+          "podDigest": "sha256:d99d1e88af6204c45871777e0c62e66c013a45e7e857cb23ee8790e84d096233",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        },
+        "restart": {
+          "at": "2026-12-18T09:04:45+00:00",
+          "podDigest": "sha256:550674577103e88ebfdbe4487cd5ef5c08154788e3695df937bcff68fb33195f",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        },
+        "change": {
+          "at": "2026-12-18T09:05:03+00:00",
+          "podDigest": "sha256:053b31348770f85d9f6097426ff0763112dd1c3a2f724fd82a1145bb8c275d8c",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        },
+        "revert": {
+          "at": "2026-12-18T09:05:13+00:00",
+          "podDigest": "sha256:0bee2be3dec43ea47f58bf4b11409c98ce83c847b8125c58ad226397994ebeb2",
+          "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011"
+        }
+      },
+      "restore": "2026-12-18T09:06:50+00:00",
+      "previous": {
+        "at": "2026-12-18T09:08:00+00:00",
+        "podDigest": "sha256:f3b7f4b6ec0a0d7a4a472df21f30a99b9f8071a3732cba6a29b7ec344e853f82",
+        "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011",
+        "revision": 2,
+        "version": "0.4.6"
+      },
+      "current": {
+        "at": "2026-12-18T09:08:15+00:00",
+        "podDigest": "sha256:c7ea8480a8e25680e643d311ec64a4f9ab7688394c0e48a495c5fae0ce20089a",
+        "observedImage": "sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011",
+        "revision": 3,
+        "version": "0.5.0"
+      },
+      "audit": "2026-12-18T09:08:54+00:00",
+      "cleanup": "2026-12-18T09:10:15+00:00"
+    }
+  }
+}

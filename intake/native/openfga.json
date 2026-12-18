@@ -1,0 +1,134 @@
+{
+  "id": "openfga",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:21b1e0006d3dfd8786147ad72ca8a21e6fcbee59908a1ed61d7204005157362f",
+  "previousChart": {
+    "version": "0.4.3",
+    "archive": "https://github.com/openfga/helm-charts/releases/download/openfga-0.4.3/openfga-0.4.3.tgz",
+    "archiveDigest": "sha256:8399df1a6d1b2df3f41bfc9d6938b50a39a3798fec892a8bb93278f05dd1906b"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": false,
+      "name": "private"
+    },
+    "image": {
+      "tag": "v1.23.1@sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+    },
+    "authn": {
+      "method": "preshared",
+      "preshared": {
+        "keysSecret": "login"
+      }
+    },
+    "datastore": {
+      "engine": "memory",
+      "applyMigrations": false,
+      "waitForMigrations": false
+    },
+    "playground": {
+      "enabled": false
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:f55f830ec2d006cf5815b2147e9b5aad4e8943cfb55bf7f5926c81f71159d9aa",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:15:12+00:00",
+      "initialValuesDigest": "sha256:e352b80c8531bd5e2f8e136b6bb4bc9c0cdde46d5eb8b1565b03d98c2bd311d2",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:16:54+00:00",
+          "podDigest": "sha256:5bff8eb0b083453ba38867e2a3617c2f01ba3f3a595b9d68b8f290f009ec6e44",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        },
+        "restart": {
+          "at": "2026-12-18T09:17:09+00:00",
+          "podDigest": "sha256:3559238f7a12b5d87715fc3f0e3dbfad73f1f9aee8e17b44cf8c810f8fc4d053",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        },
+        "change": {
+          "at": "2026-12-18T09:17:29+00:00",
+          "podDigest": "sha256:76f60e11d685cfe4eef891620594ad8c55b81b6baab82cf81ee8a425e51ee961",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        },
+        "revert": {
+          "at": "2026-12-18T09:17:49+00:00",
+          "podDigest": "sha256:ea0fc11bd5c3e367f1a18d0e3d63e1f0e59f76fd8a944d02305959b27c98c703",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        }
+      },
+      "restore": "2026-12-18T09:18:51+00:00",
+      "previous": {
+        "at": "2026-12-18T09:19:14+00:00",
+        "podDigest": "sha256:40665a52f430e29aa930a59e9199ba72c651a9e5f7609caa8fcd8ec848894a8a",
+        "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54",
+        "revision": 2,
+        "version": "0.4.3"
+      },
+      "current": {
+        "at": "2026-12-18T09:19:37+00:00",
+        "podDigest": "sha256:0aecc3ac4da62143ed50ec547cbf8aea027730b05c07cdedb637f7f36b861bdf",
+        "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54",
+        "revision": 3,
+        "version": "0.4.4"
+      },
+      "audit": "2026-12-18T09:19:38+00:00",
+      "cleanup": "2026-12-18T09:19:57+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:15:12+00:00",
+      "initialValuesDigest": "sha256:1be88b043ce2f531c749241bd4426c77a14bf3229d31377b703c592b29da77f1",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:16:46+00:00",
+          "podDigest": "sha256:b9ce719fa6ef2a3e526cb1ff66e8511a290485966018476d2b2a1cb870758988",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        },
+        "restart": {
+          "at": "2026-12-18T09:17:12+00:00",
+          "podDigest": "sha256:48b05da3e657edfd3581645c3565e3582d8dcd76ea914a80a4992cacc1b987ff",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        },
+        "change": {
+          "at": "2026-12-18T09:17:36+00:00",
+          "podDigest": "sha256:2f22f0fb58224b1d84c16f44eb8d1d46301129e61b5d0c137201b844761b6095",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        },
+        "revert": {
+          "at": "2026-12-18T09:18:01+00:00",
+          "podDigest": "sha256:4ec0b946b0e08a614bd6e63ffbd1438c4be9f2d5a02ca59e12b7e6cd28b24fa3",
+          "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
+        }
+      },
+      "restore": "2026-12-18T09:18:58+00:00",
+      "previous": {
+        "at": "2026-12-18T09:19:23+00:00",
+        "podDigest": "sha256:20af3d520247a58c2350b1ceabb9c6007cfee5b949460d860e8c97903b22708e",
+        "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54",
+        "revision": 2,
+        "version": "0.4.3"
+      },
+      "current": {
+        "at": "2026-12-18T09:19:48+00:00",
+        "podDigest": "sha256:f1d0b4ef8f16cbb06ac78c57bd7b3f3a49047af9e5723c65bcf89ef9871c5a13",
+        "observedImage": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54",
+        "revision": 3,
+        "version": "0.4.4"
+      },
+      "audit": "2026-12-18T09:19:49+00:00",
+      "cleanup": "2026-12-18T09:20:09+00:00"
+    }
+  }
+}

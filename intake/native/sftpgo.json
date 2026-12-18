@@ -1,0 +1,165 @@
+{
+  "id": "sftpgo",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:71bf2266188b71adc812b732b2a177291e7c9de82470babb6e031768163a8436",
+  "previousChart": {
+    "manifestDigest": "sha256:4bde21dbd935a627d06a4eca7cfae3f61d967ef9f4a0e600027aea1475c60a87",
+    "version": "0.48.0",
+    "archive": "oci://ghcr.io/sftpgo/helm-charts/sftpgo:0.48.0",
+    "archiveDigest": "sha256:53df44c18da5bf2f25c9eae7413f57dea50b897d67ad810e1447184f83bc1ca0"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": true,
+      "automountServiceAccountToken": false
+    },
+    "image": {
+      "tag": "v2.8.0@sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+    },
+    "envVars": [
+      {
+        "name": "SFTPGO_DATA_PROVIDER__CREATE_DEFAULT_ADMIN",
+        "value": "true"
+      },
+      {
+        "name": "SFTPGO_DEFAULT_ADMIN_USERNAME",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "login",
+            "key": "username"
+          }
+        }
+      },
+      {
+        "name": "SFTPGO_DEFAULT_ADMIN_PASSWORD",
+        "valueFrom": {
+          "secretKeyRef": {
+            "name": "login",
+            "key": "password"
+          }
+        }
+      }
+    ],
+    "deploymentStrategy": {
+      "type": "Recreate"
+    },
+    "podSecurityContext": {
+      "fsGroup": 1000
+    },
+    "volumes": [
+      {
+        "name": "store",
+        "persistentVolumeClaim": {
+          "claimName": "store"
+        }
+      }
+    ],
+    "volumeMounts": [
+      {
+        "name": "store",
+        "mountPath": "/var/lib/sftpgo"
+      }
+    ],
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:571b8d1e8de639a26944c0783f38b6807ba446d98c378dea809dec27d9de3129",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:01:51+00:00",
+      "initialValuesDigest": "sha256:9137efad9f91746b5d73461ff96d4c1da4316e9884b46135053d985a7946052e",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:36+00:00",
+          "podDigest": "sha256:992f9a3f8cb8198f33636a09e58ddbc9a39fc528d2c16d8e76f7733aada2b237",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        },
+        "restart": {
+          "at": "2026-12-18T09:03:54+00:00",
+          "podDigest": "sha256:93751da9962160b07c1fc4f3fba4100865a517b8d3143441a1189e8aee8922f1",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        },
+        "change": {
+          "at": "2026-12-18T09:04:04+00:00",
+          "podDigest": "sha256:0f385ede4bcc45eec0e35227a1445696695a610787c8f780d69a688303c49569",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        },
+        "revert": {
+          "at": "2026-12-18T09:04:14+00:00",
+          "podDigest": "sha256:197c95a256a6a57e2c23f7114c75494fe6d675c3fdfa62ed97d11879b477a6d4",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        }
+      },
+      "restore": "2026-12-18T09:06:23+00:00",
+      "previous": {
+        "at": "2026-12-18T09:07:20+00:00",
+        "podDigest": "sha256:2b8f1f5ab9387cc228d0910d4410a3a83261b931205b8a87bca8a67932291828",
+        "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
+        "revision": 2,
+        "version": "0.48.0"
+      },
+      "current": {
+        "at": "2026-12-18T09:07:29+00:00",
+        "podDigest": "sha256:cf3cfbb5d5edb0f24e67c03fcbc2080299957c6221e9d021df6e514abcf3dada",
+        "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
+        "revision": 3,
+        "version": "0.49.0"
+      },
+      "audit": "2026-12-18T09:08:53+00:00",
+      "cleanup": "2026-12-18T09:10:03+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:01:51+00:00",
+      "initialValuesDigest": "sha256:bc714a7ad488e4cbba466837f6a98d6c97df7e6c828a0f3fdd7c17fac927c224",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:37+00:00",
+          "podDigest": "sha256:e2bd099fddd02c87a68b715bd9d0f57d461c2f202be1c89fbbcf92907757d82c",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        },
+        "restart": {
+          "at": "2026-12-18T09:03:54+00:00",
+          "podDigest": "sha256:14ac650ec8494379b4ae279b106832d10c6c0175e71f1e3b49726ca0c1ba2ace",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        },
+        "change": {
+          "at": "2026-12-18T09:04:09+00:00",
+          "podDigest": "sha256:c1466138988d0bbac5ee9587b8a7aa8ae7cf1f3ad64e9c68981fc0387e78388a",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        },
+        "revert": {
+          "at": "2026-12-18T09:04:20+00:00",
+          "podDigest": "sha256:2cd7ccb660c8a6fd7a09bebf108766a909e4ec1325d624a831bb5795a8c6ec1a",
+          "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
+        }
+      },
+      "restore": "2026-12-18T09:06:31+00:00",
+      "previous": {
+        "at": "2026-12-18T09:07:24+00:00",
+        "podDigest": "sha256:03e21a189468f4601c17166a4fd619003ed2104093744a7ff5cd1c5f4018936b",
+        "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
+        "revision": 2,
+        "version": "0.48.0"
+      },
+      "current": {
+        "at": "2026-12-18T09:07:36+00:00",
+        "podDigest": "sha256:325eec7e0b8c1a99ef347f3e6b5b9374c9d71dda8bab2e9e93cb9db7e46f4013",
+        "observedImage": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
+        "revision": 3,
+        "version": "0.49.0"
+      },
+      "audit": "2026-12-18T09:08:53+00:00",
+      "cleanup": "2026-12-18T09:10:03+00:00"
+    }
+  }
+}

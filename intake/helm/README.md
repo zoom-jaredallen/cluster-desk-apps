@@ -2,7 +2,7 @@
 
 **18 December 2026 · 61 application charts across 12 categories · 15 supporting charts**
 
-These are source records waiting for native tests. Only separately signed [Preview decisions](../../preview/offers.json) can reach Marketplace. Nothing here grants installation, triggers a test cluster or upgrades an installed release. The [existing trials](../next-ten/README.md) remain a separate workstream.
+The immutable source records retain their intake state. [16 native trials](../native/README.md) and the [remaining 45 applications](../native/QUEUE.md) are tracked separately. Only separately signed [Preview decisions](../../preview/offers.json) can reach Marketplace. Nothing here grants installation, triggers a test cluster or upgrades an installed release. The [existing trials](../next-ten/README.md) remain a separate workstream.
 
 [Browse by category](CATALOG.md) or search the chart names, descriptions and tags from the repository root.
 

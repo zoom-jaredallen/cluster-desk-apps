@@ -1,0 +1,121 @@
+{
+  "id": "jaeger",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:f56304a8f14b931c42cc1a2f94cdef6e524a1ae07f602f728e5047adce329197",
+  "previousChart": {
+    "version": "4.20.1",
+    "archive": "https://github.com/jaegertracing/helm-charts/releases/download/jaeger-4.20.1/jaeger-4.20.1.tgz",
+    "archiveDigest": "sha256:7499cead031d476434113fd72acf2eabedbeb0eda2d5066516ff58790016b252"
+  },
+  "values": {
+    "jaeger": {
+      "image": {
+        "tag": "2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+      },
+      "serviceAccount": {
+        "automountServiceAccountToken": false
+      },
+      "resources": {
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        },
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        }
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:fd96e0ae9acaa000afe7c62657cb8e4b879dc36ac5d419f7400652ab8402ba4f",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:23:05+00:00",
+      "initialValuesDigest": "sha256:613f281869bcf3ed44ca9efdf778603f1093c9b04af9f4afc4cfd40c1a04be36",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:23:28+00:00",
+          "podDigest": "sha256:ea2cb080397822a3e72778c706b3e2084c56099d2564b3f02811cba38b1d8b7f",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        },
+        "restart": {
+          "at": "2026-12-18T09:23:35+00:00",
+          "podDigest": "sha256:cdb77d0b818594fd1cb3400a125e414dbf7a8e175e771df771fbc4eb7b7c4c15",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        },
+        "change": {
+          "at": "2026-12-18T09:23:57+00:00",
+          "podDigest": "sha256:6ab72ca5a4539f14ae08df6bdd29bc733a295551bf91566f19d018df190499e3",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        },
+        "revert": {
+          "at": "2026-12-18T09:24:26+00:00",
+          "podDigest": "sha256:c171ce82bf9f7182019c6e5e26ce79236674d4688f2b7974775ccbc16604be13",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        }
+      },
+      "restore": "2026-12-18T09:24:53+00:00",
+      "previous": {
+        "at": "2026-12-18T09:25:23+00:00",
+        "podDigest": "sha256:593236a1b67e410707a39ee7b6f491477bedda49fe29e5f031645349bc1fd1b1",
+        "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+        "revision": 2,
+        "version": "4.20.1"
+      },
+      "current": {
+        "at": "2026-12-18T09:25:39+00:00",
+        "podDigest": "sha256:b99accc0fa8a6e0f7a1f24828c5fa77887af6c0328fcf4113b4f057d32d73711",
+        "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+        "revision": 3,
+        "version": "4.21.0"
+      },
+      "audit": "2026-12-18T09:25:40+00:00",
+      "cleanup": "2026-12-18T09:25:58+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:23:05+00:00",
+      "initialValuesDigest": "sha256:7c4a908a3dbd86172a81897f9d416f04f740a0ef1b5b1758a450c2d3184f8d08",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:23:16+00:00",
+          "podDigest": "sha256:43a6f00423097958fcf232a338c2f65dbb7276185ffcb6efa250099e69708ed8",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        },
+        "restart": {
+          "at": "2026-12-18T09:23:33+00:00",
+          "podDigest": "sha256:34a626cadc2d66593eb4fab389f4d9d5169d21fe26df0895b6800b2ef8fddf5d",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        },
+        "change": {
+          "at": "2026-12-18T09:24:02+00:00",
+          "podDigest": "sha256:55b2a9dcd01babc0b805d44eeba039d75361fd2407a1e32f2e9d82c93e32803b",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        },
+        "revert": {
+          "at": "2026-12-18T09:24:22+00:00",
+          "podDigest": "sha256:64c9f8a62857acedcc09e3204b206ec56f12269b7f9d268d273a570b3594775f",
+          "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
+        }
+      },
+      "restore": "2026-12-18T09:24:45+00:00",
+      "previous": {
+        "at": "2026-12-18T09:24:58+00:00",
+        "podDigest": "sha256:747f4ef2318b0bf8f179d1466b4ae17b587aec75f16c035a71e6ba181813b8e2",
+        "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+        "revision": 2,
+        "version": "4.20.1"
+      },
+      "current": {
+        "at": "2026-12-18T09:25:21+00:00",
+        "podDigest": "sha256:228164cc636bb7f6e8db8909d2b21dfbf392b6d14d0f6ba47ecfd92a696e128d",
+        "observedImage": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+        "revision": 3,
+        "version": "4.21.0"
+      },
+      "audit": "2026-12-18T09:25:22+00:00",
+      "cleanup": "2026-12-18T09:25:41+00:00"
+    }
+  }
+}

@@ -1,0 +1,124 @@
+{
+  "id": "cloudprober",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:12574c384f80d07ffafd7845df964efb14d267e871f617a890f846f7dd25043d",
+  "previousChart": {
+    "version": "1.14.30",
+    "archive": "https://helm.cloudprober.org/packages/cloudprober-1.14.30.tgz",
+    "archiveDigest": "sha256:072d746d887e2eb7899c13a02aa94a4ed06809baa1636b34029aa6bcd01c8b2e"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": false,
+      "name": "private"
+    },
+    "image": {
+      "tag": "v0.14.7@sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+    },
+    "rbac": {
+      "create": false
+    },
+    "config": "surfacer { type: PROMETHEUS }\nprobe { name: \"up\" type: HTTP targets { host_names: \"127.0.0.1\" } interval_msec: 2000 timeout_msec: 500 http_probe { port: 9313 relative_url: \"/metrics\" } }\nprobe { name: \"down\" type: HTTP targets { host_names: \"127.0.0.1\" } interval_msec: 2000 timeout_msec: 500 http_probe { port: 19313 relative_url: \"/metrics\" } }\n",
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:143963183363e3c97e9ad826c6a1a42c8eb3eab04ff5b3fa1edb19036a951c8c",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:15:09+00:00",
+      "initialValuesDigest": "sha256:2c94caaf3428f04d3d2012f3803498cdf204e47da08e89083b1e52bb909d973c",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:17:25+00:00",
+          "podDigest": "sha256:4f66a681018ee9fe0991c6247932d97af52eacd7a926a9e0b554c2bd02fb90f3",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        },
+        "restart": {
+          "at": "2026-12-18T09:17:37+00:00",
+          "podDigest": "sha256:166c839fbb2a162d3a28d881c71baa38f4a4f81b4aa3c841292daddf287da4c4",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        },
+        "change": {
+          "at": "2026-12-18T09:17:54+00:00",
+          "podDigest": "sha256:849feee929f59a0693ee1667b17606be4b4d896881aab744a22a66978ec819b0",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        },
+        "revert": {
+          "at": "2026-12-18T09:18:12+00:00",
+          "podDigest": "sha256:c61747f657adda30470731b3eb55b1741d76bbb43138d6810f607ea73755b076",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        }
+      },
+      "restore": "2026-12-18T09:18:40+00:00",
+      "previous": {
+        "at": "2026-12-18T09:18:58+00:00",
+        "podDigest": "sha256:f63c3be8aa9208f1a52be15e830d6154453f3cd9b3aac204dd097ba47026b6e7",
+        "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936",
+        "revision": 2,
+        "version": "1.14.30"
+      },
+      "current": {
+        "at": "2026-12-18T09:19:15+00:00",
+        "podDigest": "sha256:bf3227fd1dbf4a446df3be745dad45142e34eada03b99bcfe4505803e237c529",
+        "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936",
+        "revision": 3,
+        "version": "1.14.31"
+      },
+      "audit": "2026-12-18T09:19:17+00:00",
+      "cleanup": "2026-12-18T09:19:40+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:15:09+00:00",
+      "initialValuesDigest": "sha256:ffa2fedbdca227d6e144df8aaf754fdacc4a46c6a9cb6237228e9012dc85df18",
+      "volumes": 0,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:17:02+00:00",
+          "podDigest": "sha256:ad62a413cc13ba5dea053283fe0e07ce913ded65974f9e2548df141c9e8e1a6f",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        },
+        "restart": {
+          "at": "2026-12-18T09:17:19+00:00",
+          "podDigest": "sha256:92b6edc2f072f4ddc78b6cfc9910b08a07eff3b7331cbba79381ee9753bec1e0",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        },
+        "change": {
+          "at": "2026-12-18T09:17:37+00:00",
+          "podDigest": "sha256:847eadf08f4aa55c8846b100da5e5e0dd1b44e96721f039c363d6b7903abd233",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        },
+        "revert": {
+          "at": "2026-12-18T09:17:57+00:00",
+          "podDigest": "sha256:0a65d0f01119b1f2f9f1cd1b957dd597c9c1856235858f7a61ede8695f1efa9c",
+          "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936"
+        }
+      },
+      "restore": "2026-12-18T09:18:33+00:00",
+      "previous": {
+        "at": "2026-12-18T09:18:52+00:00",
+        "podDigest": "sha256:f818d62935fb1b55c0ab8f8a55112492d37c2084493328b9cce38b4b481fb371",
+        "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936",
+        "revision": 2,
+        "version": "1.14.30"
+      },
+      "current": {
+        "at": "2026-12-18T09:19:13+00:00",
+        "podDigest": "sha256:da613de74719998818a2c5d01a61841b61ab0653f789b265be1654a9525dd579",
+        "observedImage": "sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936",
+        "revision": 3,
+        "version": "1.14.31"
+      },
+      "audit": "2026-12-18T09:19:14+00:00",
+      "cleanup": "2026-12-18T09:19:38+00:00"
+    }
+  }
+}

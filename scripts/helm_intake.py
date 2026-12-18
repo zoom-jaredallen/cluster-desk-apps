@@ -170,7 +170,7 @@ def catalog(update=False):
     return rows
 
 
-def render(item, directory):
+def render(item, directory, *, lab=False):
     import yaml
 
     name = item["id"]
@@ -202,18 +202,52 @@ def render(item, directory):
             "--namespace",
             name,
             "--kube-version",
-            "1.34.0",
+            "1.36.3" if lab else "1.34.0",
             "--include-crds",
             "--skip-tests",
             "-f",
             "-",
         ]
-        output = subprocess.check_output(
-            args, timeout=60, input=encode(item["values"]), env={"PATH": os.environ["PATH"], "HOME": tmp}
-        )
-    expected = {i["rendered"] for i in item["images"]}
-    facts = inventory(yaml.safe_load_all(output), expected)
-    require(facts == item["inventory"], "resource inventory changed")
+
+        def run(*flags):
+            return subprocess.check_output(
+                [*args, *flags],
+                timeout=60,
+                input=encode(item["values"]),
+                env={"PATH": os.environ["PATH"], "HOME": tmp},
+                stderr=subprocess.PIPE,
+            )
+
+        output = run()
+        expected = {i["rendered"] for i in item["images"]}
+        if lab and name == "zitadel":
+            # Detect this exact version-dependent helper. Never approve it as a locked image.
+            expected.remove("docker.io/alpine/k8s:1.34.0")
+            expected.add("docker.io/alpine/k8s:1.36.3")
+        facts = inventory(yaml.safe_load_all(output), expected)
+        require(facts == item["inventory"], "resource inventory changed")
+        if not lab:
+            return
+        repeatable = output == run()
+        try:
+            upgrade = run("--is-upgrade")
+        except subprocess.CalledProcessError as exc:
+            gate = {
+                "forgejo": b"PASSWORDS ERROR",
+                "influxdb3-core": b"Could not verify influxdata.com/upgrade",
+            }
+            if name not in gate or gate[name] not in exc.stderr:
+                raise
+            status = "blocked"
+        else:
+            require(inventory(yaml.safe_load_all(upgrade), expected) == facts, "upgrade inventory changed")
+            status = "same inventory"
+        return {
+            "sourceDigest": digest(encode(item)),
+            "repeatable": repeatable,
+            "upgrade": status,
+            "lockedImages": expected == {i["rendered"] for i in item["images"]},
+        }
 
 
 def matches(row, category, query):
@@ -221,12 +255,16 @@ def matches(row, category, query):
     return (not category or row["category"] == category) and query.casefold() in " ".join(fields).casefold()
 
 
+def trial(row):
+    return (FOLDER.parent / "native" / (row["id"] + ".json")).is_file()
+
+
 def browse(rows):
     lines = [
         "# Marketplace chart candidates",
         "",
         (
-            "All entries are awaiting native tests. [Review conditions and test groups](README.md). "
+            "These charts remain outside Preview. [Native trial results and limits](../native/README.md) · [Review conditions](README.md). "
             "Select a project to visit its website or a chart version to inspect its source, "
             "images, values and acceptance task."
         ),
@@ -239,15 +277,18 @@ def browse(rows):
         lines += [
             "## " + titles[group],
             "",
-            "| Project | Chart | Function | Tags |",
-            "| --- | --- | --- | --- |",
+            "| Project | Chart | Function | Tags | Native trial |",
+            "| --- | --- | --- | --- | --- |",
         ]
         for row in sorted(rows, key=lambda r: r["name"].casefold()):
             if row["category"] != group:
                 continue
+            result = "Separate" if group == "components" else "Pending"
+            if trial(row):
+                result = f"[ARM64 + AMD64](../native/{row['id']}.json)"
             lines.append(
                 f"| [{row['name']}]({row['website']}) | [{row['chart']['version']}]({row['id']}.json) "
-                f"| {row['description']} | {', '.join(row['tags'])} |"
+                f"| {row['description']} | {', '.join(row['tags'])} | {result} |"
             )
         lines.append("")
     return "\n".join(lines)
@@ -290,7 +331,9 @@ def main():
         if args.query or args.category:
             print(row["name"], row["chart"]["version"], row["website"], row["description"])
     components = sum(r["category"] == "components" for r in rows)
-    print(f"{len(rows) - components} app charts, {components} supporting charts, all awaiting native tests")
+    print(
+        f"{len(rows) - components} app charts, {components} supporting charts, {sum(map(trial, rows))} dual-architecture trials"
+    )
 
 
 if __name__ == "__main__":

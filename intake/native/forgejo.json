@@ -1,0 +1,184 @@
+{
+  "id": "forgejo",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:759b10f93a77af7638d44356cb4d8fd9ecfb8fd6f1835878b618620a2c4b341a",
+  "previousChart": {
+    "manifestDigest": "sha256:420f4ece79befff4c7b58afff86eda5632eede333a583571f274ddad409c6eb8",
+    "version": "17.3.3",
+    "archive": "oci://code.forgejo.org/forgejo-helm/forgejo:17.3.3",
+    "archiveDigest": "sha256:32d15a45a785d6524a454d67f0054b82d2b8a7e8d8a1ee898f8e3519da91e57b"
+  },
+  "values": {
+    "gitea": {
+      "config": {
+        "database": {
+          "DB_TYPE": "sqlite3"
+        },
+        "server": {
+          "PROTOCOL": "https",
+          "ROOT_URL": "https://localhost:3000/",
+          "CERT_FILE": "/etc/git-tls/tls.crt",
+          "KEY_FILE": "/etc/git-tls/tls.key",
+          "DISABLE_SSH": true,
+          "START_SSH_SERVER": false
+        },
+        "service": {
+          "DISABLE_REGISTRATION": true
+        },
+        "actions": {
+          "ENABLED": false
+        }
+      },
+      "admin": {
+        "existingSecret": "admin"
+      },
+      "readinessProbe": {
+        "httpGet": {
+          "scheme": "HTTPS"
+        }
+      }
+    },
+    "serviceAccount": {
+      "create": true,
+      "automountServiceAccountToken": false
+    },
+    "persistence": {
+      "create": false,
+      "claimName": "settings"
+    },
+    "image": {
+      "fullOverride": "code.forgejo.org/forgejo/forgejo:15.0.13-rootless@sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+    },
+    "test": {
+      "enabled": false
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    },
+    "extraVolumes": [
+      {
+        "name": "certificate",
+        "secret": {
+          "secretName": "gitea-tls"
+        }
+      }
+    ],
+    "extraVolumeMounts": [
+      {
+        "name": "certificate",
+        "mountPath": "/etc/git-tls",
+        "readOnly": true
+      }
+    ],
+    "initContainers": {
+      "resources": {
+        "requests": {
+          "cpu": "100m",
+          "memory": "128Mi"
+        },
+        "limits": {
+          "cpu": "1",
+          "memory": "1Gi"
+        }
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:4c5320cb04e893ba0f1eec8cac6c5973700a8b13b776eac02e616806bea190d1",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:01:51+00:00",
+      "initialValuesDigest": "sha256:349a359fa4e4fae0cc23b00c312021db5d4993c841c9441a4fbe75c0cd410160",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:37+00:00",
+          "podDigest": "sha256:72812c2e19cfe0662cbb9d3f227589e028c4efe9d34d57247258740b197a22c8",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        },
+        "restart": {
+          "at": "2026-12-18T09:03:54+00:00",
+          "podDigest": "sha256:52b208cfc3797d0b863ae6ea412ce8534b4159f9b14418a008cfa59f5568bc7f",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        },
+        "change": {
+          "at": "2026-12-18T09:04:21+00:00",
+          "podDigest": "sha256:ee82104aff3679e4eb339819f844dcdcde592d1eb684e9bfe958ff97005a06a1",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        },
+        "revert": {
+          "at": "2026-12-18T09:04:43+00:00",
+          "podDigest": "sha256:f6d63b9c925e1e5dead405e1225bc9cf2fbc897768ea460089db33c69a5a33bf",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        }
+      },
+      "restore": "2026-12-18T09:06:43+00:00",
+      "previous": {
+        "at": "2026-12-18T09:07:37+00:00",
+        "podDigest": "sha256:4a2552bfc8e6288d6e3fca2080207735704124e0b7dd6d79e0ed46b9acdd4608",
+        "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15",
+        "revision": 2,
+        "version": "17.3.3"
+      },
+      "current": {
+        "at": "2026-12-18T09:08:02+00:00",
+        "podDigest": "sha256:8017a785e1ee58857e40d62da15d2da4f896119032b9d7164f466999f6b587dc",
+        "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15",
+        "revision": 3,
+        "version": "17.3.4"
+      },
+      "audit": "2026-12-18T09:08:53+00:00",
+      "cleanup": "2026-12-18T09:10:02+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:01:51+00:00",
+      "initialValuesDigest": "sha256:d047e2d37e3b5973b309baf337cb79e18a7ea28bd93d08373396db1ef753c776",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:38+00:00",
+          "podDigest": "sha256:a5f53da7223a85edc6ee551c9a43c0c5a0a7264c6fd58badf150f520274da8c9",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        },
+        "restart": {
+          "at": "2026-12-18T09:04:01+00:00",
+          "podDigest": "sha256:330d34d64bad06ec4ef451feb58ff046fa91d5f1549b109aa58415e1cea495b2",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        },
+        "change": {
+          "at": "2026-12-18T09:04:32+00:00",
+          "podDigest": "sha256:57c0706ef488cd16b9f93561d2f9386c8cd4fa9a7989eb8389223aa0528cc12b",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        },
+        "revert": {
+          "at": "2026-12-18T09:04:59+00:00",
+          "podDigest": "sha256:1d5f424120f7d4ee0674852be29cb3d0af1ce9146fb660a3a621bd790eed4002",
+          "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15"
+        }
+      },
+      "restore": "2026-12-18T09:06:53+00:00",
+      "previous": {
+        "at": "2026-12-18T09:07:44+00:00",
+        "podDigest": "sha256:3c0093f5a799d6f5a0bd762f779b526683fb329aac35d60f7d7524ec1b1be2e0",
+        "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15",
+        "revision": 2,
+        "version": "17.3.3"
+      },
+      "current": {
+        "at": "2026-12-18T09:08:18+00:00",
+        "podDigest": "sha256:591d8406be13b0dc6d90a9221dd23c51e1b97a1fdaee76410b04f3cbd74648df",
+        "observedImage": "sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15",
+        "revision": 3,
+        "version": "17.3.4"
+      },
+      "audit": "2026-12-18T09:08:53+00:00",
+      "cleanup": "2026-12-18T09:10:03+00:00"
+    }
+  }
+}

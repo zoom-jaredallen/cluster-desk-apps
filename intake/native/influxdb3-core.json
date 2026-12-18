@@ -1,0 +1,129 @@
+{
+  "id": "influxdb3-core",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:d8f610044084a6a92eeebfcd429d08d57ec0eb34852526f0473179b9b3635cdd",
+  "previousChart": {
+    "version": "0.1.1",
+    "archive": "https://github.com/influxdata/helm-charts/releases/download/influxdb3-core-0.1.1/influxdb3-core-0.1.1.tgz",
+    "archiveDigest": "sha256:0b61af6a1f1115a60e3f4b1c2c1520fe3ef805f19ef9b2393d183cea7d0e8737"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": true,
+      "automountServiceAccountToken": false
+    },
+    "image": {
+      "tag": "3.12.3-core@sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+    },
+    "objectStorage": {
+      "type": "file",
+      "file": {
+        "persistence": {
+          "size": "2Gi",
+          "storageClass": "local-path"
+        }
+      }
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:826bd06145fea353256a760ce5d06c9fc555ccb847429fe07f817001a8621a00",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:01:52+00:00",
+      "initialValuesDigest": "sha256:1669a3431ff9d7e882175409d4c05e4a9aaa331077ef89b78644d71fb41ab6fe",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:39+00:00",
+          "podDigest": "sha256:e1c2fd158d613bea595249f93d22a8539bc14c4b764505686f0179ff737423b0",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        },
+        "restart": {
+          "at": "2026-12-18T09:04:21+00:00",
+          "podDigest": "sha256:a6ffdab6a76307e0878f0332e4c2504260ef80a19468a43da037c481cc72ca1a",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        },
+        "change": {
+          "at": "2026-12-18T09:06:02+00:00",
+          "podDigest": "sha256:4fd19f64d4b1d6df9c8fde35d94c6ddf46d31e3b5fcd232d64528fe29395681e",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        },
+        "revert": {
+          "at": "2026-12-18T09:06:29+00:00",
+          "podDigest": "sha256:43d2120362a6ab6aa28638e8ad7d2b5f16d4c7da24170ac1ce40e5ae5ae21fab",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        }
+      },
+      "restore": "2026-12-18T09:07:13+00:00",
+      "previous": {
+        "at": "2026-12-18T09:10:37+00:00",
+        "podDigest": "sha256:85e31b84a7bffbb5f21b48fc70015838b9884c12cebc3d44b5e0b54e16783e76",
+        "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de",
+        "revision": 2,
+        "version": "0.1.1"
+      },
+      "current": {
+        "at": "2026-12-18T09:10:55+00:00",
+        "podDigest": "sha256:daa91fcdb794d0ba9c7c76328d7b528a0e1b0253cca139260a99aac4bad6ecf8",
+        "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de",
+        "revision": 3,
+        "version": "0.2.0"
+      },
+      "audit": "2026-12-18T09:11:22+00:00",
+      "cleanup": "2026-12-18T09:11:55+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:01:52+00:00",
+      "initialValuesDigest": "sha256:fb11c2e81d2b0c72a7434445e21066c3e5319911d59311393279984c1d4c21b5",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:03:38+00:00",
+          "podDigest": "sha256:458880f444e92ad650d2aa56f73841cd6903683e3da7f61ed71c3c206f40994e",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        },
+        "restart": {
+          "at": "2026-12-18T09:04:15+00:00",
+          "podDigest": "sha256:1361ffeab8de4f76ff127525bfc042ec970d764b98a8353ce16efc7387531795",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        },
+        "change": {
+          "at": "2026-12-18T09:06:08+00:00",
+          "podDigest": "sha256:a5b552bee9bff3eaf524a1cbc4019a7ade87e5dc0ad58f51a510b6900ef3cf1c",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        },
+        "revert": {
+          "at": "2026-12-18T09:06:31+00:00",
+          "podDigest": "sha256:f28809f5fe8363242ccef37f35e4e71cb3aebf2ac4d9a91c3a482dea7b20cfea",
+          "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de"
+        }
+      },
+      "restore": "2026-12-18T09:07:23+00:00",
+      "previous": {
+        "at": "2026-12-18T09:10:50+00:00",
+        "podDigest": "sha256:c2a4748787e1c8d77f400925c7ef1c3b1cd044c90219ebf1bfb9b9c42136f793",
+        "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de",
+        "revision": 2,
+        "version": "0.1.1"
+      },
+      "current": {
+        "at": "2026-12-18T09:11:14+00:00",
+        "podDigest": "sha256:ccea6b58813fcb376011bbf5c591e833f3541e0b5cddbbd5d2db706bd6f656d0",
+        "observedImage": "sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de",
+        "revision": 3,
+        "version": "0.2.0"
+      },
+      "audit": "2026-12-18T09:11:22+00:00",
+      "cleanup": "2026-12-18T09:11:55+00:00"
+    }
+  }
+}

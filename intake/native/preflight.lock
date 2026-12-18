@@ -1,0 +1,368 @@
+{
+  "alertmanager": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:da400a0f7cdd7512988772bb44cf6b2013e92b7b3a784928ee85a95618534508",
+    "upgrade": "same inventory"
+  },
+  "arkeep": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:84e99ff8a6249500490302ad44722c87bb38343c421f9f8f5b7d5c0abc97f48f",
+    "upgrade": "same inventory"
+  },
+  "athens-proxy": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:6b7913058782e042e412ba0b3fe1b3a322f2890d1d4ab2cc4c97fe6b95b3bae1",
+    "upgrade": "same inventory"
+  },
+  "backstage": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:d649104cbfa8db9a60c80f2ff698ebda435c7efe41dc042892c218e952dd818e",
+    "upgrade": "same inventory"
+  },
+  "betterdb-monitor": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:451ceb3eaa041f5e1a2a228f701bfb0b1d062b707b48bf85dc7f98489c26755d",
+    "upgrade": "same inventory"
+  },
+  "chouse-ui": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:ad9e9656e80be8043d755453215b050878a63d3f77f375c3b03494b6f3a77238",
+    "upgrade": "same inventory"
+  },
+  "cloudprober": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:12574c384f80d07ffafd7845df964efb14d267e871f617a890f846f7dd25043d",
+    "upgrade": "same inventory"
+  },
+  "cockroachdb": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:82ee8c177e5560ca1c3ab0dca274f7a87f94d99e923482dc5ea9e14860bf181d",
+    "upgrade": "same inventory"
+  },
+  "coder": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:2ef6a8de07e4fb346fcbff12329bf88c6d5f3f5d29c3d438cf79d2ab86b7d092",
+    "upgrade": "same inventory"
+  },
+  "forgejo": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:759b10f93a77af7638d44356cb4d8fd9ecfb8fd6f1835878b618620a2c4b341a",
+    "upgrade": "blocked"
+  },
+  "graylog": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:15b27feb408655fef4d21ecb5e5e545ba054f7fe9ce088fb1ab5d15c3a88357a",
+    "upgrade": "same inventory"
+  },
+  "harbor": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:4bd37a9ea32a594966d2613075c58e5479862f7c2934ace46686115ac4d75ad9",
+    "upgrade": "same inventory"
+  },
+  "hivemq-edge": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:6dcb9c8db10e0471e9c2b1d73326a02d872c8292ff1ca404e0bddf1158db8830",
+    "upgrade": "same inventory"
+  },
+  "influxdb3-core": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:d8f610044084a6a92eeebfcd429d08d57ec0eb34852526f0473179b9b3635cdd",
+    "upgrade": "blocked"
+  },
+  "inventree": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:3295b7868d8bf87861b36c737dde6b357cae5dbdea97707d4cd2f0df1dbe6c15",
+    "upgrade": "same inventory"
+  },
+  "jaeger": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:f56304a8f14b931c42cc1a2f94cdef6e524a1ae07f602f728e5047adce329197",
+    "upgrade": "same inventory"
+  },
+  "jenkins": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:75ee3bc03f29bb87264e74ace1e63a9948227a34da6b64284adada5b821553f1",
+    "upgrade": "same inventory"
+  },
+  "jupyterhub": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:cc7cce10035174c166dd767552c8345fee6c5fb847230c64bedb2b7742c5007a",
+    "upgrade": "same inventory"
+  },
+  "karakeep": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:b7ab6154b376d2098de8e1ee9ebda4045ce2b5e1b9b24d6b90e1a9002a5accc8",
+    "upgrade": "same inventory"
+  },
+  "kestra": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:739b39c458f4baec1b9ea9fd521b954710e345ad170436ff0d63c15614072c9c",
+    "upgrade": "same inventory"
+  },
+  "langfuse": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:c0653623fefaa69cc88214fa0d4c50f77ddc4c129443bcca230fff50fdebf0ec",
+    "upgrade": "same inventory"
+  },
+  "libredb-studio": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:84be52d5f317d7ce0eff92f2889ffa54e6c39f135ba452c5c9b14902550defbc",
+    "upgrade": "same inventory"
+  },
+  "loki": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:b34c3e7d9f38131696ff8fc27fc0094cbadfb3f74082fbba3412a747ed60d76b",
+    "upgrade": "same inventory"
+  },
+  "mercure": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:09243aed98f69b560cbb85d652617a19f9601d0df8d47ae584c5077791a7314a",
+    "upgrade": "same inventory"
+  },
+  "microcks": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:9d145daea1854caa46600f98531555f08417a59b7a2380759d11a9a9939fe3f9",
+    "upgrade": "same inventory"
+  },
+  "milvus": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:08a32e1cae129b625a412cf21c0aaa380bdfcef68e96c421624803f2ae8546f2",
+    "upgrade": "same inventory"
+  },
+  "mimir-distributed": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:db84d3c9716723ee213afe1f750a7dd6e0e7e86cf8edcd5519c1cd7b6a88f5e7",
+    "upgrade": "same inventory"
+  },
+  "mockserver": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:494782677050ea83479056832de79384aaaf5fc1ce5df5f239d42f160484a952",
+    "upgrade": "same inventory"
+  },
+  "nats": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:48b56926c89489f8ec465ee9e453a2c9aefbef099c9acca5d67172387ed4a467",
+    "upgrade": "same inventory"
+  },
+  "neo4j": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:c201ebc57b164c5d575754fa3b1ba029e347ed463b03f2e229fa6dd60be9d3ed",
+    "upgrade": "same inventory"
+  },
+  "nextcloud": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:0c911d29c97077a0293599d043927001b0c09c3c1a411292c782ebcc729ef406",
+    "upgrade": "same inventory"
+  },
+  "olivetin": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:0751d32524034e533147248adc5e47060b1bd7056130a4d04b79b2c8f47d7a2c",
+    "upgrade": "same inventory"
+  },
+  "oneuptime": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:a6b087fb3f472f5dbab818f0819262493aeb72b5cfce8d299642b8cf4896baae",
+    "upgrade": "same inventory"
+  },
+  "openbao": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:da380cc383d383867fb6576a9fa68d280b43d6b1a35deea36086dae26dbe1fc4",
+    "upgrade": "same inventory"
+  },
+  "opencost": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:8355a9e1bae44a4ff0c89c8e4b60c1d1f4a9eeba19e5710150c4eb3fd92c8221",
+    "upgrade": "same inventory"
+  },
+  "openfga": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:21b1e0006d3dfd8786147ad72ca8a21e6fcbee59908a1ed61d7204005157362f",
+    "upgrade": "same inventory"
+  },
+  "openproject": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:1dab835e1bb7c7c96e682d43fdd84c3e206abdf50f50406ff72df2d9fd0fd395",
+    "upgrade": "same inventory"
+  },
+  "opensearch": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:ffb64f4846260e6b57fa029b1ed473ac0d7ff0edec1aba65794517da2b7da0b4",
+    "upgrade": "same inventory"
+  },
+  "opensearch-dashboards": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:7b8fcedd916ece38c2e845dd4bb0a4e73ef9093bedf69730e92c21fb8a68b7f2",
+    "upgrade": "same inventory"
+  },
+  "pangolin": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:cf0f5b75f326de9ce30fee336266ad692e5f0a14ba48b754176d88b44cd6c0ea",
+    "upgrade": "same inventory"
+  },
+  "penpot": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:55da8396859a9ca0a8c6bcb0784590eb481ada8ab9964f3f4970129d3441c5c0",
+    "upgrade": "same inventory"
+  },
+  "perses": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:bb4cd20287bb5427b047b7462d527a99ca9d54938d9af95cac0464e03c4c8e22",
+    "upgrade": "same inventory"
+  },
+  "prometheus": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:b3277abe4700d6c3f10248de76116eb3d35c78b18ec549bd4fa96471b9a92085",
+    "upgrade": "same inventory"
+  },
+  "pyroscope": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:8a8b4356065da59977db6480e4fe7feea781252f0e94958eef894755dbc41996",
+    "upgrade": "same inventory"
+  },
+  "radar": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:96571f63be392a9eeb3f56f12c2f6366cffe1cb6e7308d2c790bc7fba31bcad2",
+    "upgrade": "same inventory"
+  },
+  "rocketadmin": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:f1ca7ad6505e6b4a3cc195ddc1e0c76d3bda6bffb270c2092f647d94649543c5",
+    "upgrade": "same inventory"
+  },
+  "semaphore": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:9b2c7d2065e342305fbcefe4543b095d020e281cce2d6ec9fd1e37cf49507a0b",
+    "upgrade": "same inventory"
+  },
+  "sftpgo": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:71bf2266188b71adc812b732b2a177291e7c9de82470babb6e031768163a8436",
+    "upgrade": "same inventory"
+  },
+  "sonarqube": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:5f5d1b807fd70dab49f4180fef696526b92fcd91bc28ce40c8eeb12e78b55bb2",
+    "upgrade": "same inventory"
+  },
+  "superset": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:c6239cf23d6720cd5a6faa7725bc49146440300a5631f79a3e2c419cb6d670d0",
+    "upgrade": "same inventory"
+  },
+  "surrealdb": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:730110b9eddb2dd989862656fb75de6cda87a3933d66275a9a0367a558117706",
+    "upgrade": "same inventory"
+  },
+  "tempo": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:21290abdb689dc71ad522b3e78b1430b0e261c18864fa9d86187733ba8cc0efd",
+    "upgrade": "same inventory"
+  },
+  "thanos": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:404953d3622e6cea97e6095bc63f59ee7c4b641440fe465d3df6bc7441d17a26",
+    "upgrade": "same inventory"
+  },
+  "trino": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:c99498395b1b13f7108342d899c77031b184ca6ee6d4f742a8b2070c01fc8584",
+    "upgrade": "same inventory"
+  },
+  "trivy": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:b4f28b4c6b31d8a89ce780177289ef9b490323d735ef4b9eecfd6872ea6935f1",
+    "upgrade": "same inventory"
+  },
+  "unleash": {
+    "lockedImages": true,
+    "repeatable": false,
+    "sourceDigest": "sha256:09cb87d2867d94bff24424ba5c131772a0aba85483aaefd9a1d170fa072a3022",
+    "upgrade": "same inventory"
+  },
+  "vault": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:b4c940a83df67217ab77c2134d7c84b342cdec1947afc25928c3ffc2ede27956",
+    "upgrade": "same inventory"
+  },
+  "victoria-traces-single": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:6262da8f19a6d5d7d68300d9e3a50fc1cead4ef8fea0f8c9ea7d8eba147e7a25",
+    "upgrade": "same inventory"
+  },
+  "vllm-stack": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:cda2413b1fd1464bc76de8ea09f9ef8d18fa826ae59e85bbca8d0a2dfe6d928f",
+    "upgrade": "same inventory"
+  },
+  "zammad": {
+    "lockedImages": true,
+    "repeatable": true,
+    "sourceDigest": "sha256:fce4ed175f419ebd5227aa30ce5a42905a0c0f9338b836c85869404e09a0cb03",
+    "upgrade": "same inventory"
+  },
+  "zitadel": {
+    "lockedImages": false,
+    "repeatable": false,
+    "sourceDigest": "sha256:3f85fc6ed68f1f8b83c5e946c4707b5b18d8c3bb28d32fe95dc36d336109fced",
+    "upgrade": "same inventory"
+  }
+}

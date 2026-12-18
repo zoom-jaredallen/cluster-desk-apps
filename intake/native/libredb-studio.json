@@ -1,0 +1,130 @@
+{
+  "id": "libredb-studio",
+  "stage": "native-trial",
+  "sourceDigest": "sha256:84be52d5f317d7ce0eff92f2889ffa54e6c39f135ba452c5c9b14902550defbc",
+  "previousChart": {
+    "version": "0.1.132",
+    "archive": "https://github.com/libredb/libredb-studio/releases/download/libredb-studio-0.1.132/libredb-studio-0.1.132.tgz",
+    "archiveDigest": "sha256:1028e3068634047b85890fdc20de140221316f7b865d7e72f00d6296b1dbcda2"
+  },
+  "values": {
+    "serviceAccount": {
+      "create": true,
+      "automountServiceAccountToken": false
+    },
+    "image": {
+      "tag": "2.3.0@sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+    },
+    "config": {
+      "storageProvider": "sqlite"
+    },
+    "secrets": {
+      "existingSecret": "login"
+    },
+    "persistence": {
+      "enabled": true,
+      "existingClaim": "store"
+    },
+    "resources": {
+      "limits": {
+        "cpu": "1",
+        "memory": "1Gi"
+      },
+      "requests": {
+        "cpu": "100m",
+        "memory": "128Mi"
+      }
+    }
+  },
+  "portableRenderDigest": "sha256:614e22bb21359d4ed0ac3390b98d71642c79593872e3706bbfa4e23e9cb2d8c4",
+  "runs": {
+    "amd64": {
+      "start": "2026-12-18T09:09:14+00:00",
+      "initialValuesDigest": "sha256:c9f3027d9045aefea1958084a987e343a4df22090ad9a0dc36fb9e82ea3b20ed",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:14:53+00:00",
+          "podDigest": "sha256:e9d4ae7d4298ce39afd56102b9974589e6f27c81f13d2fdd755ebc8cb6e4b4b8",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        },
+        "restart": {
+          "at": "2026-12-18T09:15:01+00:00",
+          "podDigest": "sha256:0909756decea0479a8c3773c796e6e64e95c0e0f5f0c9626fcb3b9be94cf22f4",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        },
+        "change": {
+          "at": "2026-12-18T09:15:24+00:00",
+          "podDigest": "sha256:c89646a064142cf3863dc84d39b01232090642a4e0e46024fdb6300149a2067a",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        },
+        "revert": {
+          "at": "2026-12-18T09:15:52+00:00",
+          "podDigest": "sha256:fea318eea74447d5ddd7d0d346d3d4b96cef38e0f88da55770ebb0a866b7c908",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        }
+      },
+      "restore": "2026-12-18T09:17:57+00:00",
+      "previous": {
+        "at": "2026-12-18T09:18:24+00:00",
+        "podDigest": "sha256:4901d1573b9085b54886f87d31d7c4795715fc786b0bd0d13600fa044edb8f5c",
+        "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf",
+        "revision": 2,
+        "version": "0.1.132"
+      },
+      "current": {
+        "at": "2026-12-18T09:18:51+00:00",
+        "podDigest": "sha256:b74a87b639225baf06eaf678f13a3e51f9df8ee094a9dc05e4a1f07ebbecbe87",
+        "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf",
+        "revision": 3,
+        "version": "0.1.133"
+      },
+      "audit": "2026-12-18T09:18:52+00:00",
+      "cleanup": "2026-12-18T09:19:37+00:00"
+    },
+    "arm64": {
+      "start": "2026-12-18T09:09:14+00:00",
+      "initialValuesDigest": "sha256:b6fd3281940ffe48989c64b66fd0498feed186b3f59b7c5015c581bc7e832771",
+      "volumes": 1,
+      "observations": {
+        "install": {
+          "at": "2026-12-18T09:14:41+00:00",
+          "podDigest": "sha256:fd98a193ecd801c764c4972f82225b18f7e1469ebf7f0418cb8cd0105b0f4fc4",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        },
+        "restart": {
+          "at": "2026-12-18T09:15:00+00:00",
+          "podDigest": "sha256:8001c91d0db1992357e2467b6c285d44d8ec8adceb5195b243116af6dc28e906",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        },
+        "change": {
+          "at": "2026-12-18T09:15:19+00:00",
+          "podDigest": "sha256:4816b66597273833fa7ab4e0df3bc6232c9f75495b95636c75217ef68aa0acf8",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        },
+        "revert": {
+          "at": "2026-12-18T09:15:43+00:00",
+          "podDigest": "sha256:04087f85c4f8ef0bc385dbc42e36569b2ca207add9526795e30d970328ea7e5f",
+          "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf"
+        }
+      },
+      "restore": "2026-12-18T09:18:02+00:00",
+      "previous": {
+        "at": "2026-12-18T09:18:31+00:00",
+        "podDigest": "sha256:5a327e2fe2df0f8c5d125bbd6aded0f664016bccb0db148be962d4ee0e0633e9",
+        "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf",
+        "revision": 2,
+        "version": "0.1.132"
+      },
+      "current": {
+        "at": "2026-12-18T09:18:55+00:00",
+        "podDigest": "sha256:ab8fe0cc40fb8f90ff4dfd931cec36afcf298b46d6a5e0f5bfd6945fd1f572a7",
+        "observedImage": "sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf",
+        "revision": 3,
+        "version": "0.1.133"
+      },
+      "audit": "2026-12-18T09:18:56+00:00",
+      "cleanup": "2026-12-18T09:19:35+00:00"
+    }
+  }
+}
