@@ -1,0 +1,63 @@
+{
+  "id": "vector",
+  "name": "Vector",
+  "category": "components",
+  "tags": [
+    "logs",
+    "telemetry"
+  ],
+  "website": "https://vector.dev/",
+  "description": "Transform and route telemetry between services.",
+  "state": "awaiting-tests",
+  "task": "Redact a fixture field before sending a log to a private sink.",
+  "chart": {
+    "repository": "https://helm.vector.dev",
+    "evidence": "https://helm.vector.dev/index.yaml",
+    "version": "0.64.0",
+    "appVersion": "0.64.0-distroless-libc",
+    "published": "2026-12-14",
+    "archive": "https://github.com/vectordotdev/helm-charts/releases/download/vector-0.64.0/vector-0.64.0.tgz",
+    "archiveDigest": "sha256:7a72726baadba80049c6f4289813830c369ea8ced47ef5aad070fa0a5a74b64b"
+  },
+  "values": {
+    "role": "Aggregator"
+  },
+  "images": [
+    {
+      "rendered": "docker.io/timberio/vector:0.64.0-distroless-libc",
+      "ref": "docker.io/timberio/vector:0.64.0-distroless-libc@sha256:f75f686abdee401e65ea3c09f8d7cb404ee26b06716ff205b83c2835ceba1ad3",
+      "platforms": {
+        "amd64": "sha256:4bb6943f1a756bca90993ff6bd5f3378094b20e1b9911d846ca8f3dc805242ea",
+        "arm64": "sha256:cf03a5ca5dbeb441314da3bce8b4b9d44642c6040a2344d9061a4cac4611da42"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/24224",
+      "TCP/5044",
+      "TCP/6000",
+      "TCP/8080",
+      "TCP/8125",
+      "TCP/8282",
+      "TCP/9000",
+      "TCP/9090"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

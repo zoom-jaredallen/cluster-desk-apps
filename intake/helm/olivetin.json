@@ -1,0 +1,54 @@
+{
+  "id": "olivetin",
+  "name": "OliveTin",
+  "category": "productivity",
+  "tags": [
+    "automation",
+    "home-lab"
+  ],
+  "website": "https://www.olivetin.app/",
+  "description": "Run predefined tasks from buttons in a browser.",
+  "state": "awaiting-tests",
+  "task": "Run a fixed echo action and reject arbitrary arguments.",
+  "chart": {
+    "repository": "https://olivetin.github.io/OliveTin-HelmChart",
+    "evidence": "https://artifacthub.io/packages/helm/olivetin/olivetin/4.0.0",
+    "version": "4.0.0",
+    "appVersion": "3000.19.0",
+    "published": "2026-09-01",
+    "archive": "https://github.com/OliveTin/OliveTin-HelmChart/releases/download/olivetin-4.0.0/olivetin-4.0.0.tgz",
+    "archiveDigest": "sha256:28347257abbdf27772fa7f756fdd9a195aa9eff11d833ac452245a0c42ca16dc"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/olivetin/olivetin:3000.19.0",
+      "ref": "ghcr.io/olivetin/olivetin:3000.19.0@sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e",
+      "platforms": {
+        "amd64": "sha256:461f09910b962fc438c2bf887ffb8e735b63b01b3bfaaf9e836ef95040101c17",
+        "arm64": "sha256:cafe329c1a0f461710d9817e740e776323f7dd7f8ff1ba8e9dca08cf7d5f3647"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/1337"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

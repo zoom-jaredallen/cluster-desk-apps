@@ -1,0 +1,53 @@
+{
+  "id": "surrealdb",
+  "name": "SurrealDB",
+  "category": "databases",
+  "tags": [
+    "documents",
+    "graph"
+  ],
+  "website": "https://surrealdb.com/",
+  "description": "Store connected records and documents in a multi-model database.",
+  "state": "awaiting-tests",
+  "task": "Relate two records and verify a separate namespace cannot query them.",
+  "chart": {
+    "repository": "https://helm.surrealdb.com",
+    "evidence": "https://helm.surrealdb.com/index.yaml",
+    "version": "0.5.0",
+    "appVersion": "2.6.5",
+    "published": "2026-07-20",
+    "archive": "https://github.com/surrealdb/helm-charts/releases/download/surrealdb-0.5.0/surrealdb-0.5.0.tgz",
+    "archiveDigest": "sha256:fd0ab260410f8c31bf054a51b5858d4d9c386f072060e7e4e123a89ae78bdfae"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "surrealdb/surrealdb:v2.6.5",
+      "ref": "surrealdb/surrealdb:v2.6.5@sha256:d653f6c8a89e81f865ee31cd2f587c50f50ace922175e04150b1e385d2f86011",
+      "platforms": {
+        "amd64": "sha256:7db835aab6355b66e2b5779a3cddae811f201c417adadb4413310ae7f925110e",
+        "arm64": "sha256:8893ff5a5b776d06b47ad4a42269011c81256fb9489b5d397f6e873240557694"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8000"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

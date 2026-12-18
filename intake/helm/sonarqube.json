@@ -1,0 +1,63 @@
+{
+  "id": "sonarqube",
+  "name": "SonarQube Community Build",
+  "category": "developer",
+  "tags": [
+    "quality",
+    "ci"
+  ],
+  "website": "https://www.sonarsource.com/products/sonarqube/",
+  "description": "Inspect source code for bugs and maintainability problems.",
+  "state": "awaiting-tests",
+  "task": "Analyze a local fixture and reopen its issue report with a restricted account.",
+  "chart": {
+    "repository": "https://SonarSource.github.io/helm-chart-sonarqube",
+    "evidence": "https://SonarSource.github.io/helm-chart-sonarqube/index.yaml",
+    "version": "2026.6.1000",
+    "appVersion": "2026.6.0",
+    "published": "2026-12-11",
+    "archive": "https://github.com/SonarSource/helm-chart-sonarqube/releases/download/sonarqube-2026.6.1000-sonarqube-dce-2026.6.1000/sonarqube-2026.6.1000.tgz",
+    "archiveDigest": "sha256:af45926b9fe0809260098bd061b754f2221eaf4da35be847756329c0f00e383f"
+  },
+  "values": {
+    "community": {
+      "enabled": true
+    },
+    "monitoringPasscodeSecretName": "sonar",
+    "monitoringPasscodeSecretKey": "monitor"
+  },
+  "images": [
+    {
+      "rendered": "sonarqube:26.12.0.136340-community",
+      "ref": "sonarqube:26.12.0.136340-community@sha256:823d10b1fb7b1524c9abd339f13caefbe52a5d1e26f5b3d436099b0aa7e941dc",
+      "platforms": {
+        "amd64": "sha256:35e22784550520d6af0e9fce51e81dc1845656c016ec683dda20aaec6137a01c",
+        "arm64": "sha256:9780bed2b91cb0dbe0e647e0f2d07d0540a8cb436d92d42c64b3590eb8b6adae"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Secret",
+      "Service",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/sonar",
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 0,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/9000"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 1,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "backstage",
+  "name": "Backstage",
+  "category": "developer",
+  "tags": [
+    "portal",
+    "documentation"
+  ],
+  "website": "https://backstage.io/",
+  "description": "Organize software services, owners and documentation in a developer portal.",
+  "state": "awaiting-tests",
+  "task": "Register a local component and locate it by owner.",
+  "chart": {
+    "repository": "oci://ghcr.io/backstage/charts/backstage",
+    "evidence": "https://artifacthub.io/packages/helm/backstage/backstage/2.13.0",
+    "version": "2.13.0",
+    "appVersion": "1.55.2",
+    "published": "2026-12-13",
+    "archive": "oci://ghcr.io/backstage/charts/backstage:2.13.0",
+    "archiveDigest": "sha256:4854c867e12d64096aa1753629490b35ca3f0b2c74fa9bda793997ef555b9565",
+    "manifestDigest": "sha256:8e948193c517b21499115a1ddfcff796cdb5b74da1fb6726445c3d6b41af1d2a"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/backstage/backstage:1.55.2",
+      "ref": "ghcr.io/backstage/backstage:1.55.2@sha256:68f2025a3f2774e04d58a65a948ccd04a93ddab7b7977be850e9df6d3beae6e3",
+      "platforms": {
+        "amd64": "sha256:86eb662f78a1d8c9a629b1bd94c0f3b565e44831219b296e09626ff618119189",
+        "arm64": "sha256:01b142fcabc9c1a3b085688d2db52377c343162e6d3e54f1e5299de0b3d3b9aa"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/7007"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

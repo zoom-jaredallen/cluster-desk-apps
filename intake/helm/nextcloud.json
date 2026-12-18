@@ -1,0 +1,53 @@
+{
+  "id": "nextcloud",
+  "name": "Nextcloud",
+  "category": "storage",
+  "tags": [
+    "files",
+    "collaboration"
+  ],
+  "website": "https://nextcloud.com/",
+  "description": "Sync files across devices and share folders with other people.",
+  "state": "awaiting-tests",
+  "task": "Upload by WebDAV, revoke a share and compare the restored file checksum.",
+  "chart": {
+    "repository": "https://nextcloud.github.io/helm",
+    "evidence": "https://nextcloud.github.io/helm/index.yaml",
+    "version": "9.4.6",
+    "appVersion": "35.0.3",
+    "published": "2026-11-25",
+    "archive": "https://github.com/nextcloud/helm/releases/download/nextcloud-9.4.6/nextcloud-9.4.6.tgz",
+    "archiveDigest": "sha256:83dd5e141a48386d62d706df11c165ac4e56d38d90b3b5a51a8a143710a437b7"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/library/nextcloud:35.0.3-apache",
+      "ref": "docker.io/library/nextcloud:35.0.3-apache@sha256:8b59ac6b521409e84ae084429f1cc9e4b381aa39d836ac38f7a03e9fb913fd9f",
+      "platforms": {
+        "amd64": "sha256:a46ea519c0e1f9ea7d45b9584b012055c0ff8ca5756cd18cebb3d417ee660db7",
+        "arm64": "sha256:594424b54278052c644c27c2fb5f40fc7632ebdb745212fcb6e24d27ecf0485c"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Secret",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

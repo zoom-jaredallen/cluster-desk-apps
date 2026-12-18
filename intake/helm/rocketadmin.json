@@ -1,0 +1,55 @@
+{
+  "id": "rocketadmin",
+  "name": "Rocketadmin",
+  "category": "analytics",
+  "tags": [
+    "sql",
+    "admin"
+  ],
+  "website": "https://rocketadmin.com/",
+  "description": "Build an administration interface for an existing database.",
+  "state": "awaiting-tests",
+  "task": "Edit one permitted record and deny access to a restricted table.",
+  "chart": {
+    "repository": "https://charts.rocketadmin.com",
+    "evidence": "https://artifacthub.io/packages/helm/rocketadmin/rocketadmin/1.0.45",
+    "version": "1.0.45",
+    "appVersion": "2.0.2",
+    "published": "2026-12-01",
+    "archive": "https://github.com/rocket-admin/helm-chart/releases/download/rocketadmin-1.0.45/rocketadmin-1.0.45.tgz",
+    "archiveDigest": "sha256:bfc478fbfb486ddf908e7fec58ec3c6593e9f6ed8848c6aa1f295640c0058c6b"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "rocketadmin/rocketadmin:2.0.2",
+      "ref": "rocketadmin/rocketadmin:2.0.2@sha256:bf2291bf7c9da55977da70cca2f0369eb8bc80f0e1088df72aa3ae149f35d16d",
+      "platforms": {
+        "amd64": "sha256:c41bf82067f44f683c562c41612e728c83172f7e40f6331c182efed7b0fead16",
+        "arm64": "sha256:31c8969d3136971e90480d7fa2210d505adf63e40b9fb712142e7c9916759d35"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 2,
+    "servicePorts": [
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

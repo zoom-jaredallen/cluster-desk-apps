@@ -1,0 +1,73 @@
+{
+  "id": "graylog",
+  "name": "Graylog",
+  "category": "observability",
+  "tags": [
+    "logs",
+    "search"
+  ],
+  "website": "https://graylog.org/",
+  "description": "Search and analyze logs from servers and applications.",
+  "state": "awaiting-tests",
+  "task": "Ingest a synthetic message and find it in a restricted stream.",
+  "chart": {
+    "repository": "https://graylog2.github.io/graylog-helm",
+    "evidence": "https://artifacthub.io/packages/helm/graylog2/graylog/2.1.1",
+    "version": "2.1.1",
+    "appVersion": "7.1.8",
+    "published": "2026-11-10",
+    "archive": "https://github.com/Graylog2/graylog-helm/releases/download/graylog-2.1.1/graylog-2.1.1.tgz",
+    "archiveDigest": "sha256:8619e2b6ae491cbd97151325c5a4056e0afdc6f3ad12aa81dbf3d6e290798c4a"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "graylog/graylog-datanode:7.1.8",
+      "ref": "graylog/graylog-datanode:7.1.8@sha256:f44b03a0652c92dac1a0a494f6486783ff02879e2e4762f53073e69d4195dd3e",
+      "platforms": {
+        "amd64": "sha256:8a9ce4546ad9e9dccb9c1c1d1af17393e8cda5adfdff6e135691fa40649adb38",
+        "arm64": "sha256:08d93282d67f06e9a20a362629e5a922fba0e48e12b1c7bc2c39b4d6fc8334a8"
+      }
+    },
+    {
+      "rendered": "graylog/graylog-enterprise:7.1.8",
+      "ref": "graylog/graylog-enterprise:7.1.8@sha256:8a1f641cd7aa270a7cb223fae5a606a1e1d88f03f14aabbc27de24a888637127",
+      "platforms": {
+        "amd64": "sha256:95bb622cc8f2889ed7cbfa6d7274086fddc4f3ea86d106c1a776f88defd767ca",
+        "arm64": "sha256:3fdf4f10c2493fafc44819e6f698d70b21ec3901572f897f9b525b1353d8e9af"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "MongoDBCommunity",
+      "PodDisruptionBudget",
+      "Role",
+      "RoleBinding",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 2,
+    "createdSecrets": 3,
+    "servicePorts": [
+      "TCP/12201",
+      "TCP/13301",
+      "TCP/13302",
+      "TCP/8999",
+      "TCP/9000",
+      "TCP/9200",
+      "TCP/9300"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

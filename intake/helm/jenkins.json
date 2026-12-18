@@ -1,0 +1,67 @@
+{
+  "id": "jenkins",
+  "name": "Jenkins",
+  "category": "developer",
+  "tags": [
+    "ci",
+    "builds"
+  ],
+  "website": "https://www.jenkins.io/",
+  "description": "Automate builds and tests with pipelines.",
+  "state": "awaiting-tests",
+  "task": "Run a local pipeline on a restricted agent and retrieve its archived result.",
+  "chart": {
+    "repository": "https://charts.jenkins.io",
+    "evidence": "https://artifacthub.io/packages/helm/jenkinsci/jenkins/5.15.18",
+    "version": "5.15.18",
+    "appVersion": "2.580.3",
+    "published": "2026-12-18",
+    "archive": "https://github.com/jenkinsci/helm-charts/releases/download/jenkins-5.15.18/jenkins-5.15.18.tgz",
+    "archiveDigest": "sha256:e9ae70f75db4194e9caba55c4c29f04240704e80130b2bfe7dd599052f6c7bc5"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/jenkins/jenkins:2.580.3-jdk25",
+      "ref": "docker.io/jenkins/jenkins:2.580.3-jdk25@sha256:4d85f6cf5a8939647921564952d12a5a761f32a3bc520c2f4e5c3cafa7ea660f",
+      "platforms": {
+        "amd64": "sha256:61d7079861c2fad0f3478173232c65b49049fd3d87abb065a9d434858e0c58c7",
+        "arm64": "sha256:63d481b598064698db78ca572e8af8853db7853a9962112a51fe5e9ad25f5446"
+      }
+    },
+    {
+      "rendered": "docker.io/kiwigrid/k8s-sidecar:2.18.0",
+      "ref": "docker.io/kiwigrid/k8s-sidecar:2.18.0@sha256:50fd64ea92f7b1091c221f5185db7566ef27e39e63277ff14cec5c1bed3b41c9",
+      "platforms": {
+        "amd64": "sha256:feebe5b3272312b289e4a56558fa0973310d4409815150140a8dd37d26c5fee6",
+        "arm64": "sha256:314850c825607bb0eb4d14b360b87e34c5683d696c658fed06a654d929c93bf7"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "PersistentVolumeClaim",
+      "Role",
+      "RoleBinding",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/50000",
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

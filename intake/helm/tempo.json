@@ -1,0 +1,63 @@
+{
+  "id": "tempo",
+  "name": "Grafana Tempo",
+  "category": "observability",
+  "tags": [
+    "tracing",
+    "grafana"
+  ],
+  "website": "https://grafana.com/oss/tempo/",
+  "description": "Store distributed traces and retrieve them by trace ID.",
+  "state": "awaiting-tests",
+  "task": "Submit a trace over OTLP and fetch it by ID.",
+  "chart": {
+    "repository": "https://grafana-community.github.io/helm-charts",
+    "evidence": "https://grafana-community.github.io/helm-charts/index.yaml",
+    "version": "3.2.2",
+    "appVersion": "3.1.2",
+    "published": "2026-12-11",
+    "archive": "https://github.com/grafana-community/helm-charts/releases/download/tempo-3.2.2/tempo-3.2.2.tgz",
+    "archiveDigest": "sha256:88ee1ed73b6b660b65ea22ad30085b139988ae96c75d03892d053b8c9dc6c0e7"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/grafana/tempo:3.1.2",
+      "ref": "docker.io/grafana/tempo:3.1.2@sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731",
+      "platforms": {
+        "amd64": "sha256:0bbb23581e6fae1f08479ecf5cca5de12d516570e27947f6b785eb8c077f2c2d",
+        "arm64": "sha256:89a68dff5668bf121531b0f6af3a5c55e5c3ebb6173ac366434709094cbe538d"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/14250",
+      "TCP/14268",
+      "TCP/3200",
+      "TCP/4317",
+      "TCP/4318",
+      "TCP/55680",
+      "TCP/55681",
+      "TCP/9411",
+      "UDP/6831",
+      "UDP/6832"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

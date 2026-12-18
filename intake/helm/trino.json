@@ -1,0 +1,59 @@
+{
+  "id": "trino",
+  "name": "Trino",
+  "category": "analytics",
+  "tags": [
+    "sql",
+    "distributed"
+  ],
+  "website": "https://trino.io/",
+  "description": "Query multiple data sources through one SQL engine.",
+  "state": "awaiting-tests",
+  "task": "Join two small fixture tables and verify the result on a worker.",
+  "chart": {
+    "repository": "https://trinodb.github.io/charts",
+    "evidence": "https://trinodb.github.io/charts/index.yaml",
+    "version": "1.45.0",
+    "appVersion": "484",
+    "published": "2026-10-18",
+    "archive": "https://github.com/trinodb/charts/releases/download/trino-1.45.0/trino-1.45.0.tgz",
+    "archiveDigest": "sha256:44d918d371fd68bded77725cf9bb1f85e6dec595d36ac156a1f42b135641f830"
+  },
+  "values": {
+    "server": {
+      "workers": 1
+    }
+  },
+  "images": [
+    {
+      "rendered": "trinodb/trino:484",
+      "ref": "trinodb/trino:484@sha256:0d22d9d4333a49dbb3194118d9a14e6726ed90f7eb76afdfe883df90a8b6ece1",
+      "platforms": {
+        "amd64": "sha256:53ae4217c7cf8447d620ac5d84c3d1f5b1f60677d1fd369ee5b6572fb08bceae",
+        "arm64": "sha256:6f2df4164960ad0fee501164e59043b300188930e885d8c5f6febc667f432935"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

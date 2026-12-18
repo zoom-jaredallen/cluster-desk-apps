@@ -1,0 +1,56 @@
+{
+  "id": "oauth2-proxy",
+  "name": "OAuth2 Proxy",
+  "category": "components",
+  "tags": [
+    "oidc",
+    "security"
+  ],
+  "website": "https://oauth2-proxy.github.io/oauth2-proxy/",
+  "description": "Require sign-in before forwarding requests to an application.",
+  "state": "awaiting-tests",
+  "task": "Verify an unauthenticated request cannot reach the upstream service.",
+  "chart": {
+    "repository": "https://oauth2-proxy.github.io/manifests",
+    "evidence": "https://artifacthub.io/packages/helm/oauth2-proxy/oauth2-proxy/10.7.4",
+    "version": "10.7.4",
+    "appVersion": "7.15.6",
+    "published": "2026-11-11",
+    "archive": "https://github.com/oauth2-proxy/manifests/releases/download/oauth2-proxy-10.7.4/oauth2-proxy-10.7.4.tgz",
+    "archiveDigest": "sha256:e860a4d4e758a584120d62c00363f15c5067f09167d19846be6034b696e1f19c"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "quay.io/oauth2-proxy/oauth2-proxy:v7.15.6",
+      "ref": "quay.io/oauth2-proxy/oauth2-proxy:v7.15.6@sha256:c3415e8660af553f5e18f5d90db050614c02493c0ac6260ac59442f6d9b12048",
+      "platforms": {
+        "amd64": "sha256:01da265f8e371e6d3043b97829e171f3e4d53f9dc3817be15fb4fc29c92fe2a6",
+        "arm64": "sha256:694eee97720cc1f211b3aaeff32e43ea5db9dd2826c00ef8f8fd2ea93ffddd12"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Secret",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/44180",
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

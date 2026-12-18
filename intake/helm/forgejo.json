@@ -1,0 +1,56 @@
+{
+  "id": "forgejo",
+  "name": "Forgejo",
+  "category": "developer",
+  "tags": [
+    "git",
+    "collaboration"
+  ],
+  "website": "https://forgejo.org/",
+  "description": "Host Git repositories, issues and code reviews.",
+  "state": "awaiting-tests",
+  "task": "Push and clone a private commit over HTTPS and deny anonymous reads.",
+  "chart": {
+    "repository": "oci://code.forgejo.org/forgejo-helm/forgejo",
+    "evidence": "https://artifacthub.io/packages/helm/forgejo-helm/forgejo/17.3.4",
+    "version": "17.3.4",
+    "appVersion": "15.0.13",
+    "published": "2026-12-11",
+    "archive": "oci://code.forgejo.org/forgejo-helm/forgejo:17.3.4",
+    "archiveDigest": "sha256:6b7c01804d48cf1fce32e6f78f8aefd7d225c20af8e5a103d2287aca39387fad",
+    "manifestDigest": "sha256:2a8488a2a887708cc84ba5fa93a22ffc28d348710db3761ac0df515a366c22e6"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "code.forgejo.org/forgejo/forgejo:15.0.13-rootless",
+      "ref": "code.forgejo.org/forgejo/forgejo:15.0.13-rootless@sha256:cbc61d715e12a8306ec1d97f9a518ac030a620abceef8f1f41c035f7444cfa15",
+      "platforms": {
+        "amd64": "sha256:02ffe73a2d25a00c0853769785ed83a18d917770ef8aecf3035216c459096c70",
+        "arm64": "sha256:76fad7c62f00597bc1d7113124fba3301d004c7fd9917b82f823bdb90c867a7e"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 4,
+    "servicePorts": [
+      "TCP/22",
+      "TCP/3000"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "id": "zammad",
+  "name": "Zammad",
+  "category": "productivity",
+  "tags": [
+    "support",
+    "team"
+  ],
+  "website": "https://zammad.org/",
+  "description": "Manage customer requests in a shared ticket queue.",
+  "state": "awaiting-tests",
+  "task": "Assign a private ticket and verify an unrelated agent cannot read it.",
+  "chart": {
+    "repository": "https://zammad.github.io/zammad-helm",
+    "evidence": "https://zammad.github.io/zammad-helm/index.yaml",
+    "version": "20.0.2",
+    "appVersion": "7.2.2-0023",
+    "published": "2026-10-27",
+    "archive": "https://github.com/zammad/zammad-helm/releases/download/zammad-20.0.2/zammad-20.0.2.tgz",
+    "archiveDigest": "sha256:cce408ba3cee8a9ddb87e532c6152f23c4b7e419d436a2d609e5aa58389375d4"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "alpine:3.24.3",
+      "ref": "alpine:3.24.3@sha256:be2656061b536c1883c4034790e21d0a09c5aaaf51968b89368a3c0371ea2c9a",
+      "platforms": {
+        "amd64": "sha256:c26612752c78b18faacd63c7d50f4592c2e7b0f25e0e20e82bd74e465c57ab0d",
+        "arm64": "sha256:e311ae748be7f56ae5cba304bc488f0786df68ee507513f654a5cc8597cffb42"
+      }
+    },
+    {
+      "rendered": "docker.io/memcached:1.6.45@sha256:2046d6d2eb7cbd59470b533a101cbd67def3e718b04eb72478306dbc804a3171",
+      "ref": "docker.io/memcached:1.6.45@sha256:2046d6d2eb7cbd59470b533a101cbd67def3e718b04eb72478306dbc804a3171",
+      "platforms": {
+        "amd64": "sha256:c9f95360aa3e64f836956defe064352c9045c54d3f2dda34590a68e042927a5f",
+        "arm64": "sha256:db1095291332bd58c0551af962f8940dce18d87e5ba4ff6ba9e2a901819d9c25"
+      }
+    },
+    {
+      "rendered": "docker.io/postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636",
+      "ref": "docker.io/postgres:18.4@sha256:a02db8cac496f15b094798a38254f14d6e00741f709360e5e00bb6668ea31636",
+      "platforms": {
+        "amd64": "sha256:4cc13dede823cab4e05290c7fb3350fb4e599ecabd9b07e6706b5d5e8f5bc929",
+        "arm64": "sha256:0826e5f2996099babb925e09fb72bf2c6eb5d187cfcae20aa9291af1612307e4"
+      }
+    },
+    {
+      "rendered": "docker.io/redis:8.10.2@sha256:97ec88159e6d7cfb5ddef9015386087d58a912de80112f06ebdfa78fa5989901",
+      "ref": "docker.io/redis:8.10.2@sha256:97ec88159e6d7cfb5ddef9015386087d58a912de80112f06ebdfa78fa5989901",
+      "platforms": {
+        "amd64": "sha256:13ad9044b4b2fd2abe4c5aad8c384b0504a71006fa33f023fc68998453a2eeca",
+        "arm64": "sha256:701d27eed8cbd5042c98ec4035146ed036c2390a31ddd9f3f617b4a5e316e12d"
+      }
+    },
+    {
+      "rendered": "ghcr.io/zammad/zammad:7.2.2-0023",
+      "ref": "ghcr.io/zammad/zammad:7.2.2-0023@sha256:6cc6553b10b8f6620227c42a17d1139351ad57aeeeac9d13de8aec935974e38d",
+      "platforms": {
+        "amd64": "sha256:f73137ab63d8e583b5618caa81162c1e4cb73254d4ad3284d222ebfe0809f2a4",
+        "arm64": "sha256:f222c05b5715d95e56ae75c34f50d1335e2ca70094b6e5137bd014f3b8263dbe"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "CronJob",
+      "Deployment",
+      "Elasticsearch",
+      "Job",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/zammad-es-es-elastic-user",
+      "Secret/zammad-postgresql-pass",
+      "Secret/zammad-redis-pass",
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 2,
+    "createdSecrets": 4,
+    "servicePorts": [
+      "TCP/11211",
+      "TCP/3000",
+      "TCP/5432",
+      "TCP/6042",
+      "TCP/6379",
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 8,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "id": "opensearch-dashboards",
+  "name": "OpenSearch Dashboards",
+  "category": "analytics",
+  "tags": [
+    "search",
+    "dashboards"
+  ],
+  "website": "https://opensearch.org/platform/opensearch-dashboards/",
+  "description": "Explore OpenSearch indexes and build visual dashboards.",
+  "state": "awaiting-tests",
+  "task": "Save a dashboard and reopen it against a restricted index.",
+  "chart": {
+    "repository": "https://opensearch-project.github.io/helm-charts",
+    "evidence": "https://opensearch-project.github.io/helm-charts/index.yaml",
+    "version": "3.10.0",
+    "appVersion": "3.10.0",
+    "published": "2026-11-18",
+    "archive": "https://github.com/opensearch-project/helm-charts/releases/download/opensearch-dashboards-3.10.0/opensearch-dashboards-3.10.0.tgz",
+    "archiveDigest": "sha256:02a1adc978fce8a1e91fe94ec328dc8fd2d51ac0ca00d497c98c5ba2b8d975d6"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "opensearchproject/opensearch-dashboards:3.10.0",
+      "ref": "opensearchproject/opensearch-dashboards:3.10.0@sha256:e4370aec7ab2eef7b99678101d0fa0c686669f3d85817bfefc97f5822ac05393",
+      "platforms": {
+        "amd64": "sha256:9ed1bbbf78ca911cedb0d265efc9d2d81a3b43b1e4ea3f878184311c51c15fb5",
+        "arm64": "sha256:ade8efe5ceb903802a20b82ab2441f17e972591fb586e821fc9edbd67332980a"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/5601",
+      "TCP/9601"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

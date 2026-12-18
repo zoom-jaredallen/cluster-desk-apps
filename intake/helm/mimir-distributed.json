@@ -1,0 +1,110 @@
+{
+  "id": "mimir-distributed",
+  "name": "Grafana Mimir",
+  "category": "observability",
+  "tags": [
+    "metrics",
+    "grafana"
+  ],
+  "website": "https://grafana.com/oss/mimir/",
+  "description": "Store and query Prometheus metrics for multiple tenants.",
+  "state": "awaiting-tests",
+  "task": "Write a metric and verify tenant isolation through the authenticated gateway.",
+  "chart": {
+    "repository": "https://grafana.github.io/helm-charts",
+    "evidence": "https://grafana.github.io/helm-charts/index.yaml",
+    "version": "6.2.3",
+    "appVersion": "3.2.7",
+    "published": "2026-11-30",
+    "archive": "https://github.com/grafana/helm-charts/releases/download/mimir-distributed-6.2.3/mimir-distributed-6.2.3.tgz",
+    "archiveDigest": "sha256:3793f0d0fbe6a4ee8ba3a9c7f88e858cfa5864d0926ee61e729e1f2200a06e63"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/apache/kafka-native:4.1.0",
+      "ref": "docker.io/apache/kafka-native:4.1.0@sha256:9a9d16e608944f8f7d30c75c5a5fec0d59f44893f27536b4f0cd6f19ae09164d",
+      "platforms": {
+        "amd64": "sha256:65d2078ae11c42356d3da7a088b96faab3faca3e738856df1a1829ae3829d9e2",
+        "arm64": "sha256:5db120ac3fc7da84697df2f67c72f280e2d4b3bd07e8af67f591ea388d75dd9d"
+      }
+    },
+    {
+      "rendered": "docker.io/grafana/mimir:3.2.7",
+      "ref": "docker.io/grafana/mimir:3.2.7@sha256:f040b3af6573f8f84403888ff121b45f0d981369622a5f93740d157367346fa6",
+      "platforms": {
+        "amd64": "sha256:6d2550b38c443e4f6b93af5b4fa675ffd6053f1415bc850cd59093f9d3f48069",
+        "arm64": "sha256:1f2bc3a47d0e6135c6a323c9c0447f4df4656024dc06c1d9ab623cb9834802db"
+      }
+    },
+    {
+      "rendered": "docker.io/grafana/rollout-operator:v0.38.1",
+      "ref": "docker.io/grafana/rollout-operator:v0.38.1@sha256:32fe838b79ddc075eaa66d2ff88da7d31ba31c5d656cafbcafe3026d7f81f951",
+      "platforms": {
+        "amd64": "sha256:dce8bf3a8c5b5ac668e86cf468e8c0797a613d356f474ea9481606b5a2f1fc38",
+        "arm64": "sha256:6d452c3947d6c85bc5140a9cd92e4b43b57e27d2a575f0a0b3d897cca1a8eabd"
+      }
+    },
+    {
+      "rendered": "docker.io/nginxinc/nginx-unprivileged:1.29-alpine",
+      "ref": "docker.io/nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6",
+      "platforms": {
+        "amd64": "sha256:8059701048a6cc7d64e8ab2812a44be70161bfa9ecfc01d69e95b8ff2a648705",
+        "arm64": "sha256:e7726cdbcdc432fc8c0b94a227908085ac77f0f27141e790caaae496ceb104c0"
+      }
+    },
+    {
+      "rendered": "pgsty/silo:RELEASE.2026-09-03T13-18-01Z",
+      "ref": "pgsty/silo:RELEASE.2026-09-03T13-18-01Z@sha256:b616a0cf8cb281e7e6bb3c9b1fb53875b4016a2878223925541c18f82d6c5ca3",
+      "platforms": {
+        "amd64": "sha256:885275e0f42acfdf80304c577d2e46c2c3978a276619d60b9eedd7486f104b30",
+        "arm64": "sha256:c35123a06f2147372523ffc5ce42a0efc4a239405481cbc2a3534bd883257b06"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "CustomResourceDefinition",
+      "Deployment",
+      "Job",
+      "MutatingWebhookConfiguration",
+      "PersistentVolumeClaim",
+      "PodDisruptionBudget",
+      "Role",
+      "RoleBinding",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet",
+      "ValidatingWebhookConfiguration"
+    ],
+    "hooks": 1,
+    "externalServices": 0,
+    "externalInputs": [
+      "ConfigMap/mimir-distributed-minio",
+      "Secret/mimir-distributed-minio"
+    ],
+    "createdClaims": 10,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/443",
+      "TCP/7946",
+      "TCP/80",
+      "TCP/8080",
+      "TCP/9000",
+      "TCP/9001",
+      "TCP/9092",
+      "TCP/9093",
+      "TCP/9094",
+      "TCP/9095"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 20,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 5
+  }
+}

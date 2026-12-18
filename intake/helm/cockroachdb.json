@@ -1,0 +1,88 @@
+{
+  "id": "cockroachdb",
+  "name": "CockroachDB",
+  "category": "databases",
+  "tags": [
+    "sql",
+    "distributed"
+  ],
+  "website": "https://www.cockroachlabs.com/",
+  "description": "Store relational data in a distributed SQL database.",
+  "state": "awaiting-tests",
+  "task": "Commit a transaction over TLS and verify rollback of a second transaction.",
+  "chart": {
+    "repository": "https://charts.cockroachdb.com",
+    "evidence": "https://charts.cockroachdb.com/index.yaml",
+    "version": "23.0.4",
+    "appVersion": "26.4.3",
+    "published": "2026-12-16",
+    "archive": "https://charts.cockroachdb.com/cockroachdb-23.0.4.tgz",
+    "archiveDigest": "sha256:6c17989c4a5065b0ebd2596440fe0eed4353443f9cec68cfe810f644e4a1c58d"
+  },
+  "values": {
+    "tls": {
+      "copyCerts": {
+        "image": "busybox:1.38.0"
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "busybox:1.38.0",
+      "ref": "busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5",
+      "platforms": {
+        "amd64": "sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339",
+        "arm64": "sha256:5516c7597abcdb5e2e266dc8a8a7347621cd98a74be46e9006b9f3626f8cf83b"
+      }
+    },
+    {
+      "rendered": "cockroachdb/cockroach:v26.4.3",
+      "ref": "cockroachdb/cockroach:v26.4.3@sha256:e65ed42aecf4ff3090301a06c3bfcc1e7a079bc97878cefb844b7b811f40c764",
+      "platforms": {
+        "amd64": "sha256:04538676c25f31a1c83d95638d4c7f07f56a9a8b3542addf8a990ea3ed13b81b",
+        "arm64": "sha256:26a56816f3a8e02f7b68c97cdcf8d0c8f60c6006064db8185d708449ca8051f2"
+      }
+    },
+    {
+      "rendered": "docker.io/cockroachdb/cockroach-self-signer-cert:1.15",
+      "ref": "docker.io/cockroachdb/cockroach-self-signer-cert:1.15@sha256:eadac35bc7a69cf8a4301c331172abc0e22ef595dbafc16038f0aae49d4fa103",
+      "platforms": {
+        "amd64": "sha256:b2ee9c5d352f78f2de4b12552b1c49b49b5d2557158c4c7679d241b69559fb08",
+        "arm64": "sha256:e019921bb3b596f441ee1796a97894eb43c3c77eef0efc20000fe12824d56694"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "CronJob",
+      "Job",
+      "PodDisruptionBudget",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 6,
+    "externalServices": 0,
+    "externalInputs": [
+      "PersistentVolumeClaim/datadir",
+      "Secret/cockroachdb-client-secret",
+      "Secret/cockroachdb-node-secret",
+      "ServiceAccount/cockroachdb-self-signer"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/26257",
+      "TCP/8080"
+    ],
+    "activeSchedules": 2,
+    "hostAccess": 0,
+    "unverifiedAccounts": 6,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 3
+  }
+}

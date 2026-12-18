@@ -1,0 +1,92 @@
+{
+  "id": "milvus",
+  "name": "Milvus",
+  "category": "databases",
+  "tags": [
+    "ai",
+    "vectors"
+  ],
+  "website": "https://milvus.io/",
+  "description": "Find similar items by searching a database of embeddings.",
+  "state": "awaiting-tests",
+  "task": "Insert three vectors and confirm the nearest match after reloading the collection.",
+  "chart": {
+    "repository": "https://zilliztech.github.io/milvus-helm",
+    "evidence": "https://zilliztech.github.io/milvus-helm/index.yaml",
+    "version": "5.0.38",
+    "appVersion": "3.0.8",
+    "published": "2026-12-16",
+    "archive": "https://github.com/zilliztech/milvus-helm/releases/download/milvus-5.0.38/milvus-5.0.38.tgz",
+    "archiveDigest": "sha256:efb7c8cc93ae67d799e0bd2ecd41e93a31029f992c7471eb63c6262d2be8f03f"
+  },
+  "values": {
+    "cluster": {
+      "enabled": false
+    },
+    "pulsarv3": {
+      "enabled": false
+    },
+    "pulsar": {
+      "enabled": false
+    },
+    "standalone": {
+      "messageQueue": "rocksmq"
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/milvusdb/etcd:3.5.25-r2",
+      "ref": "docker.io/milvusdb/etcd:3.5.25-r2@sha256:103c470ff624f1aa781e62eca9ed36c41f716c9ff837434148c3fa94183a2225",
+      "platforms": {
+        "amd64": "sha256:7c19564f4a0b92e7ff8b0bae4cd8ceab7a258b453f9f2a5356db909b6f851ed6",
+        "arm64": "sha256:00e6025158383cc8817e8fc165f44f774c7d8594814a9e3108f8d485763a53c3"
+      }
+    },
+    {
+      "rendered": "milvusdb/milvus:v3.0.8",
+      "ref": "milvusdb/milvus:v3.0.8@sha256:39abb1ad0b8672e97c2ed9befad7cae08bbc02e78c5e78bbd20f2d192dbad470",
+      "platforms": {
+        "amd64": "sha256:83995ce2a06b2c94b399b364dec053d3d2cd59733945f2a7cb91a0cf5a6ca6ec",
+        "arm64": "sha256:7296f85ab4ac40032fcce6a0107e915e35ac5ba078a60c879fe65b8fb68aaec7"
+      }
+    },
+    {
+      "rendered": "milvusdb/minio:RELEASE.2024-12-18T13-15-44Z",
+      "ref": "milvusdb/minio:RELEASE.2024-12-18T13-15-44Z@sha256:1dce27c494a16bae114774f1cec295493f3613142713130c2d22dd5696be6ad3",
+      "platforms": {
+        "arm64": "sha256:dca4c608031e569387ebb9dbc5738542a4ddd68f57464c1f7ad5a2d31cefcb8d",
+        "amd64": "sha256:34c8e2f52a5984492555427fee07254c80036bdb7079bb91679232abd7a4fa20"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 3,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/19530",
+      "TCP/2379",
+      "TCP/2380",
+      "TCP/9000",
+      "TCP/9091"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 3,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 3
+  }
+}

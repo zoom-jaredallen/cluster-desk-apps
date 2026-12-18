@@ -1,0 +1,76 @@
+{
+  "id": "kestra",
+  "name": "Kestra",
+  "category": "automation",
+  "tags": [
+    "workflows",
+    "scheduling"
+  ],
+  "website": "https://kestra.io/",
+  "description": "Schedule workflows and inspect each task's inputs and results.",
+  "state": "awaiting-tests",
+  "task": "Run a local output task with container execution disabled and read the result.",
+  "chart": {
+    "repository": "https://helm.kestra.io",
+    "evidence": "https://artifacthub.io/packages/helm/kestra/kestra/2.1.0",
+    "version": "2.1.0",
+    "appVersion": "v2.1.0",
+    "published": "2026-12-01",
+    "archive": "https://helm.kestra.io/kestra-2.1.0.tgz",
+    "archiveDigest": "sha256:6acc4aecb8faad083527d7972f2fc9f81fbe4231f68249f7a95196ced495e613"
+  },
+  "values": {
+    "configurations": {
+      "application": {
+        "kestra": {
+          "server": {
+            "basicAuth": {
+              "enabled": true
+            }
+          }
+        }
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker:dind-rootless",
+      "ref": "docker:dind-rootless@sha256:e56c5ebc87cf108b571f65b11955793eeeda593c7ef40565e368a222c28f9ad9",
+      "platforms": {
+        "amd64": "sha256:24fc2980cf7bff010d111b5afe9c96a0fc8c0aa8423c4b8f5b0369a0465ad8e3",
+        "arm64": "sha256:f2facee8700fd9d5387a5fbd64c126bd161ce853ed28f110fa7bd67738466757"
+      }
+    },
+    {
+      "rendered": "kestra/kestra:v2.1.0",
+      "ref": "kestra/kestra:v2.1.0@sha256:8c147902ddba73aa0937664325f5634746ee77dab413b31c427e166c5a339b93",
+      "platforms": {
+        "amd64": "sha256:0b2e3e466ad40f6c60baa1bbe1b52502252cd9a3e2ea7dd95fd554890495ba1c",
+        "arm64": "sha256:53f2892fd63be6dba3ba3865698b2addc97e8ff8fc46daab8c4e3d83431fa728"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/50051",
+      "TCP/8080",
+      "TCP/8081"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 1,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

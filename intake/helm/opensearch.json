@@ -1,0 +1,70 @@
+{
+  "id": "opensearch",
+  "name": "OpenSearch",
+  "category": "databases",
+  "tags": [
+    "search",
+    "logs"
+  ],
+  "website": "https://opensearch.org/",
+  "description": "Index documents and search their text and structured fields.",
+  "state": "awaiting-tests",
+  "task": "Index sample documents and verify a filtered search over TLS.",
+  "chart": {
+    "repository": "https://opensearch-project.github.io/helm-charts",
+    "evidence": "https://opensearch-project.github.io/helm-charts/index.yaml",
+    "version": "3.11.0",
+    "appVersion": "3.10.1",
+    "published": "2026-11-25",
+    "archive": "https://github.com/opensearch-project/helm-charts/releases/download/opensearch-3.11.0/opensearch-3.11.0.tgz",
+    "archiveDigest": "sha256:ea0330deb142151c9a6378edb2e63bfdbc351b01fc62ac6d0fd1bdb2ddb9fb5d"
+  },
+  "values": {
+    "singleNode": true,
+    "persistence": {
+      "image": "busybox",
+      "imageTag": "1.38.0"
+    }
+  },
+  "images": [
+    {
+      "rendered": "busybox:1.38.0",
+      "ref": "busybox:1.38.0@sha256:850f8d5ddea5167d5818f023fbbf809d9dcffc9d3c844e597e26b27b401ab7d5",
+      "platforms": {
+        "amd64": "sha256:60b3536cdae28c42a469bc8291dbedbf721fee7507b4ddb0f6e1b8a79e88e339",
+        "arm64": "sha256:5516c7597abcdb5e2e266dc8a8a7347621cd98a74be46e9006b9f3626f8cf83b"
+      }
+    },
+    {
+      "rendered": "opensearchproject/opensearch:3.10.1",
+      "ref": "opensearchproject/opensearch:3.10.1@sha256:e4376b22e50c281676aba06a35eefcb28c6481d956ac751c71f2a4551eb4a108",
+      "platforms": {
+        "amd64": "sha256:974a7845a8bec50483d0e6151e3feb55e861406a7da57228e39e9bbab7f9e2ee",
+        "arm64": "sha256:97bc5ff0d065db5fe152880ec0543d4202985a5aac96cd29bcaf646894b42bc1"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "PodDisruptionBudget",
+      "Service",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/9200",
+      "TCP/9300",
+      "TCP/9600"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

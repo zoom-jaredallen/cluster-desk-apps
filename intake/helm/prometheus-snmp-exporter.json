@@ -1,0 +1,55 @@
+{
+  "id": "prometheus-snmp-exporter",
+  "name": "SNMP Exporter",
+  "category": "components",
+  "tags": [
+    "prometheus",
+    "snmp"
+  ],
+  "website": "https://github.com/prometheus/snmp_exporter/",
+  "description": "Collect network device metrics using SNMP.",
+  "state": "awaiting-tests",
+  "task": "Read a known counter from an isolated SNMP simulator.",
+  "chart": {
+    "repository": "https://prometheus-community.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/prometheus-community/prometheus-snmp-exporter/9.22.0",
+    "version": "9.22.0",
+    "appVersion": "v0.31.0",
+    "published": "2026-12-15",
+    "archive": "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-snmp-exporter-9.22.0/prometheus-snmp-exporter-9.22.0.tgz",
+    "archiveDigest": "sha256:92d6505588ce1d41b60809311d0b0a135edd01ae50933a05cb2bac45fcb1526f"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "quay.io/prometheus/snmp-exporter:v0.31.0",
+      "ref": "quay.io/prometheus/snmp-exporter:v0.31.0@sha256:e5f1aba929145cea2a3bad89c29959efaec0dc26fb87e3761414616a1a392c1c",
+      "platforms": {
+        "amd64": "sha256:212ccb0e0c45c19f2992cc729bd4ddd9af3562cc96761bf5202c9576221e740e",
+        "arm64": "sha256:92cdb65279d526371a8078f4a4df6b6f9f340304aff6dca26a0ba7da72ee3459"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/9116"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

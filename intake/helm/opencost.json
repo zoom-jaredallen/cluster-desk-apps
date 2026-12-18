@@ -1,0 +1,66 @@
+{
+  "id": "opencost",
+  "name": "OpenCost",
+  "category": "monitoring",
+  "tags": [
+    "cost",
+    "kubernetes"
+  ],
+  "website": "https://www.opencost.io/",
+  "description": "Estimate Kubernetes resource costs by workload and namespace.",
+  "state": "awaiting-tests",
+  "task": "Compare a namespace allocation with known fixture metrics.",
+  "chart": {
+    "repository": "https://opencost.github.io/opencost-helm-chart",
+    "evidence": "https://artifacthub.io/packages/helm/opencost/opencost/2.5.36",
+    "version": "2.5.36",
+    "appVersion": "1.121.5",
+    "published": "2026-12-10",
+    "archive": "https://github.com/opencost/opencost-helm-chart/releases/download/opencost-2.5.36/opencost-2.5.36.tgz",
+    "archiveDigest": "sha256:b4e638ec0ea751faa30a720428957d9c520329c834d7d39b16d3bf91abdb8df7"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/opencost/opencost-ui:1.121.5@sha256:ead6e6dc09c84b34aeb850dfeef84dca9410c9d85fe980d2359a66a14ccde809",
+      "ref": "ghcr.io/opencost/opencost-ui:1.121.5@sha256:ead6e6dc09c84b34aeb850dfeef84dca9410c9d85fe980d2359a66a14ccde809",
+      "platforms": {
+        "amd64": "sha256:acb6ace92de5b3b00d8100bd670bdff0932b52da010d24ecd7a0e67ab54dd25e",
+        "arm64": "sha256:f47c099af6a2f318cec4f0c07a7faa1b3bd7907b9aa72a0420e24a993d87b246"
+      }
+    },
+    {
+      "rendered": "ghcr.io/opencost/opencost:1.121.5@sha256:29e7becb7b04b935d85031c7fb43bb3731b53899b3f05353c83c5850619ade3e",
+      "ref": "ghcr.io/opencost/opencost:1.121.5@sha256:29e7becb7b04b935d85031c7fb43bb3731b53899b3f05353c83c5850619ade3e",
+      "platforms": {
+        "amd64": "sha256:3c0a0f0de4b6e24aaa7e454b03341f690f9e3fa204c4eacbc170a5d15afdf7d2",
+        "arm64": "sha256:89678a126ea75ffc7e000d59ebd1d330483aeacbcc57669d42a4487902f31a86"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8081",
+      "TCP/9003",
+      "TCP/9090"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 0
+  }
+}

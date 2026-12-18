@@ -1,0 +1,91 @@
+{
+  "id": "penpot",
+  "name": "Penpot",
+  "category": "productivity",
+  "tags": [
+    "design",
+    "team"
+  ],
+  "website": "https://penpot.app/",
+  "description": "Design interfaces and share interactive prototypes with collaborators.",
+  "state": "awaiting-tests",
+  "task": "Save a design and verify a viewer can open it without editing it.",
+  "chart": {
+    "repository": "https://helm.penpot.app",
+    "evidence": "https://artifacthub.io/packages/helm/penpot/penpot/1.17.0",
+    "version": "1.17.0",
+    "appVersion": "2.20.0",
+    "published": "2026-12-10",
+    "archive": "https://github.com/penpot/penpot-helm/releases/download/penpot-1.17.0/penpot-1.17.0.tgz",
+    "archiveDigest": "sha256:901b6d196e9b339489b241dbbee606911c70b6d031dcfdf252cb9d59737a6b0d"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "penpotapp/admin-console:2.20.0",
+      "ref": "penpotapp/admin-console:2.20.0@sha256:a63f5abc131274612235360ae94e062cda3f7c9dd2a05c097ebd9cbe18779e39",
+      "platforms": {
+        "amd64": "sha256:8701b2539f5a60f4a65bae13c94c6951708165ea59301c1ecbd68092bffc00d3",
+        "arm64": "sha256:67cab4e8d457dcd2efbb4036ffbf7651e858f52ead1501a602919b174e419ece"
+      }
+    },
+    {
+      "rendered": "penpotapp/backend:2.20.0",
+      "ref": "penpotapp/backend:2.20.0@sha256:0a851b670861bc58386c352bfa3b951af3b55842510951cb44a2c8019f7e5291",
+      "platforms": {
+        "amd64": "sha256:a2d70713267e46a8d196b2993ef94d194335ef3eb9c81266640a0142a3defaa9",
+        "arm64": "sha256:c3a52175ec5459ed0e9b4f78ba83e6a19b9f67748e53ba3a659a21abf35d7ec9"
+      }
+    },
+    {
+      "rendered": "penpotapp/exporter:2.20.0",
+      "ref": "penpotapp/exporter:2.20.0@sha256:0f9594701fbdf085a1c143baf3660ff0c17db864201b4c2a7657651a29a5fe75",
+      "platforms": {
+        "amd64": "sha256:7a7374a251c9401371aa720c28ab5e150a94ad0a00201eeda53b012864459af2",
+        "arm64": "sha256:a0122d4ca22c6c48a136e2d7b9f4bcb16d9c69ffe28036298afcc6217b0507c5"
+      }
+    },
+    {
+      "rendered": "penpotapp/frontend:2.20.0",
+      "ref": "penpotapp/frontend:2.20.0@sha256:5b4669098f62e3d4dffc1fb692322bb3a2e9ba2c9c8f314ae093e45841e2306e",
+      "platforms": {
+        "amd64": "sha256:a8dbddd09a181eaa0c65e3f644d414c266c06174afd43567759a2076b9c6e5d2",
+        "arm64": "sha256:9ce2d759ae0b54bab0b963f99cc35feb3810bd158a32906b21ed7c07d9a9e340"
+      }
+    },
+    {
+      "rendered": "penpotapp/mcp:2.20.0",
+      "ref": "penpotapp/mcp:2.20.0@sha256:b47fb79fb8db9c2a15a4be6325a758f9d0c0ea6683967c73229266ba37b75f55",
+      "platforms": {
+        "amd64": "sha256:1617ea99f7686fb0a4806e03085a132aba01cbba60fceb4dae4eb3772fcf1677",
+        "arm64": "sha256:780bdf34dbb51e5c08ed0d1fffbc2653acf338bc41fb613907b91cf164bdf26f"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/3000",
+      "TCP/4401",
+      "TCP/4402",
+      "TCP/6060",
+      "TCP/6061",
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 5,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 5
+  }
+}

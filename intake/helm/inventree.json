@@ -1,0 +1,64 @@
+{
+  "id": "inventree",
+  "name": "InvenTree",
+  "category": "productivity",
+  "tags": [
+    "inventory",
+    "parts"
+  ],
+  "website": "https://inventree.org/",
+  "description": "Track parts, stock levels and bills of materials.",
+  "state": "awaiting-tests",
+  "task": "Move a test part between bins and check the stock ledger.",
+  "chart": {
+    "repository": "https://inventree.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/inventree/inventree/0.4.44",
+    "version": "0.4.44",
+    "appVersion": "1.7.6",
+    "published": "2026-12-10",
+    "archive": "https://github.com/inventree/helm-charts/releases/download/inventree-0.4.44/inventree-0.4.44.tgz",
+    "archiveDigest": "sha256:5162a666cb972509ce79430a2589ca5c281049b172062ef211b49493289c2d3d"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "inventree/inventree:1.7.6",
+      "ref": "inventree/inventree:1.7.6@sha256:f41bf1b301a50533a07a9d83450284b19cdde0a3e586e5f8048d0122e5d7521a",
+      "platforms": {
+        "amd64": "sha256:0a8bcc472a645b1159f418d6207ca04de84aead33236e390b5bd440703f1667f",
+        "arm64": "sha256:66e2bad868e4766dfe5bf53da84fcb252fed487bc7ccf316d97ecfd7e207fdef"
+      }
+    },
+    {
+      "rendered": "nginx:stable",
+      "ref": "nginx:stable@sha256:2ece2c0e9b7e6585b9877609bb3d843d8fd336abc61a05b5b11661e313fdc442",
+      "platforms": {
+        "amd64": "sha256:c3f899dfd6a13c4ef53d4337cd87a0cef3f0cd8c908dd6f37ba72caefa06bfbe",
+        "arm64": "sha256:4eaf81313711e9c756fd525f86197a9316191108584dff1312777c645858e4fa"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/80",
+      "TCP/8000"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "fluentd",
+  "name": "Fluentd",
+  "category": "components",
+  "tags": [
+    "logs",
+    "telemetry"
+  ],
+  "website": "https://www.fluentd.org/",
+  "description": "Collect and transform logs before routing them to storage.",
+  "state": "awaiting-tests",
+  "task": "Transform a local log event and verify its destination.",
+  "chart": {
+    "repository": "https://fluent.github.io/helm-charts",
+    "evidence": "https://fluent.github.io/helm-charts/index.yaml",
+    "version": "0.6.0",
+    "appVersion": "1.19.3",
+    "published": "2026-08-14",
+    "archive": "https://github.com/fluent/helm-charts/releases/download/fluentd-0.6.0/fluentd-0.6.0.tgz",
+    "archiveDigest": "sha256:0e3ca3829c695e8b6f13d314b45d4c46329a5e6549fb264db037fef8f2be1bb8"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "fluent/fluentd-kubernetes-daemonset:v1.19.3-debian-elasticsearch7-1.1",
+      "ref": "fluent/fluentd-kubernetes-daemonset:v1.19.3-debian-elasticsearch7-1.1@sha256:de9cf5f1127acaeec49cd53e183b0840eb3a544c74d6c4c70bb217fa3c510582",
+      "platforms": {
+        "amd64": "sha256:83fcd5ebbf446d9bd20f1bc41d1beb50f9681e3f07f2f4511a039d4a1c44f014",
+        "arm64": "sha256:da70ee8d3983ecaf6961b55d97acc6ff852e55e2bdef4c95fecb29fc58bbd3f8"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "DaemonSet",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/24231"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 1,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

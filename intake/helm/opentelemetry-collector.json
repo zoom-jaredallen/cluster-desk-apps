@@ -1,0 +1,64 @@
+{
+  "id": "opentelemetry-collector",
+  "name": "OpenTelemetry Collector",
+  "category": "components",
+  "tags": [
+    "telemetry",
+    "tracing"
+  ],
+  "website": "https://opentelemetry.io/docs/collector/",
+  "description": "Receive, process and export application telemetry.",
+  "state": "awaiting-tests",
+  "task": "Receive a test trace and export it to a private sink.",
+  "chart": {
+    "repository": "https://open-telemetry.github.io/opentelemetry-helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/opentelemetry-helm/opentelemetry-collector/0.185.0",
+    "version": "0.185.0",
+    "appVersion": "0.167.0",
+    "published": "2026-12-14",
+    "archive": "https://github.com/open-telemetry/opentelemetry-helm-charts/releases/download/opentelemetry-collector-0.185.0/opentelemetry-collector-0.185.0.tgz",
+    "archiveDigest": "sha256:1e08fcd694075ee659d50ff4e48e5757d08481861e2c3bd3d7785b55b430dcd1"
+  },
+  "values": {
+    "mode": "deployment",
+    "image": {
+      "repository": "otel/opentelemetry-collector-k8s"
+    }
+  },
+  "images": [
+    {
+      "rendered": "otel/opentelemetry-collector-k8s:0.167.0",
+      "ref": "otel/opentelemetry-collector-k8s:0.167.0@sha256:53f16a8cca602d54c74f5f54da68911ee3a18c04a7ad3be7ef8ec5877c50fa51",
+      "platforms": {
+        "amd64": "sha256:6a269847d8d03f20aedfb8f87ffb452928ff969f91563e36f2ccc36bdec94147",
+        "arm64": "sha256:3fc26f2a556f1959edb9b21b6f266ffe76a726445e526d3245904e6aee7a94a5"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/14250",
+      "TCP/14268",
+      "TCP/4317",
+      "TCP/4318",
+      "TCP/9411",
+      "UDP/6831"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

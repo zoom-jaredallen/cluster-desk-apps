@@ -1,0 +1,114 @@
+{
+  "id": "loki",
+  "name": "Grafana Loki",
+  "category": "observability",
+  "tags": [
+    "logs",
+    "grafana"
+  ],
+  "website": "https://grafana.com/oss/loki/",
+  "description": "Store and query logs using labels and LogQL.",
+  "state": "awaiting-tests",
+  "task": "Push a labeled log line and retrieve it by label after restart.",
+  "chart": {
+    "repository": "https://grafana-community.github.io/helm-charts",
+    "evidence": "https://grafana-community.github.io/helm-charts/index.yaml",
+    "version": "22.4.0",
+    "appVersion": "3.7.11",
+    "published": "2026-12-17",
+    "archive": "https://github.com/grafana-community/helm-charts/releases/download/loki-22.4.0/loki-22.4.0.tgz",
+    "archiveDigest": "sha256:f01e73e3514e2cd2cb67da5228d7d78d1e8dfa0bb1cfe283e6afbc5fad13860d"
+  },
+  "values": {
+    "loki": {
+      "commonConfig": {
+        "replication_factor": 1
+      },
+      "storage": {
+        "type": "filesystem"
+      },
+      "schemaConfig": {
+        "configs": [
+          {
+            "from": "2024-01-01",
+            "store": "tsdb",
+            "object_store": "filesystem",
+            "schema": "v13",
+            "index": {
+              "prefix": "index_",
+              "period": "24h"
+            }
+          }
+        ]
+      }
+    },
+    "singleBinary": {
+      "replicas": 1
+    },
+    "chunksCache": {
+      "enabled": false
+    },
+    "resultsCache": {
+      "enabled": false
+    },
+    "lokiCanary": {
+      "enabled": false
+    },
+    "test": {
+      "enabled": false
+    },
+    "write": {
+      "replicas": 0
+    },
+    "read": {
+      "replicas": 0
+    },
+    "backend": {
+      "replicas": 0
+    },
+    "gateway": {
+      "enabled": false
+    },
+    "sidecar": {
+      "rules": {
+        "enabled": false
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "docker.io/grafana/loki:3.7.11",
+      "ref": "docker.io/grafana/loki:3.7.11@sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e",
+      "platforms": {
+        "amd64": "sha256:a553c31d41ebd82bc676c87835bbfd6d7625b5382d1884fe124fc81de01c3461",
+        "arm64": "sha256:a9d83124c7e145c5829ba41899ae369a1d311f65a6eb01f4b4f5a6a09b9c24dc"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/3100",
+      "TCP/7946",
+      "TCP/9095",
+      "TCP/9096"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

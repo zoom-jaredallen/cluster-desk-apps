@@ -1,0 +1,88 @@
+{
+  "id": "consul",
+  "name": "Consul",
+  "category": "components",
+  "tags": [
+    "discovery",
+    "networking"
+  ],
+  "website": "https://developer.hashicorp.com/consul/",
+  "description": "Register services and look up healthy endpoints.",
+  "state": "awaiting-tests",
+  "task": "Resolve a private fixture service and verify removal on deregistration.",
+  "chart": {
+    "repository": "https://helm.releases.hashicorp.com",
+    "evidence": "https://helm.releases.hashicorp.com/index.yaml",
+    "version": "2.1.1",
+    "appVersion": "2.1.1",
+    "published": "2026-12-03",
+    "archive": "https://helm.releases.hashicorp.com/consul-2.1.1.tgz",
+    "archiveDigest": "sha256:6048d1f4a4a6a1986ede38c94683cfba2a54c679c10454a7feb24e8f9a8d45d6"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "hashicorp/consul-k8s-control-plane:2.1.1",
+      "ref": "hashicorp/consul-k8s-control-plane:2.1.1@sha256:c550b1978d2e23bb8e6a868db07a895e5839b9f71acfe5fcc11707bef7936daf",
+      "platforms": {
+        "amd64": "sha256:864c78a81ae3836825629b5a115b9c1ff2f9d95bbc1b843295ac154204331ad3",
+        "arm64": "sha256:15adb214fd253c5da9d32df278facef12619b0d8923bb196fcb8e0e7999811f5"
+      }
+    },
+    {
+      "rendered": "hashicorp/consul:2.1.1",
+      "ref": "hashicorp/consul:2.1.1@sha256:a88c5e1c766c8060c70310127b045ab9073b97e7bbeb81da63906c8e23738e04",
+      "platforms": {
+        "amd64": "sha256:7b9b361afbb5f6017e2a35238f4245cc8e47bfc55b724b6feb3aa64f1112c129",
+        "arm64": "sha256:2b4d0d924c3307bb1476586fcfb0f4ebfa98673202ef45de3f7e59f02497ed9e"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "CustomResourceDefinition",
+      "Deployment",
+      "Job",
+      "MutatingWebhookConfiguration",
+      "PodDisruptionBudget",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet",
+      "ValidatingWebhookConfiguration"
+    ],
+    "hooks": 9,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/consul-consul-connect-inject-webhook-cert",
+      "ServiceAccount/consul-consul-ai-cleanup",
+      "ServiceAccount/consul-consul-feature-gate-set"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/443",
+      "TCP/53",
+      "TCP/80",
+      "TCP/8300",
+      "TCP/8301",
+      "TCP/8302",
+      "TCP/8500",
+      "TCP/8502",
+      "TCP/8600",
+      "UDP/53",
+      "UDP/8301",
+      "UDP/8302",
+      "UDP/8600"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 8,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

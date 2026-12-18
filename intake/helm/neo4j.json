@@ -1,0 +1,65 @@
+{
+  "id": "neo4j",
+  "name": "Neo4j",
+  "category": "databases",
+  "tags": [
+    "graph",
+    "cypher"
+  ],
+  "website": "https://neo4j.com/",
+  "description": "Explore relationships between people, devices or other connected records.",
+  "state": "awaiting-tests",
+  "task": "Create a pair of linked nodes and traverse the relationship with Cypher.",
+  "chart": {
+    "repository": "https://helm.neo4j.com/neo4j",
+    "evidence": "https://helm.neo4j.com/neo4j/index.yaml",
+    "version": "2026.11.0",
+    "appVersion": "2026.11.0",
+    "published": "2026-12-11",
+    "archive": "https://helm.neo4j.com/neo4j/neo4j-2026.11.0.tgz",
+    "archiveDigest": "sha256:b995bad55fe71ffebd58b9000ae1a2dc45b0eb61519fd72ca102149a530135dd"
+  },
+  "values": {
+    "neo4j": {
+      "name": "neo4j"
+    },
+    "volumes": {
+      "data": {
+        "mode": "defaultStorageClass"
+      }
+    }
+  },
+  "images": [
+    {
+      "rendered": "neo4j:2026.11.0",
+      "ref": "neo4j:2026.11.0@sha256:c105b85158dc45022ad53f976d59feb00502d128292f1b75fe61aaa13b4847a2",
+      "platforms": {
+        "amd64": "sha256:1d3f7f7ac5e7786b674675fbc2868fab48c0468aa6a09c7f2948c99ea9c36699",
+        "arm64": "sha256:11123feb5fe4e7250d9214cfdbafab2c27d1deca8ce45fd3d7236702d7c1900e"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Secret",
+      "Service",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 1,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/7473",
+      "TCP/7474",
+      "TCP/7687"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

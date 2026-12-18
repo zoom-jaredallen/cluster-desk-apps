@@ -1,0 +1,50 @@
+{
+  "id": "gitlab-runner",
+  "name": "GitLab Runner",
+  "category": "components",
+  "tags": [
+    "ci",
+    "developer"
+  ],
+  "website": "https://docs.gitlab.com/runner/",
+  "description": "Run pipeline jobs from a GitLab instance.",
+  "state": "awaiting-tests",
+  "task": "Run a restricted local project job without a Docker socket or privileged container.",
+  "chart": {
+    "repository": "https://charts.gitlab.io",
+    "evidence": "https://charts.gitlab.io/index.yaml",
+    "version": "0.96.0",
+    "appVersion": "19.7.0",
+    "published": "2026-12-16",
+    "archive": "https://gitlab-charts.s3.amazonaws.com/gitlab-runner-0.96.0.tgz",
+    "archiveDigest": "sha256:e5f3aab398fcc1d8bd4b76b289e18c428b6a7f6a9fbe2d5bfa1c138b02633d0e"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "registry.gitlab.com/gitlab-org/gitlab-runner:alpine-v19.7.0",
+      "ref": "registry.gitlab.com/gitlab-org/gitlab-runner:alpine-v19.7.0@sha256:d98406bb9822398c685e22861fb70a0305f9bb6cd6c36138f862de91a4d7ead3",
+      "platforms": {
+        "amd64": "sha256:8aab3e34a0d7c0058db36035a41288edad57a654cf73ed6fb862b053a505f34d",
+        "arm64": "sha256:4cc6e4df133502d86979c7d50079217cdc374f96d52dd9c0cb80a37a71d93414"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

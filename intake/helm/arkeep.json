@@ -1,0 +1,62 @@
+{
+  "id": "arkeep",
+  "name": "Arkeep",
+  "category": "storage",
+  "tags": [
+    "backups",
+    "home-lab"
+  ],
+  "website": "https://arkeep.io/",
+  "description": "Manage backup jobs for self-hosted services from one dashboard.",
+  "state": "awaiting-tests",
+  "task": "Back up a synthetic folder and restore its checksum to a separate location.",
+  "chart": {
+    "repository": "oci://ghcr.io/arkeep-io/charts/arkeep",
+    "evidence": "https://artifacthub.io/packages/helm/arkeep/arkeep/0.13.2",
+    "version": "0.13.2",
+    "appVersion": "v0.13.2",
+    "published": "2026-12-02",
+    "archive": "oci://ghcr.io/arkeep-io/charts/arkeep:0.13.2",
+    "archiveDigest": "sha256:3a1f3be05e7850b38011a5284844eb6fb71282c405ee93a3f4f91e04d14e5af5",
+    "manifestDigest": "sha256:96a7c426b6ba929e664bc244f367942a2013da94b5926ca7007554bf734aabea"
+  },
+  "values": {
+    "secret": {
+      "existingSecret": "arkeep"
+    }
+  },
+  "images": [
+    {
+      "rendered": "ghcr.io/arkeep-io/arkeep-server:v0.13.2",
+      "ref": "ghcr.io/arkeep-io/arkeep-server:v0.13.2@sha256:0f1ae163045edb794d3880fc84dd5c9f6e1e492dc39eef8126b420b85ad6982f",
+      "platforms": {
+        "amd64": "sha256:28d8864c20cc4bd7e9534ba0a49cf7ca7539bfcfb17b50afb1eac8e39c3bd119",
+        "arm64": "sha256:af6202a933e5fa8bd0ba5b0cc7c5565bf4f1a3feb0a6630d96c9c18b0b0a4f59"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/arkeep"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8080",
+      "TCP/9090"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

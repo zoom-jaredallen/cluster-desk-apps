@@ -1,0 +1,66 @@
+{
+  "id": "jaeger",
+  "name": "Jaeger",
+  "category": "observability",
+  "tags": [
+    "tracing",
+    "telemetry"
+  ],
+  "website": "https://www.jaegertracing.io/",
+  "description": "Follow a request across services with distributed traces.",
+  "state": "awaiting-tests",
+  "task": "Ingest a two-span trace and look it up by trace ID.",
+  "chart": {
+    "repository": "https://jaegertracing.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/jaegertracing/jaeger/4.21.0",
+    "version": "4.21.0",
+    "appVersion": "2.23.0",
+    "published": "2026-12-08",
+    "archive": "https://github.com/jaegertracing/helm-charts/releases/download/jaeger-4.21.0/jaeger-4.21.0.tgz",
+    "archiveDigest": "sha256:ac25937728770a86311ad6a5b1a95f008dd8f3cc1ae80d32cb49c0f880f5e81f"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "jaegertracing/jaeger:2.23.0",
+      "ref": "jaegertracing/jaeger:2.23.0@sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e",
+      "platforms": {
+        "amd64": "sha256:1d157a0fa25fb0e1588427522031bce7aad80152800df62772511b8b4916140e",
+        "arm64": "sha256:c8c9a90a7cd02710a9ba7406ebab7126017da76a7b77724b2725184eab418455"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/14250",
+      "TCP/14267",
+      "TCP/14268",
+      "TCP/16685",
+      "TCP/16686",
+      "TCP/4317",
+      "TCP/4318",
+      "TCP/5778",
+      "TCP/8888",
+      "TCP/8889",
+      "TCP/9411",
+      "UDP/5775",
+      "UDP/6831",
+      "UDP/6832"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

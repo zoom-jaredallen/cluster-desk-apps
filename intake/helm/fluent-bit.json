@@ -1,0 +1,56 @@
+{
+  "id": "fluent-bit",
+  "name": "Fluent Bit",
+  "category": "components",
+  "tags": [
+    "logs",
+    "telemetry"
+  ],
+  "website": "https://fluentbit.io/",
+  "description": "Route logs and metrics with a lightweight collector.",
+  "state": "awaiting-tests",
+  "task": "Forward a synthetic log line without reading other namespaces.",
+  "chart": {
+    "repository": "https://fluent.github.io/helm-charts",
+    "evidence": "https://fluent.github.io/helm-charts/index.yaml",
+    "version": "0.59.0",
+    "appVersion": "5.2.1",
+    "published": "2026-11-30",
+    "archive": "https://github.com/fluent/helm-charts/releases/download/fluent-bit-0.59.0/fluent-bit-0.59.0.tgz",
+    "archiveDigest": "sha256:42350831a418abb4b9e2ffc5ccad27e3b57bf4aa798b8cb6bdbbe22c3ab8d2e5"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "cr.fluentbit.io/fluent/fluent-bit:5.2.1",
+      "ref": "cr.fluentbit.io/fluent/fluent-bit:5.2.1@sha256:8db4e4fc1009fd6dabac7e6a3366ad006ca0c3a140ea938db79044d52964943d",
+      "platforms": {
+        "amd64": "sha256:7bdfa4519e1acb6e6283107618ed0c485598ab9cb02325939fc2b1196fced4c5",
+        "arm64": "sha256:8774a1f0bf2e8b53efbc52be7ee2d417ff5a84d8e8701cc835a99fefa36f3708"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "DaemonSet",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/2020"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 1,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

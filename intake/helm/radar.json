@@ -1,0 +1,56 @@
+{
+  "id": "radar",
+  "name": "Radar",
+  "category": "monitoring",
+  "tags": [
+    "kubernetes",
+    "topology"
+  ],
+  "website": "https://radarhq.io/",
+  "description": "Explore Kubernetes resources and their relationships in a visual map.",
+  "state": "awaiting-tests",
+  "task": "Display a test deployment and verify unrelated namespaces remain inaccessible.",
+  "chart": {
+    "repository": "https://skyhook-io.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/skyhook/radar/1.24.1",
+    "version": "1.24.1",
+    "appVersion": "1.24.1",
+    "published": "2026-12-18",
+    "archive": "https://github.com/skyhook-io/helm-charts/releases/download/radar-1.24.1/radar-1.24.1.tgz",
+    "archiveDigest": "sha256:341191f3874e0462e05863550367fd2b7fda3330907e149e9ae63fac1b27272d"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/skyhook-io/radar:1.24.1",
+      "ref": "ghcr.io/skyhook-io/radar:1.24.1@sha256:227a3d659bf2fd3b50553eadb3052d6f809640566554a293fe4c6b5d0f7d5ef2",
+      "platforms": {
+        "amd64": "sha256:885fbdcfba0efb28ddeab7739c813062871cd5c6389b655f2e0db431232c368e",
+        "arm64": "sha256:286130c58b6f2e95a07d827a66c5fbfa69106f5b861fcaf721f357d7725bd14c"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/9280"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "trivy",
+  "name": "Trivy",
+  "category": "security",
+  "tags": [
+    "scanning",
+    "containers"
+  ],
+  "website": "https://trivy.dev/",
+  "description": "Check container images and dependencies for known vulnerabilities.",
+  "state": "awaiting-tests",
+  "task": "Scan a local fixture against a pinned database and reproduce the report.",
+  "chart": {
+    "repository": "https://aquasecurity.github.io/helm-charts",
+    "evidence": "https://aquasecurity.github.io/helm-charts/index.yaml",
+    "version": "0.29.0",
+    "appVersion": "0.77.0",
+    "published": "2026-12-01",
+    "archive": "https://github.com/aquasecurity/helm-charts/releases/download/trivy-0.29.0/trivy-0.29.0.tgz",
+    "archiveDigest": "sha256:d4a7f118752c70c387c34f829a2748931606bfd560d4d0d0408e9da01774cfa2"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/aquasec/trivy:0.77.0",
+      "ref": "docker.io/aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36",
+      "platforms": {
+        "amd64": "sha256:2549d88efbca87517ad102cbd43e741624b5ecd04cb86fa17798774f5a80844c",
+        "arm64": "sha256:a4bff869dd4bc1594b33a0ace89c28b6ece891ace12dc150eadea325cbc16f4f"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Role",
+      "RoleBinding",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/trivy"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/4954"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 0,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

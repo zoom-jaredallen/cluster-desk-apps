@@ -1,0 +1,52 @@
+{
+  "id": "victoria-traces-single",
+  "name": "VictoriaTraces",
+  "category": "observability",
+  "tags": [
+    "tracing",
+    "telemetry"
+  ],
+  "website": "https://docs.victoriametrics.com/victoriatraces/",
+  "description": "Store and search traces with a single VictoriaTraces server.",
+  "state": "awaiting-tests",
+  "task": "Write an OTLP trace and retrieve its spans through the query API.",
+  "chart": {
+    "repository": "https://victoriametrics.github.io/helm-charts",
+    "evidence": "https://victoriametrics.github.io/helm-charts/index.yaml",
+    "version": "0.1.13",
+    "appVersion": "v0.13.0",
+    "published": "2026-11-09",
+    "archive": "https://github.com/VictoriaMetrics/helm-charts/releases/download/victoria-traces-single-0.1.13/victoria-traces-single-0.1.13.tgz",
+    "archiveDigest": "sha256:8259cbc1e2f106d309f848d65384860a8798fa22a2c26f48b44095a28aa0f3a5"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "victoriametrics/victoria-traces:v0.13.0",
+      "ref": "victoriametrics/victoria-traces:v0.13.0@sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd",
+      "platforms": {
+        "amd64": "sha256:3d2d6349c944ecf067a2a435dc1cda4aad2d1e427b7dfac0d3ff19e205837d40",
+        "arm64": "sha256:c468e5ce6c301aee172843c0031b0e1822c057cc04d2dc5634572c1fb19c3265"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Service",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/10428"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

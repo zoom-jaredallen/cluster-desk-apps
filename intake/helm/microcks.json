@@ -1,0 +1,93 @@
+{
+  "id": "microcks",
+  "name": "Microcks",
+  "category": "developer",
+  "tags": [
+    "api",
+    "mocking"
+  ],
+  "website": "https://microcks.io/",
+  "description": "Turn API specifications into mock services and contract tests.",
+  "state": "awaiting-tests",
+  "task": "Import a sample OpenAPI definition and verify its mock response.",
+  "chart": {
+    "repository": "https://microcks.io/helm",
+    "evidence": "https://artifacthub.io/packages/helm/microcks/microcks/1.16.0",
+    "version": "1.16.0",
+    "appVersion": "1.16.0",
+    "published": "2026-11-13",
+    "archive": "https://microcks.io/helm/microcks-1.16.0.tgz",
+    "archiveDigest": "sha256:e213cc15998c0a685abba2a5b254d9b7090f09ee6421267c4eafdd37275f7674"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "library/mongo:4.4.29",
+      "ref": "library/mongo:4.4.29@sha256:52c42cbab240b3c5b1748582cc13ef46d521ddacae002bbbda645cebed270ec0",
+      "platforms": {
+        "amd64": "sha256:6189a342f8da4568b4b111c378a890b1fe186b1bc133742bff8811fe63d2e01e",
+        "arm64": "sha256:f937886fdc0200b667b8c249b6c02527cb9cea70aa53c4d7d5f0df649cdfbd02"
+      }
+    },
+    {
+      "rendered": "library/postgres:16.3-alpine",
+      "ref": "library/postgres:16.3-alpine@sha256:36ed71227ae36305d26382657c0b96cbaf298427b3f1eaeb10d77a6dea3eec41",
+      "platforms": {
+        "amd64": "sha256:ac5dfd145382caa043363d9ebd5823134f0c20017c87b11a1ffcd1fa64f52500",
+        "arm64": "sha256:f6a26cc31186c48ade9b37ecef50e8fe0bb86d381440cc19155831615697540d"
+      }
+    },
+    {
+      "rendered": "quay.io/keycloak/keycloak:26.0.0",
+      "ref": "quay.io/keycloak/keycloak:26.0.0@sha256:db0d0f2c2eee8618a37a50e04affb69823e56687b4d1b676a847a4b85de62178",
+      "platforms": {
+        "amd64": "sha256:11345fc6219551aade90fb0c5e08de5c35aef380b94d1757b35032134815bbad",
+        "arm64": "sha256:a186e30223cadcedd3abde35b091b9490c72877cc5beddb0719a1dd9015ad8b7"
+      }
+    },
+    {
+      "rendered": "quay.io/microcks/microcks-postman-runtime:0.8.0",
+      "ref": "quay.io/microcks/microcks-postman-runtime:0.8.0@sha256:0f63ad100c088fde404215aa4768be5abd1f26234e07a0843faa20e6f198ae6e",
+      "platforms": {
+        "amd64": "sha256:0e57c85f822ff65509a91cfc3a471ee5f67fface86fe3aa42b6bb764c17110f6",
+        "arm64": "sha256:a2027e27124b79d1f8ecf7b6e22d922cca74475844ed7121ac2891daec533fd6"
+      }
+    },
+    {
+      "rendered": "quay.io/microcks/microcks:1.16.0",
+      "ref": "quay.io/microcks/microcks:1.16.0@sha256:eed0ed3e395f30c75298861a2f1eb7467ef50d4de3a4aaae9c981d174e5ac693",
+      "platforms": {
+        "amd64": "sha256:fc87cec594e1336cfea0da02b45aba3af9ba76bf5a65a1be719dc61796bf1b09",
+        "arm64": "sha256:ed70fd298ce02602f6e9c882e07237b6023ab547f518704f46e94bb97e1443c0"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Ingress",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 2,
+    "createdSecrets": 5,
+    "servicePorts": [
+      "TCP/27017",
+      "TCP/5432",
+      "TCP/8080",
+      "TCP/9090"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 5,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 5
+  }
+}

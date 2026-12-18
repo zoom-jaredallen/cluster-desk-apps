@@ -1,0 +1,58 @@
+{
+  "id": "openfga",
+  "name": "OpenFGA",
+  "category": "security",
+  "tags": [
+    "authorization",
+    "api"
+  ],
+  "website": "https://openfga.dev/",
+  "description": "Check access to resources using relationships between users and objects.",
+  "state": "awaiting-tests",
+  "task": "Grant a document read to one user, then revoke it and verify denial.",
+  "chart": {
+    "repository": "https://openfga.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/openfga/openfga/0.4.4",
+    "version": "0.4.4",
+    "appVersion": "v1.23.1",
+    "published": "2026-12-16",
+    "archive": "https://github.com/openfga/helm-charts/releases/download/openfga-0.4.4/openfga-0.4.4.tgz",
+    "archiveDigest": "sha256:3b8271d74a5ef8665df48dbba16dd5a6d939e8aa8d0b912fc1475be7d17d43a9"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "openfga/openfga:v1.23.1",
+      "ref": "openfga/openfga:v1.23.1@sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54",
+      "platforms": {
+        "amd64": "sha256:5f4814cf063dcaab4d769a77a1281c579c56c4cad50aabc7fe07b5640e8cbbea",
+        "arm64": "sha256:004f35e86e257bea8c7afee761ad35287b561eb1dc3bc3337cf22f0962ba1387"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/2112",
+      "TCP/3000",
+      "TCP/8080",
+      "TCP/8081"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

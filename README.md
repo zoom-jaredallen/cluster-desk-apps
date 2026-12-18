@@ -1,13 +1,15 @@
 # Cluster Desk Marketplace
 
-Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/zoom-jaredallen/cluster-desk-apps/pkgs/container/cluster-desk-apps) by default from RC68. The catalog lists 11 apps. The 12 source recipes below include Homarr, which remains outside Preview. A listing never grants access to a cluster. Stable publication and automatic upgrades are disabled.
+Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/zoom-jaredallen/cluster-desk-apps/pkgs/container/cluster-desk-apps) by default from RC68. [Preview revision 4](https://github.com/zoom-jaredallen/cluster-desk-apps/actions/runs/50252917270) lists 13 apps including Grafana and VictoriaLogs. Twelve have native profiles. Plex is pending. The 14 source recipes include Homarr, which remains outside Preview. A listing never grants access to a cluster. Stable publication and automatic upgrades are disabled.
+
+Browse [61 application charts in 12 categories](intake/helm/CATALOG.md) and 15 supporting charts. They are [waiting for native tests](intake/helm/README.md) and remain outside signed Preview.
 
 See the [ten new application trials](intake/next-ten/README.md) for native ARM64 and AMD64 results, and [catalog artwork](preview/icons/README.md) for reviewed image sources. These records do not change the signed catalog.
 
 ## Promote an application
 
 1. Review the source, rights to redistribute chart contents, template, locked images, approved inputs and evidence. Reproduce the package with the pinned kit. Its digest must match `packages.lock`. Add the exact package under `preview/packages/` and its presentation and decision to [offers.json](preview/offers.json). Keep private credentials, real volumes, local keys and cluster identities out of Git.
-2. Use `pending` with a short blocker for an unavailable app, `local` for an app that requires exact site qualification or `withdrawn` to remove it. Ten apps have a `preview` native test profile. Plex must remain pending. Any broader profile needs a reviewed change to both the policy and the native task.
+2. Use `pending` with a short blocker for an unavailable app, `local` for an app that requires exact site qualification or `withdrawn` to remove it. Twelve apps have a `preview` native test profile. Plex must remain pending. Any broader profile needs a reviewed change to both the policy and the native task.
 3. Run candidate checks on a review branch. After merging a decision to main, the [workflow](.github/workflows/helm-watch.yml) evaluates the catalog. A normal manual dispatch can retry from a clean first attempt. A rehearsal never signs. Scheduled checks run daily at 02:17 UTC.
 4. For eligible minor and patch updates the job checks immutable sources, identical chart contents except version, locked images, deterministic rendering and matching resource scope. Both native jobs must pass against the same input fingerprint. Native candidates use the K3s Helm controller, including charts distributed over OCI. Assembly reconstructs the packages independently and compares the previous signed revision. Missing evidence, changed dependencies, scope drift, a major change or a different image requires review. A no-op issues no new revision.
 5. Only the publisher job can access the main-only environment and the Preview key. It verifies its signature against [preview.pub](preview.pub), writes the revision to GHCR, verifies the layer digest and moves the Preview channel. It holds no cluster credentials. Hosts verify the artifact on startup and every six hours. They make their own authorization, storage and admission decisions.
@@ -62,6 +64,8 @@ The reader checks the previous signature before comparing it with the local deci
 | [RustFS](applications/rustfs/README.md) | Signed S3 requests, dedicated data and log volumes | Recheck console isolation, rotation and recovery |
 | [Renovate](applications/renovate/README.md) | Suspended schedule and an existing configuration Secret | Scheduled dry run with limited repository credentials and independent zero-write verification |
 | [EMQX](applications/emqx/README.md) | Single MQTT broker, two private Services, dedicated account and separate dashboard and MQTT Secrets | Credential rotation, access isolation and independent storage restore |
+| [Grafana](applications/grafana/README.md) | Dedicated dashboard storage and an administrator Secret | Private browser route and live data source recovery |
+| [VictoriaLogs](applications/victoria-logs-single/README.md) | Single-server log ingestion and querying | Managed access and recovery with retained logs |
 
 ## Screening and native checks
 

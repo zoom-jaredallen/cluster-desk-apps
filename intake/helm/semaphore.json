@@ -1,0 +1,56 @@
+{
+  "id": "semaphore",
+  "name": "Semaphore UI",
+  "category": "automation",
+  "tags": [
+    "ansible",
+    "workflows"
+  ],
+  "website": "https://semaphoreui.com/",
+  "description": "Run Ansible playbooks and manage automation jobs from a browser.",
+  "state": "awaiting-tests",
+  "task": "Run a localhost-only playbook and verify a viewer cannot launch it.",
+  "chart": {
+    "repository": "https://semaphoreui.github.io/charts",
+    "evidence": "https://artifacthub.io/packages/helm/semaphoreui/semaphore/17.0.0",
+    "version": "17.0.0",
+    "appVersion": "2.20.24",
+    "published": "2026-12-10",
+    "archive": "https://github.com/semaphoreui/charts/releases/download/semaphore-17.0.0/semaphore-17.0.0.tgz",
+    "archiveDigest": "sha256:13e64ae404ddcf8d8b4e5c200e90c2aa9ab877462068fa849702be385f5cb350"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "semaphoreui/semaphore:v2.20.24",
+      "ref": "semaphoreui/semaphore:v2.20.24@sha256:c547d31cba238bee4a9f2b5eec9d0f42b2d5ecb399377a2e63008500d74fbf3a",
+      "platforms": {
+        "amd64": "sha256:5f525947b0c7fda15d0209f4d33aa38bee5857d8ce807e0912b12ed46f3796bf",
+        "arm64": "sha256:025bed84339f5e8a96e8367939d07fb0d927f889ae75bf51a2bcd4ac4a81c750"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 2,
+    "createdSecrets": 2,
+    "servicePorts": [
+      "TCP/3000"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

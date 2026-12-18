@@ -1,0 +1,55 @@
+{
+  "id": "mercure",
+  "name": "Mercure",
+  "category": "messaging",
+  "tags": [
+    "events",
+    "http"
+  ],
+  "website": "https://mercure.rocks/",
+  "description": "Push live updates to browser clients through server-sent events.",
+  "state": "awaiting-tests",
+  "task": "Publish a private event and verify only an authorized subscriber receives it.",
+  "chart": {
+    "repository": "https://charts.mercure.rocks",
+    "evidence": "https://artifacthub.io/packages/helm/mercure/mercure/1.1.9",
+    "version": "1.1.9",
+    "appVersion": "v1.1.9",
+    "published": "2026-12-16",
+    "archive": "https://github.com/dunglas/mercure/releases/download/v1.1.9/mercure-1.1.9.tgz",
+    "archiveDigest": "sha256:1ad1e14f597bb3599e25bb6dba1e04d646c13287213bee522ee4ab4e8683bcf3"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "dunglas/mercure:v1.1.9",
+      "ref": "dunglas/mercure:v1.1.9@sha256:c897b2a65b8069a0fdd1c2c6b28da3fc027bf161fa32caafb07ce77514d9d30b",
+      "platforms": {
+        "amd64": "sha256:885e197183ecdf7a05b2e647f2908c9131b7cce36c040752625294c4759bc878",
+        "arm64": "sha256:c6e54b535647d6ff4204090cdb3e613d86321549b3426a2f08d2cf9d0e22b9ca"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Secret",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 0,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

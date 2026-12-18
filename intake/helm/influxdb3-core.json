@@ -1,0 +1,54 @@
+{
+  "id": "influxdb3-core",
+  "name": "InfluxDB 3 Core",
+  "category": "databases",
+  "tags": [
+    "time-series",
+    "iot"
+  ],
+  "website": "https://docs.influxdata.com/influxdb3/core/",
+  "description": "Store and query sensor readings and other time-series data.",
+  "state": "awaiting-tests",
+  "task": "Write two timestamped readings and verify their SQL average.",
+  "chart": {
+    "repository": "https://helm.influxdata.com",
+    "evidence": "https://helm.influxdata.com/index.yaml",
+    "version": "0.2.0",
+    "appVersion": "3.12.3",
+    "published": "2026-12-09",
+    "archive": "https://github.com/influxdata/helm-charts/releases/download/influxdb3-core-0.2.0/influxdb3-core-0.2.0.tgz",
+    "archiveDigest": "sha256:c18b2efd8c62baa3847405846d84947cacd8115b774f154c9fac7fdd8101c2d5"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/influxdb:3.12.3-core",
+      "ref": "docker.io/influxdb:3.12.3-core@sha256:6fd07d89ea46a63709c16eb79cb7ec264292373c1437bb1432c6a880700a16de",
+      "platforms": {
+        "amd64": "sha256:4afece8cc79113c9710b00c236ff6c4746cd6cea0de9849bfa9f113464c4eeff",
+        "arm64": "sha256:c71a9c14bcfb6a6a08164126a4bf458903083a3b7dbe082a480fdb230f043662"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8181"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

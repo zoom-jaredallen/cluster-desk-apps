@@ -1,0 +1,77 @@
+{
+  "id": "argo-workflows",
+  "name": "Argo Workflows",
+  "category": "components",
+  "tags": [
+    "workflows",
+    "kubernetes"
+  ],
+  "website": "https://argo-workflows.readthedocs.io/",
+  "description": "Coordinate container tasks as Kubernetes workflows.",
+  "state": "awaiting-tests",
+  "task": "Run a restricted two-step workflow and inspect controller permissions.",
+  "chart": {
+    "repository": "https://argoproj.github.io/argo-helm",
+    "evidence": "https://artifacthub.io/packages/helm/argo/argo-workflows/2.0.22",
+    "version": "2.0.22",
+    "appVersion": "v4.1.7",
+    "published": "2026-12-14",
+    "archive": "https://github.com/argoproj/argo-helm/releases/download/argo-workflows-2.0.22/argo-workflows-2.0.22.tgz",
+    "archiveDigest": "sha256:2698b0df4f9092f01147a2be6f781fbf35cd423ce181b5a381cd88930313c76d"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "quay.io/argoproj/argo-workflows-crdinstaller:v4.1.7",
+      "ref": "quay.io/argoproj/argo-workflows-crdinstaller:v4.1.7@sha256:f93671bd42db9ca60a342f18708ed585521bd7e92cf2aea52c26bd24ac25c8f2",
+      "platforms": {
+        "amd64": "sha256:f60e390499d395523ab27aa8b3f78e0a9610250248dda3a1aaccb3f88b38497e",
+        "arm64": "sha256:cc8fc5ee0b54e0c6b8593d13c4677fe0d0ac1ae3457fd31309dae50802d34922"
+      }
+    },
+    {
+      "rendered": "quay.io/argoproj/argocli:v4.1.7",
+      "ref": "quay.io/argoproj/argocli:v4.1.7@sha256:7f886a22ed526562d887c132883d99bbef7575d2db7bf123440e59305a65d73f",
+      "platforms": {
+        "amd64": "sha256:4b9acb23724fb0b312c1dd5dd708394684ea9c329819da4c48f3664a2f0b76ed",
+        "arm64": "sha256:f7ab6a14bfbc8a3a97f93210accd7a77dd6568354d7dc415d193904f3a340afe"
+      }
+    },
+    {
+      "rendered": "quay.io/argoproj/workflow-controller:v4.1.7",
+      "ref": "quay.io/argoproj/workflow-controller:v4.1.7@sha256:a6f0bdc079aef5b1ff0fe2c02239585228ec668850fa0747c7c93bd1be59ddca",
+      "platforms": {
+        "amd64": "sha256:a74a97dc789230350b52c4395980312d6d54b56d6890a82ab66478a74eb54ff1",
+        "arm64": "sha256:77049b298d6718a1aff20b5c2bb6d3186079cd8f43b83133d63ca11c0366e658"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "Job",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 4,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/argo-workflows-crd-install"
+    ],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/2746"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 3,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 3
+  }
+}

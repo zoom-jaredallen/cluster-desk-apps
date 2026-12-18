@@ -2,6 +2,7 @@ PYTHON ?= python3
 .PHONY: validate render qualify verify-catalog
 
 validate:
+	$(PYTHON) -B scripts/helm_intake.py
 	$(PYTHON) -B scripts/candidates.py
 	$(PYTHON) -B scripts/screening.py
 	$(PYTHON) -B scripts/review.py

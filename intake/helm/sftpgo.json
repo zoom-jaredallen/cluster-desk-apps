@@ -1,0 +1,59 @@
+{
+  "id": "sftpgo",
+  "name": "SFTPGo",
+  "category": "storage",
+  "tags": [
+    "sftp",
+    "files"
+  ],
+  "website": "https://sftpgo.com/",
+  "description": "Transfer files over SFTP or a web client with per-user access controls.",
+  "state": "awaiting-tests",
+  "task": "Round-trip a file over SFTP and deny access to a second user's folder.",
+  "chart": {
+    "repository": "oci://ghcr.io/sftpgo/helm-charts/sftpgo",
+    "evidence": "https://artifacthub.io/packages/helm/sftpgo/sftpgo/0.49.0",
+    "version": "0.49.0",
+    "appVersion": "2.8.0",
+    "published": "2026-12-08",
+    "archive": "oci://ghcr.io/sftpgo/helm-charts/sftpgo:0.49.0",
+    "archiveDigest": "sha256:24903e545bce88fdb272c714fe182e704e660a6a25cff6f64568e86cfa83d8d6",
+    "manifestDigest": "sha256:daf077e44190ba5e28f228e0d2ba16997cf5c24629ffe15e217897db504e7ad6"
+  },
+  "values": {
+    "replicaCount": 1
+  },
+  "images": [
+    {
+      "rendered": "ghcr.io/drakkan/sftpgo:v2.8.0",
+      "ref": "ghcr.io/drakkan/sftpgo:v2.8.0@sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a",
+      "platforms": {
+        "amd64": "sha256:aa49bd4ac3c8dd961ecb05742c6f459603ea9047e3bd6208b599dc29fb6100c4",
+        "arm64": "sha256:158cd8e69fac7913bdf206458b70540353e09342cd0e9330abe55972cf97fa4b"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/10000",
+      "TCP/22",
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

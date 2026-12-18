@@ -1,0 +1,80 @@
+{
+  "id": "pyroscope",
+  "name": "Grafana Pyroscope",
+  "category": "observability",
+  "tags": [
+    "profiles",
+    "grafana"
+  ],
+  "website": "https://grafana.com/oss/pyroscope/",
+  "description": "Track CPU and memory usage by function over time.",
+  "state": "awaiting-tests",
+  "task": "Ingest a synthetic profile and retrieve the expected stack.",
+  "chart": {
+    "repository": "https://grafana.github.io/helm-charts",
+    "evidence": "https://grafana.github.io/helm-charts/index.yaml",
+    "version": "2.5.1",
+    "appVersion": "2.5.1",
+    "published": "2026-12-03",
+    "archive": "https://github.com/grafana/helm-charts/releases/download/pyroscope-2.5.1/pyroscope-2.5.1.tgz",
+    "archiveDigest": "sha256:107d975ab11fb3f7c41bac6ba67d04ecd5c40d52650dc60665672d6d35dcbaa7"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/grafana/alloy:v1.19.2",
+      "ref": "docker.io/grafana/alloy:v1.19.2@sha256:b8ec653c44235fbe910879145dac3597d66b0aaecf60bcbbe82580767771a839",
+      "platforms": {
+        "amd64": "sha256:1eeba15ef3193438c72f66efd3d76f769c523a4c661db0fae6eddde906004bc8",
+        "arm64": "sha256:c0642404dd4ceccf965c307afd3da3c1071f834ef3e8c039bffb1548f2316a33"
+      }
+    },
+    {
+      "rendered": "grafana/pyroscope:2.5.1",
+      "ref": "grafana/pyroscope:2.5.1@sha256:ffa320ec820b7d0b3c4f043d50c322172a7efad3c66a2eb3e2b3d18b9f58ecbd",
+      "platforms": {
+        "amd64": "sha256:b0d839521fd6c5ef3b0d9774c10795349a900a068f1173d4583c4a490ee001ae",
+        "arm64": "sha256:92935adf6e1bd1052fe80b5ac9102ec4fb1d06a1b9ff87f8cccbd28a940184b2"
+      }
+    },
+    {
+      "rendered": "quay.io/prometheus-operator/prometheus-config-reloader:v0.91.0@sha256:7d9e4eea5f1139e602508871f422b0116c60e87c662f3dcd234d5ab60cd0d8c1",
+      "ref": "quay.io/prometheus-operator/prometheus-config-reloader:v0.91.0@sha256:7d9e4eea5f1139e602508871f422b0116c60e87c662f3dcd234d5ab60cd0d8c1",
+      "platforms": {
+        "amd64": "sha256:4fd551eff2c3d99e1f47c83da410872a0f96262143d2a2189beeaaf0c9a3c457",
+        "arm64": "sha256:196c64a84a848ed94a064045db28a48fc3a3bbe7c734698f3f003d4b7f7589c3"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "CustomResourceDefinition",
+      "PodDisruptionBudget",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/12345",
+      "TCP/4040",
+      "TCP/7946",
+      "TCP/9095",
+      "TCP/9099"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "id": "jupyterhub",
+  "name": "JupyterHub",
+  "category": "ai",
+  "tags": [
+    "notebooks",
+    "python"
+  ],
+  "website": "https://jupyterhub.readthedocs.io/",
+  "description": "Give each user a private notebook server for interactive computing.",
+  "state": "awaiting-tests",
+  "task": "Spawn a notebook for each of two users and verify their files stay separate.",
+  "chart": {
+    "repository": "https://hub.jupyter.org/helm-chart",
+    "evidence": "https://hub.jupyter.org/helm-chart/index.yaml",
+    "version": "4.5.0",
+    "appVersion": "5.5.5",
+    "published": "2026-12-09",
+    "archive": "https://jupyterhub.github.io/helm-chart/jupyterhub-4.5.0.tgz",
+    "archiveDigest": "sha256:f8fbd92030a2d147618d8bfb8571c7a0715fc5b36ac16f185fdd99e31d7e04a1"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "quay.io/jupyterhub/configurable-http-proxy:5.4.0",
+      "ref": "quay.io/jupyterhub/configurable-http-proxy:5.4.0@sha256:7977d796d372642aa9eb962ff36590b3019f8f24493fcf9f1d07d2c81e8e6080",
+      "platforms": {
+        "amd64": "sha256:2bfe0a36563aaf7251142921af39c587505d2f848b59f6aedff2cfcdff698b23",
+        "arm64": "sha256:9eceb54948090f854e12518ffc084c673d0e768f6dbc54b4a872e1740975b1f8"
+      }
+    },
+    {
+      "rendered": "quay.io/jupyterhub/k8s-hub:4.5.0",
+      "ref": "quay.io/jupyterhub/k8s-hub:4.5.0@sha256:91ea918ba4d69f371289dd6875512fe1b576116ab94c0f6df80f1221cce2c1e9",
+      "platforms": {
+        "amd64": "sha256:480420b6020fbfa6c3d644b492332b79592fb3534ddeb8a67af996b8d7ae5e25",
+        "arm64": "sha256:53cf9e26eec61afcf69cf9d18da90dc19b1c106d01a4868fc89a57c834967ee6"
+      }
+    },
+    {
+      "rendered": "quay.io/jupyterhub/k8s-image-awaiter:4.5.0",
+      "ref": "quay.io/jupyterhub/k8s-image-awaiter:4.5.0@sha256:37cb75bb9c2e0673188082bb5f5aadad01b131ecc09d232481411554df16317c",
+      "platforms": {
+        "amd64": "sha256:0c8eea38c3bde59913ff6ddfe8846d66ec34a77c8c4faf48ad0911059b08b6da",
+        "arm64": "sha256:b62f94d5bf36accc921885a28bfe89c0b8ae2e8688402db3326cec926aca9a13"
+      }
+    },
+    {
+      "rendered": "quay.io/jupyterhub/k8s-network-tools:4.5.0",
+      "ref": "quay.io/jupyterhub/k8s-network-tools:4.5.0@sha256:fed936d35fca386b7e7edd958015253c6bfedde727fdceff9122f6bf05e6dfb7",
+      "platforms": {
+        "amd64": "sha256:5015db9be1c68d53d402555254d82757cb19f54b1503a9a856011931f8aa51f5",
+        "arm64": "sha256:8ff1a761df6b816b67d219979b9d49893916c951ad39180e20f599b7b477f91e"
+      }
+    },
+    {
+      "rendered": "quay.io/jupyterhub/k8s-singleuser-sample:4.5.0",
+      "ref": "quay.io/jupyterhub/k8s-singleuser-sample:4.5.0@sha256:2f45469d86f24b976caaf41c104b3b2797b9fc8da4ccf4a1fa6fb2922b776b9a",
+      "platforms": {
+        "amd64": "sha256:251fcb618179e3fa24c89005e94c6eee058e45616d95dcc8a7a90517424e4cc0",
+        "arm64": "sha256:1ddd7845ef9688c16085284729d3d633e87892f31b84d6848625016aafee49ee"
+      }
+    },
+    {
+      "rendered": "registry.k8s.io/kube-scheduler:v1.30.14",
+      "ref": "registry.k8s.io/kube-scheduler:v1.30.14@sha256:74a5cf9cfa9fcc2246f68c650f1f5c7add20da2145f13800fd97ba1d69fc06c8",
+      "platforms": {
+        "amd64": "sha256:3ef801c98543df86e2fc160ffd5748bb20179766720b558bcf8401eb447044db",
+        "arm64": "sha256:c4850dd47c1b64d6cb9977337c28568035a3d384979a714751977072d586684e"
+      }
+    },
+    {
+      "rendered": "registry.k8s.io/pause:3.10.1",
+      "ref": "registry.k8s.io/pause:3.10.1@sha256:278fb9dbcca9518083ad1e11276933a2e96f23de604a3a08cc3c80002767d24c",
+      "platforms": {
+        "amd64": "sha256:e5b941ef8f71de54dc3a13398226c269ba217d06650a21bd3afcf9d890cf1f41",
+        "arm64": "sha256:e9c466420bcaeede00f46ecfa0ca8cd854c549f2f13330e2723173d88f2de70f"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "DaemonSet",
+      "Deployment",
+      "Job",
+      "NetworkPolicy",
+      "PersistentVolumeClaim",
+      "PodDisruptionBudget",
+      "Role",
+      "RoleBinding",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 6,
+    "externalServices": 1,
+    "externalInputs": [
+      "ServiceAccount/hook-image-awaiter",
+      "ServiceAccount/hook-image-puller"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/80",
+      "TCP/8001",
+      "TCP/8081"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 5,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 7
+  }
+}

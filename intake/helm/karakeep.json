@@ -1,0 +1,79 @@
+{
+  "id": "karakeep",
+  "name": "Karakeep",
+  "category": "productivity",
+  "tags": [
+    "bookmarks",
+    "search"
+  ],
+  "website": "https://karakeep.com/",
+  "description": "Save links and notes in a searchable personal library.",
+  "state": "awaiting-tests",
+  "task": "Save a private bookmark and find it by tag after rebuilding the search index.",
+  "chart": {
+    "repository": "https://karakeep-app.github.io/helm-charts",
+    "evidence": "https://karakeep-app.github.io/helm-charts/index.yaml",
+    "version": "0.36.0",
+    "appVersion": "0.36.0",
+    "published": "2026-12-06",
+    "archive": "https://github.com/karakeep-app/helm-charts/releases/download/karakeep-0.36.0/karakeep-0.36.0.tgz",
+    "archiveDigest": "sha256:b549ea56bb51cd173d793d72b926295b7868f0c2b0b1a4c77632b5614d300b3a"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "getmeili/meilisearch:v1.55.0",
+      "ref": "getmeili/meilisearch:v1.55.0@sha256:ff546679970126f8822e15d1b6a06bfbff1f2ce2e43f810cfb5258012f92de5c",
+      "platforms": {
+        "amd64": "sha256:cad32322d74319f2076f41828094774fbbacacff6bda32e317933293b76db616",
+        "arm64": "sha256:3369dcba3e34085d880adf63a1eea2acac828554fe3a82e0a380c7f6af923149"
+      }
+    },
+    {
+      "rendered": "ghcr.io/karakeep-app/karakeep-chrome:release",
+      "ref": "ghcr.io/karakeep-app/karakeep-chrome:release@sha256:c3c6c4c0ec25cc0a843bbf3bc92f51f6c4ba0bbf2bbcbef97854fc83cf88196d",
+      "platforms": {
+        "amd64": "sha256:13ea8364a88671b9faa19a47043ff161322eafc161855de779c84f4dffce9dc7",
+        "arm64": "sha256:c704b38b3e5da1f9da538697d8cdbc7bd79dfe5df3bd41d9f038b74c17331c1f"
+      }
+    },
+    {
+      "rendered": "ghcr.io/karakeep-app/karakeep:0.36.0",
+      "ref": "ghcr.io/karakeep-app/karakeep:0.36.0@sha256:b6edd18580d4db13093fcddc6cd1fafc9787524a265c4060352f34c91ca8c9d2",
+      "platforms": {
+        "amd64": "sha256:a3f1385e1daab45a2d2c1b63a5d8bd0ed5764e3d6ecfb59b8ac0b5b4845a4ca5",
+        "arm64": "sha256:8bac73fe91e91eed31e3b4680882571f6c0a097294fe38446b1f69cee4708567"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Ingress",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/karakeep-meilesearch",
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 2,
+    "createdSecrets": 2,
+    "servicePorts": [
+      "TCP/3000",
+      "TCP/7700",
+      "TCP/9222"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 2,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 3
+  }
+}

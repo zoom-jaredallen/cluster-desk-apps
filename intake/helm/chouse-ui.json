@@ -1,0 +1,61 @@
+{
+  "id": "chouse-ui",
+  "name": "CHouse UI",
+  "category": "analytics",
+  "tags": [
+    "clickhouse",
+    "sql"
+  ],
+  "website": "https://github.com/daun-gatal/chouse-ui/",
+  "description": "Explore ClickHouse tables and run queries in a browser.",
+  "state": "awaiting-tests",
+  "task": "Run a read-only query and verify writes are denied by ClickHouse.",
+  "chart": {
+    "repository": "oci://ghcr.io/daun-gatal/charts/chouse-ui",
+    "evidence": "https://artifacthub.io/packages/helm/chouse-ui/chouse-ui/2.1.5",
+    "version": "2.1.5",
+    "appVersion": "3.18.2",
+    "published": "2026-12-02",
+    "archive": "oci://ghcr.io/daun-gatal/charts/chouse-ui:2.1.5",
+    "archiveDigest": "sha256:8fb5a67931b1d00f47ba0ca7cbc02108aab8fa924d9115f18f9f5293a9e6d3a4",
+    "manifestDigest": "sha256:9b97b7d8f948c57ed6cb27bbcedbc8f7cd1a75a7a24a8c8abd318c3c2191a361"
+  },
+  "values": {
+    "secrets": {
+      "existingSecret": "clickhouse"
+    }
+  },
+  "images": [
+    {
+      "rendered": "ghcr.io/daun-gatal/chouse-ui:v3.18.2",
+      "ref": "ghcr.io/daun-gatal/chouse-ui:v3.18.2@sha256:823fe12689cfd7088f8f7bc1929a2ab14a86896ab22859bf85e51e6a659f4c06",
+      "platforms": {
+        "amd64": "sha256:6f01fe30809692c1c62661cce15c0adac142c13b60255912ceefa6fad7bf9a2d",
+        "arm64": "sha256:deafc4bbcdee61b7d692addd27b181915e47b543d3d1bb018b00255bdeef444d"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/clickhouse"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 0,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

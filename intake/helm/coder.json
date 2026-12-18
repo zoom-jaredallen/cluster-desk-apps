@@ -1,0 +1,55 @@
+{
+  "id": "coder",
+  "name": "Coder",
+  "category": "developer",
+  "tags": [
+    "workspaces",
+    "ide"
+  ],
+  "website": "https://coder.com/",
+  "description": "Create remote development workspaces from templates.",
+  "state": "awaiting-tests",
+  "task": "Start a restricted workspace and reopen a saved file after a stop and start.",
+  "chart": {
+    "repository": "https://helm.coder.com/v2",
+    "evidence": "https://artifacthub.io/packages/helm/coder-v2/coder/2.40.2",
+    "version": "2.40.2",
+    "appVersion": "2.40.2",
+    "published": "2026-12-15",
+    "archive": "https://helm.coder.com/v2/coder_helm_2.40.2.tgz",
+    "archiveDigest": "sha256:bba93565fd7e55e64a258f61c419145fa07851853d19f5bf6d95bd4d7b2e20a2"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/coder/coder:v2.40.2",
+      "ref": "ghcr.io/coder/coder:v2.40.2@sha256:16a783a01a206a836e1fce306786b49f54c75b772aeb0fe98cc95853d033fdb5",
+      "platforms": {
+        "arm64": "sha256:343d3a6a851340298e01614d8f18f9c09b63cc942c32f4d6689f1d19817d7b9b",
+        "amd64": "sha256:933bab6bd85202c3c587332e5f878e8ff4ae98f9960c0131f320942cc2c88844"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 1,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

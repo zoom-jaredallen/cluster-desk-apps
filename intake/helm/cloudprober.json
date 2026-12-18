@@ -1,0 +1,56 @@
+{
+  "id": "cloudprober",
+  "name": "Cloudprober",
+  "category": "monitoring",
+  "tags": [
+    "uptime",
+    "probes"
+  ],
+  "website": "https://cloudprober.org/",
+  "description": "Check the availability and latency of network services.",
+  "state": "awaiting-tests",
+  "task": "Probe a private fixture and distinguish a successful request from a timeout.",
+  "chart": {
+    "repository": "https://helm.cloudprober.org",
+    "evidence": "https://artifacthub.io/packages/helm/cloudprober/cloudprober/1.14.31",
+    "version": "1.14.31",
+    "appVersion": "v0.14.7",
+    "published": "2026-11-15",
+    "archive": "https://helm.cloudprober.org/packages/cloudprober-1.14.31.tgz",
+    "archiveDigest": "sha256:c52baae834e86f19615236bbfd653d848ae493cef129bf2d0eff211fee6ccaeb"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/cloudprober/cloudprober:v0.14.7",
+      "ref": "ghcr.io/cloudprober/cloudprober:v0.14.7@sha256:345e84a0a5e1e94892c892c2bfd22758f6b243473edc9f625c881c9b856a9936",
+      "platforms": {
+        "amd64": "sha256:7c155e472f58886d05746c47a3612a6cb0abe9aade71048f140877f24ae03e68",
+        "arm64": "sha256:56a6d036ac94408a7caf2f74d40d4d699cf5ff4df909f7188759272d90342a2d"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

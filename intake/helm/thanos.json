@@ -1,0 +1,61 @@
+{
+  "id": "thanos",
+  "name": "Thanos",
+  "category": "monitoring",
+  "tags": [
+    "metrics",
+    "prometheus"
+  ],
+  "website": "https://thanos.io/",
+  "description": "Query multiple Prometheus servers and retain historical metrics.",
+  "state": "awaiting-tests",
+  "task": "Query a fixture through the query service and verify replica deduplication.",
+  "chart": {
+    "repository": "https://thanos-community.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/thanos-community/thanos/0.64.0",
+    "version": "0.64.0",
+    "appVersion": "v0.42.5",
+    "published": "2026-12-17",
+    "archive": "https://github.com/thanos-community/helm-charts/releases/download/thanos-0.64.0/thanos-0.64.0.tgz",
+    "archiveDigest": "sha256:678bf66022274cc282e6d7cbc7bd8d09701455abf3b07d8c5677568050222138"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "quay.io/thanos/thanos:v0.42.5",
+      "ref": "quay.io/thanos/thanos:v0.42.5@sha256:0a546b98a8dd47735456ab389983675ee363d68127e334937a9fceeea10da5e7",
+      "platforms": {
+        "amd64": "sha256:a13aade5af3866e40d0f01c17750ad4decbb500fdb6a37a54b8348d4dfa09f49",
+        "arm64": "sha256:437d3debb400f1b545c50ee3af81ceb6b8e1ba7337419aa13270efe0f65bb303"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PrometheusRule",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "Secret/thanos-objstore"
+    ],
+    "createdClaims": 3,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/10901",
+      "TCP/10902",
+      "TCP/10908",
+      "TCP/9090"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 4,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

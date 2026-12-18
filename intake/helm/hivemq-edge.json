@@ -1,0 +1,59 @@
+{
+  "id": "hivemq-edge",
+  "name": "HiveMQ Edge",
+  "category": "messaging",
+  "tags": [
+    "iot",
+    "mqtt"
+  ],
+  "website": "https://www.hivemq.com/products/hivemq-edge/",
+  "description": "Connect field devices to an MQTT broker and route telemetry.",
+  "state": "awaiting-tests",
+  "task": "Exchange a retained MQTT message and reject unauthenticated publishing.",
+  "chart": {
+    "repository": "https://hivemq.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/hivemq/hivemq-edge/0.1.40",
+    "version": "0.1.40",
+    "appVersion": "2026.18",
+    "published": "2026-12-16",
+    "archive": "https://github.com/hivemq/helm-charts/releases/download/hivemq-edge-0.1.40/hivemq-edge-0.1.40.tgz",
+    "archiveDigest": "sha256:ca44db0824946eb16a275c7697638ee895c6c31b44cd035aafdac6ec6c55c7ed"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "hivemq/hivemq-edge:2026.18",
+      "ref": "hivemq/hivemq-edge:2026.18@sha256:73a5021c29298499bbf814a86584f3536c90a7c1fdbf9b9c873170711529dd26",
+      "platforms": {
+        "amd64": "sha256:3dcbcb3f8b728973b96f47c8157501eeefd0ddcde8cdf1c99f0492a1a70c800d",
+        "arm64": "sha256:7a644f2422e411aeb3fca79ab032efba96e42c801d669261c3ec30ce0cff35ce"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Secret",
+      "Service",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ConfigMap/hivemq-edge-config-hivemq-edge",
+      "ConfigMap/hivemq-edge-topicfilters-hivemq-edge",
+      "Secret/hivemq-edge-admin-hivemq-edge"
+    ],
+    "createdClaims": 0,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/1883",
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

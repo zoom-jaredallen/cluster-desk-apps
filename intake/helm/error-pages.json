@@ -1,0 +1,53 @@
+{
+  "id": "error-pages",
+  "name": "Error Pages",
+  "category": "components",
+  "tags": [
+    "http",
+    "networking"
+  ],
+  "website": "https://github.com/tarampampam/error-pages/",
+  "description": "Serve custom error pages behind a reverse proxy.",
+  "state": "awaiting-tests",
+  "task": "Request a missing resource and verify the status code stays 404.",
+  "chart": {
+    "repository": "oci://ghcr.io/tarampampam/error-pages/charts/error-pages",
+    "evidence": "https://artifacthub.io/packages/helm/error-pages/error-pages/4.2.8",
+    "version": "4.2.8",
+    "appVersion": "4.2.8",
+    "published": "2026-11-27",
+    "archive": "oci://ghcr.io/tarampampam/error-pages/charts/error-pages:4.2.8",
+    "archiveDigest": "sha256:3a02051253921e706bd72a92f0991abb962eee7c8e7d60c295730230157542e3",
+    "manifestDigest": "sha256:2efba38664ea4795c00b394f3d764b383572e9ea4a2a294e6138d11bf23f137e"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/tarampampam/error-pages:4.2.8",
+      "ref": "ghcr.io/tarampampam/error-pages:4.2.8@sha256:1ce7f4f89bfc0aa925f9c3f88202e038faf7ae92761452b73072a28c8378d2e7",
+      "platforms": {
+        "amd64": "sha256:6a63be2afded2a0053923c19a698a808b8a3d4bdb161894be6a632a1d1a73fed",
+        "arm64": "sha256:74b25ea4a711b6d9333afe79a441418910901a62342074a1820be476141771e2"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

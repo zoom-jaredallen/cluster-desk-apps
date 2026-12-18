@@ -1,0 +1,55 @@
+{
+  "id": "libredb-studio",
+  "name": "LibreDB Studio",
+  "category": "analytics",
+  "tags": [
+    "sql",
+    "editor"
+  ],
+  "website": "https://github.com/libredb/libredb-studio/",
+  "description": "Browse database schemas and edit SQL queries in a web workspace.",
+  "state": "awaiting-tests",
+  "task": "Query a fixture database and check that saved connection secrets stay hidden.",
+  "chart": {
+    "repository": "https://libredb.org/libredb-studio",
+    "evidence": "https://artifacthub.io/packages/helm/libredb-studio/libredb-studio/0.1.133",
+    "version": "0.1.133",
+    "appVersion": "2.3.0",
+    "published": "2026-12-16",
+    "archive": "https://github.com/libredb/libredb-studio/releases/download/libredb-studio-0.1.133/libredb-studio-0.1.133.tgz",
+    "archiveDigest": "sha256:6100467a5cef8828bd143221d40ad91b1a7c21f37a2b02358e6f01845daa87f0"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "ghcr.io/libredb/libredb-studio:2.3.0",
+      "ref": "ghcr.io/libredb/libredb-studio:2.3.0@sha256:e589ab414459339d003a4a12df021d7a3de4cd38be2de49df897316190f4eacf",
+      "platforms": {
+        "amd64": "sha256:b4a3108fb4b8e67458aea8a8f482f55e1d1c4e8507cf7e11f023f331eb87e17d",
+        "arm64": "sha256:fc8f4615f43216236867a58bc007d48baec0d51390a1adb9c8da9a09ffe75d78"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Secret",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 0,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "id": "mockserver",
+  "name": "MockServer",
+  "category": "developer",
+  "tags": [
+    "api",
+    "mocking"
+  ],
+  "website": "https://www.mock-server.com/",
+  "description": "Simulate HTTP services and check requests during integration tests.",
+  "state": "awaiting-tests",
+  "task": "Create a request expectation and verify matching and unmatched responses.",
+  "chart": {
+    "repository": "oci://ghcr.io/mock-server/charts/mockserver",
+    "evidence": "https://artifacthub.io/packages/helm/mockserver/mockserver/9.4.1",
+    "version": "9.4.1",
+    "appVersion": "9.4.1",
+    "published": "2026-12-01",
+    "archive": "oci://ghcr.io/mock-server/charts/mockserver:9.4.1",
+    "archiveDigest": "sha256:ed64a2e58f953c4afc0b9500127d5caf5ed8de3c1de34448a9cca87dba65d0a6",
+    "manifestDigest": "sha256:a7d56d18ca09f5857b4a237a905206a95c1be9a9842a314a6d5d793e344a334a"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "mockserver/mockserver:mockserver-9.4.1",
+      "ref": "mockserver/mockserver:mockserver-9.4.1@sha256:26fbb78c1b86815981867bcf202f5c9d35ab4b6aa8102e7a786f8ba21b6799f2",
+      "platforms": {
+        "amd64": "sha256:d69822c69aa1e4e61d00345cb098f1ad7fff5c30a7f6e9698561595bfc435041",
+        "arm64": "sha256:3ef6695edfcae45b35f640d25f97c8250cb4344f9f4265b95c2e1f459204828d"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "Deployment",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 1,
+    "externalInputs": [
+      "ConfigMap/mockserver-config",
+      "ServiceAccount/default"
+    ],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/1080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

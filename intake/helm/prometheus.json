@@ -1,0 +1,78 @@
+{
+  "id": "prometheus",
+  "name": "Prometheus",
+  "category": "monitoring",
+  "tags": [
+    "metrics",
+    "alerts"
+  ],
+  "website": "https://prometheus.io/",
+  "description": "Collect time-series metrics and evaluate alerting rules.",
+  "state": "awaiting-tests",
+  "task": "Scrape a private fixture and verify a PromQL query and a local alert.",
+  "chart": {
+    "repository": "https://prometheus-community.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/prometheus-community/prometheus/31.3.1",
+    "version": "31.3.1",
+    "appVersion": "v3.17.0",
+    "published": "2026-12-16",
+    "archive": "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-31.3.1/prometheus-31.3.1.tgz",
+    "archiveDigest": "sha256:4de944ff7a9db1590fbc7558e0fd453d479b660e3f7a2ce7badff63aea19d8ec"
+  },
+  "values": {
+    "kube-state-metrics": {
+      "enabled": false
+    },
+    "prometheus-node-exporter": {
+      "enabled": false
+    },
+    "prometheus-pushgateway": {
+      "enabled": false
+    },
+    "alertmanager": {
+      "enabled": false
+    }
+  },
+  "images": [
+    {
+      "rendered": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
+      "ref": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d",
+      "platforms": {
+        "amd64": "sha256:db1967492a25fd81bbbc3ed15932879a56f4ad421bbe22923087dd6776ad2fe2",
+        "arm64": "sha256:f28674a7119aa6fbbfe551ca9d3c8ce518375e09d655c27541cc991823086b26"
+      }
+    },
+    {
+      "rendered": "quay.io/prometheus/prometheus:v3.17.0",
+      "ref": "quay.io/prometheus/prometheus:v3.17.0@sha256:6f3b8b7ead4fb2d146b89503b5d244ee51dfa58316badee0fabbbca78c141438",
+      "platforms": {
+        "amd64": "sha256:d186bac2228c7c13e8e5f882c19239eaea083061282dc8e9586450fcea049bc9",
+        "arm64": "sha256:edf14390f821ce04e6544c7e32624348af1e366f896774009b22ca626f8fc6e7"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ClusterRole",
+      "ClusterRoleBinding",
+      "ConfigMap",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/80"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

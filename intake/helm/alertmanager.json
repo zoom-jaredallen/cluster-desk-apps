@@ -1,0 +1,62 @@
+{
+  "id": "alertmanager",
+  "name": "Alertmanager",
+  "category": "monitoring",
+  "tags": [
+    "alerts",
+    "prometheus"
+  ],
+  "website": "https://prometheus.io/docs/alerting/latest/alertmanager/",
+  "description": "Group related alerts and route notifications to the right receiver.",
+  "state": "awaiting-tests",
+  "task": "Send duplicate alerts to a local receiver and verify deduplication and silencing.",
+  "chart": {
+    "repository": "https://prometheus-community.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/prometheus-community/alertmanager/2.6.0",
+    "version": "2.6.0",
+    "appVersion": "v0.35.1",
+    "published": "2026-12-14",
+    "archive": "https://github.com/prometheus-community/helm-charts/releases/download/alertmanager-2.6.0/alertmanager-2.6.0.tgz",
+    "archiveDigest": "sha256:24e0fa7bddcc999913277b22c84d40e209d6b97baaeaca638f9f772c80a4d8a2"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0",
+      "ref": "quay.io/prometheus-operator/prometheus-config-reloader:v0.96.0@sha256:02d6d5a3370df886addab82bc6c117c7b103899964e886d919a12bdd3a775a2d",
+      "platforms": {
+        "amd64": "sha256:db1967492a25fd81bbbc3ed15932879a56f4ad421bbe22923087dd6776ad2fe2",
+        "arm64": "sha256:f28674a7119aa6fbbfe551ca9d3c8ce518375e09d655c27541cc991823086b26"
+      }
+    },
+    {
+      "rendered": "quay.io/prometheus/alertmanager:v0.35.1",
+      "ref": "quay.io/prometheus/alertmanager:v0.35.1@sha256:03d4e362b9948eee910802ddac55f9175b320862a2de1fdef5206c3213875a09",
+      "platforms": {
+        "amd64": "sha256:9c6c44a21180ab1aad3e3dd94a868ff0ac1870304414593d14bca5066eecf77d",
+        "arm64": "sha256:1b56f9349f3db93144b869575f1d682e206918166a596f601cca350dbf45bb58"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 1,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/9093"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}

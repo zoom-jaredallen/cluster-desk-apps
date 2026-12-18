@@ -1,0 +1,83 @@
+{
+  "id": "vllm-stack",
+  "name": "vLLM",
+  "category": "ai",
+  "tags": [
+    "inference",
+    "cpu"
+  ],
+  "website": "https://docs.vllm.ai/",
+  "description": "Serve language models through an OpenAI-compatible API.",
+  "state": "awaiting-tests",
+  "task": "Check CPU instruction support, pin the model revision and request a short completion without a GPU.",
+  "chart": {
+    "repository": "https://vllm-project.github.io/production-stack",
+    "evidence": "https://vllm-project.github.io/production-stack/index.yaml",
+    "version": "0.1.14",
+    "appVersion": "",
+    "published": "2026-11-07",
+    "archive": "https://vllm-project.github.io/production-stack/vllm-stack-0.1.14.tgz",
+    "archiveDigest": "sha256:6d03d2f28c34a7a2d05da62d3df44e349d662424e947f240b343a97f24f99c3c"
+  },
+  "values": {
+    "routerSpec": {
+      "enableRouter": false
+    },
+    "servingEngineSpec": {
+      "runtimeClassName": "",
+      "modelSpec": [
+        {
+          "name": "small",
+          "enabled": true,
+          "repository": "vllm/vllm-openai-cpu",
+          "tag": "v0.35.0",
+          "modelURL": "Qwen/Qwen2.5-0.5B-Instruct",
+          "replicaCount": 1,
+          "requestGPU": 0,
+          "requestCPU": 2,
+          "requestMemory": "4Gi",
+          "limitCPU": 4,
+          "limitMemory": "5Gi",
+          "serviceAccountName": "vllm",
+          "pvcStorage": "4Gi"
+        }
+      ]
+    }
+  },
+  "images": [
+    {
+      "rendered": "vllm/vllm-openai-cpu:v0.35.0",
+      "ref": "vllm/vllm-openai-cpu:v0.35.0@sha256:b7ab9181b53ef5c88629acc750b1a701658b92aa10c4d916cca53d7282308710",
+      "platforms": {
+        "arm64": "sha256:c3eb008c0ff31c675c057face076405c7a678fb29bb4fe27846c938b984c0511",
+        "amd64": "sha256:5af55dea0e78377c16e1c54d328e6a39134d62ea6c88374fd6bebe2918977a35"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "CustomResourceDefinition",
+      "Deployment",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [
+      "ServiceAccount/vllm"
+    ],
+    "createdClaims": 1,
+    "createdSecrets": 1,
+    "servicePorts": [
+      "TCP/55555",
+      "TCP/80",
+      "TCP/9999"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

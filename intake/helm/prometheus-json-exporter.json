@@ -1,0 +1,54 @@
+{
+  "id": "prometheus-json-exporter",
+  "name": "JSON Exporter",
+  "category": "components",
+  "tags": [
+    "prometheus",
+    "json"
+  ],
+  "website": "https://github.com/prometheus-community/json_exporter/",
+  "description": "Expose selected JSON fields as Prometheus metrics.",
+  "state": "awaiting-tests",
+  "task": "Extract a known numeric value from an isolated JSON endpoint.",
+  "chart": {
+    "repository": "https://prometheus-community.github.io/helm-charts",
+    "evidence": "https://artifacthub.io/packages/helm/prometheus-community/prometheus-json-exporter/0.20.2",
+    "version": "0.20.2",
+    "appVersion": "v0.7.0",
+    "published": "2026-10-24",
+    "archive": "https://github.com/prometheus-community/helm-charts/releases/download/prometheus-json-exporter-0.20.2/prometheus-json-exporter-0.20.2.tgz",
+    "archiveDigest": "sha256:e3e5573c5db286bc04da27a3f9991f8ee278d262ba174503e8c16c4703f01693"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "quay.io/prometheuscommunity/json-exporter:v0.7.0",
+      "ref": "quay.io/prometheuscommunity/json-exporter:v0.7.0@sha256:3a777171d39ad435cb39519e84e0a8b5c63c7e716cc06011f8140cfaabfc1baf",
+      "platforms": {
+        "amd64": "sha256:700beeb82d9e315598cabe60b76ac81a5e74947302106ef1f62411f7deb7e2b8",
+        "arm64": "sha256:62370e6e39818966ae1ddfbb69ebf480c697a313cc05ddd76c910b9fbe6934ec"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/7979"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

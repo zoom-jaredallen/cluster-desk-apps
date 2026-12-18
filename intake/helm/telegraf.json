@@ -1,0 +1,57 @@
+{
+  "id": "telegraf",
+  "name": "Telegraf",
+  "category": "components",
+  "tags": [
+    "metrics",
+    "iot"
+  ],
+  "website": "https://www.influxdata.com/time-series-platform/telegraf/",
+  "description": "Collect and forward measurements from devices and services.",
+  "state": "awaiting-tests",
+  "task": "Forward a fixture measurement to an isolated receiver.",
+  "chart": {
+    "repository": "https://helm.influxdata.com",
+    "evidence": "https://helm.influxdata.com/index.yaml",
+    "version": "1.8.80",
+    "appVersion": "1.41.0",
+    "published": "2026-12-16",
+    "archive": "https://github.com/influxdata/helm-charts/releases/download/telegraf-1.8.80/telegraf-1.8.80.tgz",
+    "archiveDigest": "sha256:7e0d739532b5a7a0c27ec15f2bf4283b0c953af919a4458af841083f6e840ba6"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/library/telegraf:1.41-alpine",
+      "ref": "docker.io/library/telegraf:1.41-alpine@sha256:f25ea28084d19bf15374caa21efbe165c2a14f0916ccc09a61fc7a1889311c25",
+      "platforms": {
+        "amd64": "sha256:9bf8c4b3d1c83d82b70392d6ca42c867595638ddddb44ffab46b5b2e4c3d2993",
+        "arm64": "sha256:72fc6a9b90ae0e29b0779ac2e4d993872b1359ce046cc2d204fb99b2eb83e35e"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "PodDisruptionBudget",
+      "Role",
+      "RoleBinding",
+      "Service",
+      "ServiceAccount"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "UDP/8125"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 1
+  }
+}

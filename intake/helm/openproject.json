@@ -1,0 +1,96 @@
+{
+  "id": "openproject",
+  "name": "OpenProject",
+  "category": "productivity",
+  "tags": [
+    "planning",
+    "team"
+  ],
+  "website": "https://www.openproject.org/",
+  "description": "Plan projects with work packages, boards and timelines.",
+  "state": "awaiting-tests",
+  "task": "Create a private work package and verify another project cannot read it.",
+  "chart": {
+    "repository": "https://charts.openproject.org",
+    "evidence": "https://artifacthub.io/packages/helm/openproject-helm-charts/openproject/15.0.4",
+    "version": "15.0.4",
+    "appVersion": "18.0.2",
+    "published": "2026-12-15",
+    "archive": "https://github.com/opf/helm-charts/releases/download/openproject-15.0.4/openproject-15.0.4.tgz",
+    "archiveDigest": "sha256:d53ec70756b6306ea34b49717da88f470d34a84af171bc1c3445110f4a909a08"
+  },
+  "values": {},
+  "images": [
+    {
+      "rendered": "docker.io/memcached:1.6.45-alpine",
+      "ref": "docker.io/memcached:1.6.45-alpine@sha256:084fb554292d1447bc2c68b80c2331b98834514f56c866bc21a61be3c2ee376d",
+      "platforms": {
+        "amd64": "sha256:4c212724c5f8a4db867cf61626dff2d4447a0474d5a103093fe61d663e535f64",
+        "arm64": "sha256:b69954b3d77517d1091141b8a8f9c0abfe8f40dc1cad1390f368eddc64d84523"
+      }
+    },
+    {
+      "rendered": "docker.io/openproject/hocuspocus:release-338001b2",
+      "ref": "docker.io/openproject/hocuspocus:release-338001b2@sha256:88dc1359dfb572c8e5216c69e4fbd51c6ade5a089e0cd6c20b65a66c41ac9c5f",
+      "platforms": {
+        "amd64": "sha256:59c725d05136445dcf542ef20f1881e0cd3e7f90c897b9339758349c21c1ef77",
+        "arm64": "sha256:98673df49112c0eabea31b19e56e9802a09f330436423e8a447cdf3f291b4730"
+      }
+    },
+    {
+      "rendered": "docker.io/openproject/openproject:18.0.2-slim",
+      "ref": "docker.io/openproject/openproject:18.0.2-slim@sha256:b7c033ec2140c86cb069713729d0f3e8dc4ad343cedde0441621f315a2b2b8d6",
+      "platforms": {
+        "amd64": "sha256:01d8d945673ca35b338876f2eaf5a3faec1cf6ba5188f4ae3f33568e5675b7a4",
+        "arm64": "sha256:f1941b9e37bf2f716c5c45d62af0b888569e550317c2cc3ba1744edf8ee2e8a4"
+      }
+    },
+    {
+      "rendered": "docker.io/openproject/postgres@sha256:0c1e25aea7f9c24ac53e7b1067d4e33b616801343fa71dc5371edf6ba6d54f05",
+      "ref": "docker.io/openproject/postgres@sha256:0c1e25aea7f9c24ac53e7b1067d4e33b616801343fa71dc5371edf6ba6d54f05",
+      "platforms": {
+        "arm64": "sha256:204962688a2463060f75860f73e27a060f625377eb32b3064ef7f870f1f14349",
+        "amd64": "sha256:cfa4c5359f7c14e636236007fc7cbd26a9bfaa9979bad4f2db942cfd4794d1ea"
+      }
+    },
+    {
+      "rendered": "docker.io/postgres:16",
+      "ref": "docker.io/postgres:16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811",
+      "platforms": {
+        "amd64": "sha256:93ae0bbaa24901043cb60b584589bc6b899e162bce714b9a78b2d4db5bbce11a",
+        "arm64": "sha256:7229cf5d4a92515ec73652a78deff3f5de4ee54d2b7f304c38a8805fb9b7f579"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "Deployment",
+      "Ingress",
+      "Job",
+      "PersistentVolumeClaim",
+      "Secret",
+      "Service",
+      "ServiceAccount",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 1,
+    "externalInputs": [
+      "Secret/openproject-cron-environment"
+    ],
+    "createdClaims": 2,
+    "createdSecrets": 5,
+    "servicePorts": [
+      "TCP/11211",
+      "TCP/1234",
+      "TCP/5432",
+      "TCP/8080"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 5,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 4
+  }
+}

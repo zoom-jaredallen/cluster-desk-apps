@@ -1,0 +1,67 @@
+{
+  "id": "nats",
+  "name": "NATS",
+  "category": "messaging",
+  "tags": [
+    "events",
+    "pubsub"
+  ],
+  "website": "https://nats.io/",
+  "description": "Exchange messages between services using subjects and subscriptions.",
+  "state": "awaiting-tests",
+  "task": "Publish and receive a message while denying access to a restricted subject.",
+  "chart": {
+    "repository": "https://nats-io.github.io/k8s/helm/charts",
+    "evidence": "https://nats-io.github.io/k8s/helm/charts/index.yaml",
+    "version": "2.15.3",
+    "appVersion": "2.15.3",
+    "published": "2026-11-19",
+    "archive": "https://github.com/nats-io/k8s/releases/download/nats-2.15.3/nats-2.15.3.tgz",
+    "archiveDigest": "sha256:3dc7d544cac9b7ce351cc33529fcae33c16f59a95647012efd3eaec3f92c14f8"
+  },
+  "values": {
+    "natsBox": {
+      "enabled": false
+    }
+  },
+  "images": [
+    {
+      "rendered": "nats:2.15.3-alpine",
+      "ref": "nats:2.15.3-alpine@sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a",
+      "platforms": {
+        "amd64": "sha256:4d116f873a8aa17a0903b01a73b670c1d48d8164dbd18b92641b6b2bea3ca576",
+        "arm64": "sha256:24598944c0a44021356e234d5334f5d6a7b0916dc0062db250e171d19ac9bb6f"
+      }
+    },
+    {
+      "rendered": "natsio/nats-server-config-reloader:0.25.0",
+      "ref": "natsio/nats-server-config-reloader:0.25.0@sha256:24bacde6b844f8875f93424ed153d33b3d9e9367fcccc14b683eb71fab3a4d8c",
+      "platforms": {
+        "amd64": "sha256:1bc6f5eae6d24749efa7770963459309dac610d01388272c349cb382088f8046",
+        "arm64": "sha256:3702ab938825a6ae2042b3c85deff63db1f246453439e6a71e99e2be6f76e668"
+      }
+    }
+  ],
+  "inventory": {
+    "kinds": [
+      "ConfigMap",
+      "PodDisruptionBudget",
+      "Service",
+      "StatefulSet"
+    ],
+    "hooks": 0,
+    "externalServices": 0,
+    "externalInputs": [],
+    "createdClaims": 0,
+    "createdSecrets": 0,
+    "servicePorts": [
+      "TCP/4222",
+      "TCP/8222"
+    ],
+    "activeSchedules": 0,
+    "hostAccess": 0,
+    "unverifiedAccounts": 1,
+    "testImagesOutsideLock": 0,
+    "mutableImages": 2
+  }
+}
