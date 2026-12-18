@@ -63,7 +63,11 @@ class NativeTrialTests(unittest.TestCase):
     def test_screen(self):
         results = read(FOLDER / "preflight.lock")
         check_screen(self.sources, results)
-        self.assertFalse(results["zitadel"]["lockedImages"])
+        self.assertNotIn("PrometheusRule", self.sources["thanos"]["inventory"]["kinds"])
+        zitadel = self.sources["zitadel"]
+        tag = zitadel["values"]["tools"]["kubectl"]["image"]["tag"]
+        self.assertIn("@sha256:", tag)
+        self.assertIn("docker.io/alpine/k8s:" + tag, {i["ref"] for i in zitadel["images"]})
         self.assertEqual(results["influxdb3-core"]["upgrade"], "blocked")
         self.assertFalse(results["forgejo"]["repeatable"])
         results["loki"]["sourceDigest"] = results["tempo"]["sourceDigest"]

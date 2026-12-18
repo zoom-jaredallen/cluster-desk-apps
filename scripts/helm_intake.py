@@ -220,10 +220,6 @@ def render(item, directory, *, lab=False):
 
         output = run()
         expected = {i["rendered"] for i in item["images"]}
-        if lab and name == "zitadel":
-            # Detect this exact version-dependent helper. Never approve it as a locked image.
-            expected.remove("docker.io/alpine/k8s:1.34.0")
-            expected.add("docker.io/alpine/k8s:1.36.3")
         facts = inventory(yaml.safe_load_all(output), expected)
         require(facts == item["inventory"], "resource inventory changed")
         if not lab:
@@ -246,7 +242,6 @@ def render(item, directory, *, lab=False):
             "sourceDigest": digest(encode(item)),
             "repeatable": repeatable,
             "upgrade": status,
-            "lockedImages": expected == {i["rendered"] for i in item["images"]},
         }
 
 

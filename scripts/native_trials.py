@@ -223,11 +223,10 @@ def check_screen(sources, results, directory=None):
     for name, row in results.items():
         source = sources[name]
         require(
-            set(row) == {"sourceDigest", "repeatable", "upgrade", "lockedImages"}
+            set(row) == {"sourceDigest", "repeatable", "upgrade"}
             and row["sourceDigest"] == digest(encode(source))
             and type(row["repeatable"]) is bool
-            and row["upgrade"] in {"blocked", "same inventory"}
-            and type(row["lockedImages"]) is bool,
+            and row["upgrade"] in {"blocked", "same inventory"},
             name + " preflight mismatch",
         )
         if directory:
@@ -261,7 +260,6 @@ def main():
         record = read(path)
         try:
             require(digest(encode(record)) == lock[path.stem], "trial evidence changed")
-            require(results[path.stem]["lockedImages"], "unreviewed image substitution")
             validate(source, record)
             if args.archives:
                 render(source, record, args.archives)

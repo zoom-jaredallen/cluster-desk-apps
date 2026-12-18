@@ -40,7 +40,7 @@ The [source directory](../helm/CATALOG.md) links each project to its pinned arch
 | [Apache Superset](../helm/superset.json) | Pin initialization inputs, inspect the initialization Job and exercise row restrictions with two users. |
 | [Unleash](../helm/unleash.json) | Stabilize credentials and use an isolated database and read-only client key. |
 | [Zammad](../helm/zammad.json) | Resolve Elasticsearch custom resources, database credentials and scheduled work before ticket isolation checks. |
-| [ZITADEL](../helm/zitadel.json) | Resolve the cluster-dependent kubectl image. Recheck its two platform manifests, initialization jobs and OIDC redirect policy. |
+| [ZITADEL](../helm/zitadel.json) | The kubectl helper is pinned for Kubernetes 1.36. Review initialization jobs, generated secrets and OIDC redirect policy. |
 
 ## Workload creation, broad access and hardware
 
@@ -58,6 +58,6 @@ The [source directory](../helm/CATALOG.md) links each project to its pinned arch
 | [Grafana Pyroscope](../helm/pyroscope.json) | Review CRD ownership and discovery roles before sending synthetic profiles. |
 | [Radar](../helm/radar.json) | Model minimum namespace reads and confirm denial in an unrelated namespace. |
 | [SonarQube Community Build](../helm/sonarqube.json) | Eliminate host-level initialization and review database credentials and memory requirements. |
-| [Thanos](../helm/thanos.json) | Bind private object storage and review the PrometheusRule dependency before testing deduplication. |
+| [Thanos](../helm/thanos.json) | Bind private object storage before testing deduplication. Optional alert rules are off in the lab profile. |
 | [Trivy](../helm/trivy.json) | Pin the scan database and limit service account access to the fixture. |
 | [vLLM](../helm/vllm-stack.json) | Review CRD ownership, pin model artifacts, verify CPU features and bound memory on each architecture. |

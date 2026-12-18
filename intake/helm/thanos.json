@@ -19,7 +19,13 @@
     "archive": "https://github.com/thanos-community/helm-charts/releases/download/thanos-0.64.0/thanos-0.64.0.tgz",
     "archiveDigest": "sha256:678bf66022274cc282e6d7cbc7bd8d09701455abf3b07d8c5677568050222138"
   },
-  "values": {},
+  "values": {
+    "global": {
+      "thanosRules": {
+        "enabled": false
+      }
+    }
+  },
   "images": [
     {
       "rendered": "quay.io/thanos/thanos:v0.42.5",
@@ -34,7 +40,6 @@
     "kinds": [
       "ConfigMap",
       "Deployment",
-      "PrometheusRule",
       "Service",
       "ServiceAccount",
       "StatefulSet"
