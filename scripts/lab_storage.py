@@ -77,3 +77,37 @@ def healthy(workloads, pods, previous=None):
     require(len(counts) == len(pods) and (previous is None or counts == previous),
             "pause on changed controller or restart")
     return counts
+
+
+# These six deployments lost leadership during Pi5 qualification. Discover
+# their current replica counts each time and keep the original pod UIDs
+# through cleanup, including the interval after the last PVC disappears.
+PI5_CONTROLLERS = {
+    ("kubevirt", "virt-controller"),
+    ("kubevirt", "virt-operator"),
+    ("kubevirt", "virt-template-controller"),
+    ("cdi", "cdi-operator"),
+    ("cdi", "cdi-deployment"),
+    ("longhorn-system", "csi-attacher"),
+}
+
+
+def pi5_checkpoint(deployments, pods, previous=None):
+    """Check the lab's controller set from two read-only, all-namespace lists."""
+    selected, controllers = [], []
+    for deployment in deployments:
+        meta = deployment["metadata"]
+        if (meta["namespace"], meta["name"]) not in PI5_CONTROLLERS:
+            continue
+        spec = deployment["spec"]
+        labels = spec["selector"].get("matchLabels")
+        require(labels and not spec["selector"].get("matchExpressions")
+                and not meta.get("deletionTimestamp"), "review Pi5 controller selector")
+        matching = [p for p in pods if p["metadata"]["namespace"] == meta["namespace"]
+                    and labels.items() <= p["metadata"].get("labels", {}).items()]
+        require(len(matching) == spec.get("replicas", 1) > 0, "pause on missing or replacing controller")
+        selected.extend(matching)
+        controllers.append(deployment)
+    require({(d["metadata"]["namespace"], d["metadata"]["name"]) for d in controllers} == PI5_CONTROLLERS,
+            "pause on missing controller deployment")
+    return healthy(controllers, selected, previous)

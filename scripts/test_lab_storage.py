@@ -1,6 +1,6 @@
 import unittest
 
-from lab_storage import check_class, evidence, healthy, lab_values
+from lab_storage import PI5_CONTROLLERS, check_class, evidence, healthy, lab_values, pi5_checkpoint
 
 
 class Pi5Storage(unittest.TestCase):
@@ -23,6 +23,34 @@ class Pi5Storage(unittest.TestCase):
         states[0]["ready"] = False
         with self.assertRaises(ValueError):
             healthy(workloads, pods)
+
+    def test_pi5_checkpoint_covers_storage_and_election_failures(self):
+        deployments, pods = [], []
+        for namespace, name in sorted(PI5_CONTROLLERS):
+            labels = {"app": name}
+            replicas = 2 if name == "virt-controller" else 1
+            deployments.append(dict(metadata=dict(name=name, namespace=namespace),
+                                    spec=dict(replicas=replicas, selector=dict(matchLabels=labels)),
+                                    status=dict(readyReplicas=replicas)))
+            for i in range(replicas):
+                pods.append(dict(metadata=dict(namespace=namespace, labels=labels, uid=f"{name}-{i}"),
+                                 status=dict(containerStatuses=[dict(ready=True, restartCount=0)])))
+        baseline = pi5_checkpoint(deployments, pods)
+        self.assertEqual(len(baseline), len(pods))
+        self.assertEqual(pi5_checkpoint(deployments, pods, baseline), baseline)
+        for missing in [deployments[:-1], []]:
+            with self.assertRaises(ValueError):
+                pi5_checkpoint(missing, pods)
+        with self.assertRaises(ValueError):
+            pi5_checkpoint(deployments, pods[:-1])
+        for pod in pods:
+            pod["status"]["containerStatuses"][0]["restartCount"] += 1
+            with self.assertRaises(ValueError):
+                pi5_checkpoint(deployments, pods, baseline)
+            pod["status"]["containerStatuses"][0]["restartCount"] -= 1
+        pods[-1]["metadata"]["uid"] = "replacement"
+        with self.assertRaises(ValueError):
+            pi5_checkpoint(deployments, pods, baseline)
 
     def test_check_replica_and_binding(self):
         storage = dict(metadata=dict(name="longhorn"), provisioner="driver.longhorn.io",

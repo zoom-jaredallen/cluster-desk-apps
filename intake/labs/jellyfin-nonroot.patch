@@ -1,0 +1,53 @@
+--- a/applications/jellyfin/template.yaml
++++ b/applications/jellyfin/template.yaml
+@@ -53,5 +53,6 @@
+               "purpose": "settings",
+               "mount": "/config",
+-              "readOnly": false
++              "readOnly": false,
++              "minimumCapacity": "4Gi"
+             },
+             {
+@@ -67,5 +68,5 @@
+                 "id": "config",
+                 "label": "Jellyfin settings",
+-                "help": "Choose a dedicated writable volume.",
++                "help": "Choose a dedicated writable volume of at least 4 GiB with 2 GiB free.",
+                 "type": "existingFilesystemClaim",
+                 "required": true,
+@@ -115,4 +116,18 @@
+               "service": {
+                 "type": "ClusterIP"
++              },
++              "podSecurityContext": {
++                "fsGroup": 16542
++              },
++              "securityContext": {
++                "runAsNonRoot": true,
++                "runAsUser": 16542,
++                "runAsGroup": 16542,
++                "allowPrivilegeEscalation": false,
++                "capabilities": {
++                  "drop": [
++                    "ALL"
++                  ]
++                }
+               }
+             }
+--- a/applications/jellyfin/scenario.json
++++ b/applications/jellyfin/scenario.json
+@@ -15,5 +15,5 @@
+   "policy": {
+     "revision": "fixture",
+-    "packageDigest": "sha256:d19f75446ad3f5b508970e254c6e59403eea8208e67e30a0cfb829d299501e6f",
++    "packageDigest": "sha256:205fdebc7cae2873a7f3ca5027ca8bec444db789d47991f46b800e80cc517f99",
+     "namespace": "media",
+     "allow": true,
+@@ -87,5 +87,6 @@
+           "purpose": "settings",
+           "mount": "/config",
+-          "readOnly": false
++          "readOnly": false,
++          "minimumCapacity": "4Gi"
+         },
+         {
