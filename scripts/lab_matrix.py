@@ -54,6 +54,15 @@ def live(row, site, run, seen):
     name = row["id"]
     required = {"app", "site", "arch", "started", "ended", "stage", "archive",
                 "values", "steps", "state", "cleanup"}
+    if "nvme" in run:
+        snapshots = run["nvme"]
+        require(site == "pi5" and name != "renovate" and run["state"] == "pass"
+                and isinstance(snapshots, dict) and set(snapshots) == {"install", "restart"}
+                and isinstance(snapshots["install"], list) and 0 < len(snapshots["install"]) <= 16
+                and all(HEX.fullmatch(pin) for pin in snapshots["install"])
+                and sorted(set(snapshots["install"])) == snapshots["install"] == snapshots["restart"],
+                "invalid SSD evidence")
+        required.add("nvme")
     require(run["state"] in ("pass", "hold"), "invalid outcome")
     passed = run["state"] == "pass"
     require(set(run) == (required if passed else required | {"gate"}), "unexpected lab fields")
@@ -118,7 +127,14 @@ def validate(data, rows, receipt):
             results[name] = [labels["pi5"], labels["kubelab"], labels["kubelab"]]
         else:
             require(set(app) == {"source", "runs"} and set(app["runs"]) == TARGETS.keys(), "missing target")
-            results[name] = [live(row, site, app["runs"][site], seen) for site in TARGETS]
+            results[name] = []
+            for site in TARGETS:
+                run = app["runs"][site]
+                label = live(row, site, run, seen)
+                cluster = data["clusters"]["pi5" if site == "pi5" else "kubelab"]
+                if timestamp(run["started"]) < timestamp(cluster["at"]):
+                    label = "Earlier " + label
+                results[name].append(label)
     return results
 
 
@@ -146,25 +162,27 @@ def markdown(data, rows, receipt):
     observed = sum(all(label in ("Helm", "Fixture") for label in labels) for labels in results.values())
     lines = [
         "# Marketplace lab results", "",
-        f"Of {len(rows)} projects, **{both} passed native K3s Helm on all three targets**. "
+        f"In this refresh of {len(rows)} projects, **{both} passed native K3s Helm on all three targets**. "
         f"Including isolated workload fixtures, {observed} passed live application checks on every target.",
         "",
         f"Pi5 ran K3s {clusters['pi5']['version']}. Kubelab ran K3s {clusters['kubelab']['version']}. "
         "The [observations](results.json) include UTC times, archive and values digests, image identities "
         "and hashed pod IDs. The [test notes](METHOD.md) describe the checks and limitations.",
         "",
-        "| Target | Helm | Fixture | Held | Preflight only | Pending |",
-        "| --- | ---: | ---: | ---: | ---: | ---: |",
+        "| Target | Helm | Fixture | Held | Earlier only | Preflight only | Pending |",
+        "| --- | ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for target, counts in zip(TARGETS, counters):
         held = sum(num for label, num in counts.items() if label.startswith("Held"))
-        pre = len(rows) - held - sum(counts[key] for key in ("Helm", "Fixture", "Pending"))
-        lines.append(f"| {LABELS[target]} | {counts['Helm']} | {counts['Fixture']} | {held} | {pre} | {counts['Pending']} |")
+        earlier = sum(num for label, num in counts.items() if label.startswith("Earlier "))
+        pre = len(rows) - earlier - held - sum(counts[key] for key in ("Helm", "Fixture", "Pending"))
+        lines.append(f"| {LABELS[target]} | {counts['Helm']} | {counts['Fixture']} | {held} | {earlier} | {pre} | {counts['Pending']} |")
     lines += [
         "",
-        "Pi5 used microSD for application storage and the container image store. "
+        "Earlier results predate the cluster refresh. They remain visible and do not count as new passes. "
+        "See [storage and stability](METHOD.md#storage-and-stability) for the Pi5 media used. "
         "The [Jellyfin SSD comparison](METHOD.md#jellyfin-on-pi5) is separate. "
-        "Renovate required a cached image to meet its job deadline on Pi5.",
+        "See [rerun notes](METHOD.md#rerun-notes) for earlier cache and startup issues.",
         "", "## Compatibility follow-up", "",
         "The [issue log](COMPATIBILITY.md) tracks proposed fixes, workarounds and retest criteria. "
         "These exceptions reflect the latest recorded attempt on each target.",
@@ -179,6 +197,8 @@ def markdown(data, rows, receipt):
         "Kubelab shares one API server across both architectures. Its dry-run result appears in both columns.",
         "- **Mutable tag** and **Missing API** flag additional blockers even when workload admission succeeded. "
         "**Rejected** means strict admission failed. **Schema** means the chart failed the offline schema policy.",
+        "- **SSD** means the mounted claim, PV and Longhorn volume identities matched at install and restart "
+        "and their running replicas were verified on the Pi5 NVMe disk. The K3s image store remains on microSD.",
         "- **Pending** means deliberately skipped. Plex remains blocked.",
         "",
         "These results do not grant installation or automatic upgrades. See [qualification status](../STATUS.md) "
@@ -189,7 +209,11 @@ def markdown(data, rows, receipt):
     ]
     for row in rows:
         title = f"[{row['title']}](../{row['source']})"
-        lines.append("| " + " | ".join([title, row["chart"], *results[row["id"]]]) + " |")
+        cells = results[row["id"]].copy()
+        pi = data["apps"][row["id"]].get("runs", {}).get("pi5", {})
+        if "nvme" in pi:
+            cells[0] += " · SSD"
+        lines.append("| " + " | ".join([title, row["chart"], *cells]) + " |")
     return "\n".join(lines) + "\n"
 
 

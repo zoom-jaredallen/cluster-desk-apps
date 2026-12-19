@@ -36,6 +36,8 @@ def classify(state, tests, flags):
         return "Pending"
     if any(t.startswith("Held") or t in ("Schema", "Rejected") for t in tests):
         return "Held"
+    if any(t.startswith("Earlier ") for t in tests):
+        return "Retest"
     if all(t == "Helm" for t in tests):
         return "Published" if state == "Preview" else "Lab"
     if "Fixture" in tests or any("Missing API" in t for t in tests):
@@ -97,7 +99,7 @@ def generate():
         "Held covers a failed live check, admission rejection or schema block. Conditional means a workload "
         "needed changes or a cluster lacked an API. Lab and Published require native Helm checks on all three "
         "targets. Published also requires Preview evidence. Review and Preflight still need live checks. "
-        "Pending is excluded from testing.", "",
+        "Retest has older results on at least one target. Pending is excluded from testing.", "",
         "## Values paths", "",
         *summaries, "",
         "Each offline Helm 3.19.0 probe changes one candidate from chart defaults or a local schema. "

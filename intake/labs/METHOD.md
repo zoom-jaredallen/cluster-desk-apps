@@ -1,6 +1,6 @@
 # How to read the lab results
 
-The [matrix](README.md) covers the 100 projects in the [application tracker](../STATUS.md) at catalog commit [5d66464](https://github.com/zoom-jaredallen/cluster-desk-apps/tree/5d66464). The run began on 18 December 2026 UTC. The tests used disposable namespaces and synthetic data. They did not change the signed catalog, installed application versions, automatic upgrade settings or Marketplace UI.
+The [matrix](README.md) covers the 100 projects in the [application tracker](../STATUS.md) at catalog commit [7cb24a4](https://github.com/zoom-jaredallen/cluster-desk-apps/tree/7cb24a4). The refresh began on 18 December 2026 UTC and continued on 19 December. The [previous results](https://github.com/zoom-jaredallen/cluster-desk-apps/blob/7cb24a4/intake/labs/results.json) remain available. The tests used disposable namespaces and synthetic data. They did not change the signed catalog, installed application versions, automatic upgrade settings or Marketplace UI.
 
 ## Scope
 
@@ -49,6 +49,26 @@ Both servers accepted 175 workload objects across 58 applications. These checks 
 - Pi5 lacked the MongoDBCommunity API used by Graylog and the Elasticsearch API used by Zammad. The standard workload dry runs exclude those custom resources.
 - Six intake profiles still render mutable tags. The [queue](../native/QUEUE.md) records the individual image and integration blockers.
 
+## Storage and stability
+
+During the December 18–19 refresh, all initial Pi5 trials used the microSD system disk for local-path claims. Trials labeled SSD use the separate NVMe-backed Longhorn class. No cluster default, application upgrade setting or K3s data directory changed. Earlier results are shown separately and never contribute to the refreshed pass count.
+
+Run a single application at a time on Pi5, including its prerequisites. Keep the lock until all test pods, claims and volumes are gone. Confirm the Pi5 identity, existing workload readiness and controller restart counters before continuing. Stop on controller instability. After recovery, observe at least three minutes of steady readiness before attempting another trial. Do not overlap cold pulls or start a run while disk I/O is saturated.
+
+Use [the Pi5 storage checks](../../scripts/lab_storage.py) for new trials. Verify the mounted device and free space on every schedulable Longhorn disk, inject the selected class through the chart's upstream setting or a new retained claim, then render and inspect. Require a matching claim UID, PV, CSI volume and running SSD replica after installation and after restart. Compare hashed identities across both observations. Never change an existing claim or silently use local-path when SSD verification fails.
+
+During the code-server and Forgejo runs we observed slow API calls, controller lease renewal timeouts and restarts. Heavy microSD I/O coincided with these events. The Pi5 firmware reported no throttling or undervoltage. The tests were paused for recovery. Moving only application volumes does not remove image unpacking or K3s database writes from the system disk.
+
+Forgejo 17.3.4 passed its Pi5 install on microSD but failed replacement readiness. The fresh SSD trial passed installation and restart with the same claim, PV and Longhorn volume. We also scaled the application to zero and waited for the old pod to terminate before starting its replacement. The storage change alone cannot explain the improvement. The cached image avoided a new pull.
+
+## Additional compatibility checks
+
+The isolated signed Seerr setup used native K3s Helm with a pending local-path claim. Guided review, duplicate confirmation with a single operation owner, fresh update observation, application API access via port forwarding and cleanup passed on all three targets. A Pi5 operation read had timed out on an earlier attempt. The revised test limits retries to the same read. Session, appearance and storage responses were fixtures. Existing ingress paths and authenticated browser Open require independent verification.
+
+On all three targets a separate tokenless StatefulSet fixture preserved its generated claim through pod replacement and workload removal. A bounded Job backed up a synthetic marker. Two restores verified it against the original credential. Kubernetes denied the fixture identity access to Secrets in another namespace and pod creation in its own namespace. This does not qualify application-specific backup or rollback.
+
+The public-info readiness override for Jellyfin passed both Kubelab architectures, including identity checks and a restart. The API server proxy returned 502 in isolated namespaces despite successful application responses through port forwarding. The alternative uses the chart's own readiness setting. It is excluded from the signed Preview catalog and the original profile's counts.
+
 ## Rerun notes
 
 The first VictoriaLogs probe lacked its pod reference. The Mercure test needed another Caddy configuration key and the concurrent subscriber helper. PostgreSQL needed a writable data subdirectory for its unprivileged user. Renovate needed a clean test process to load the dry-run helper. These were runner issues. Fresh runs used the corrected fixtures.
@@ -69,7 +89,9 @@ K3s reported that downloading and unpacking the 1.35 GB Open WebUI image on Pi5 
 
 ## Jellyfin on Pi5
 
-Jellyfin's default profile did not pass on Pi5. After a container exit with code 133 while applying a database migration, the replacement process stopped making visible progress at the same migration. In this trial on empty storage the app returned HTTP 503 on `/System/Info/Public` while `/health` returned HTTP 200 on 16 paired checks over four minutes. Kubernetes reported the pod ready. Check the public API as well as the health endpoint before directing users to the app. Both Kubelab trials passed. We did not modify any existing media library or database.
+On 19 December the default profile passed an isolated Pi5 install and a restart. Both checks returned HTTP 200 on the public information and health endpoints. A marker survived pod replacement. This was a fresh local-path test on microSD. Retain the issue until repeated cold trials explain the earlier failure.
+
+In the previous run Jellyfin's default profile did not pass on Pi5. After a container exit with code 133 while applying a database migration, the replacement process stopped making visible progress at the same migration. In this trial on empty storage the app returned HTTP 503 on `/System/Info/Public` while `/health` returned HTTP 200 on 16 paired checks over four minutes. Kubernetes reported the pod ready. Check the public API as well as the health endpoint before directing users to the app. Both Kubelab trials passed. We did not modify any existing media library or database.
 
 Two diagnostic trials used separate empty volumes. Neither replaced the primary result.
 

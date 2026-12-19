@@ -27,15 +27,24 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(results["plex"], ["Pending"] * 3)
         self.assertEqual(results["rocketadmin"], ["Rejected"] * 3)
         self.assertEqual(results["memos"][1:], ["Fixture", "Fixture"])
-        self.assertEqual(results["headlamp"], ["Helm"] * 3)
+        self.assertEqual(results["headlamp"][1:], ["Helm"] * 2)
+
+    def test_earlier_results_do_not_count_as_new(self):
+        self.data["clusters"]["pi5"]["at"] = "2099-01-01T00:00:00+00:00"
+        self.assertEqual(validate(self.data, self.rows, self.receipt)["headlamp"][0], "Earlier Helm")
+        self.assertIn("**0 passed native K3s", markdown(self.data, self.rows, self.receipt))
 
     def test_follow_up_by_target(self):
         results = validate(self.data, self.rows, self.receipt)
         items = follow_up(self.rows, results)
-        self.assertIn("- **Held (install task)** (Pi5 ARM64) — Jellyfin", items)
-        self.assertIn("- **Fixture** (Kubelab ARM64, Kubelab AMD64) — pgAdmin 4", items)
+        example = [{"id": "jellyfin", "title": "Jellyfin"}]
+        earlier = {"jellyfin": ["Held (install task)", "Helm", "Helm"]}
+        self.assertEqual(follow_up(example, earlier), ["- **Held (install task)** (Pi5 ARM64) — Jellyfin"])
+        self.assertEqual(follow_up(example, {"jellyfin": ["Helm"] * 3}), [])
+        group = next(s for s in items if s.startswith("- **Fixture** (Kubelab ARM64, Kubelab AMD64) — "))
+        self.assertIn("pgAdmin 4", group.split(" — ")[1].split(", "))
         self.assertIn("- **Dry run · Missing API** (Pi5 ARM64) — Graylog, Zammad", items)
-        self.assertEqual(sum("Memos" in item for item in items), 1)
+        self.assertIn("Memos", " ".join(items))
         self.assertFalse(any("Plex" in item for item in items))
 
     def test_follow_up_clears_on_retest(self):
@@ -83,6 +92,20 @@ class MatrixTests(unittest.TestCase):
     def test_changed_profile(self):
         self.apps["headlamp"]["source"] = self.apps["memos"]["source"]
         self.reject("stale lab record")
+
+    def test_nvme_receipts_require_matching_claims(self):
+        runs = self.apps["seerr"]["runs"]
+        pins = ["sha256:" + "a" * 64]
+        proof = dict(install=pins, restart=pins)
+        runs["pi5"]["nvme"] = proof
+        validate(self.data, self.rows, self.receipt)
+        for change in (dict(install=[]), dict(restart=[]), dict(restart=["sha256:" + "b" * 64]),
+                       dict(install=["raw"], restart=["raw"])):
+            runs["pi5"]["nvme"] = proof | change
+            self.reject("invalid SSD")
+        del runs["pi5"]["nvme"]
+        runs["amd"]["nvme"] = proof
+        self.reject("invalid SSD")
 
     def test_plex_excluded(self):
         self.apps["plex"]["runs"] = self.apps["headlamp"]["runs"]
