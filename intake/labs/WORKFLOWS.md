@@ -1,8 +1,27 @@
 # Marketplace browser verification
 
-**19 December 2026 UTC.** No application in this refresh has a complete browser acceptance result on the deployed Cluster Desk consoles. The [lab matrix](README.md) records chart compatibility separately. An unverified workflow may have worked on an earlier host or with a different configuration. A CLI pass cannot change the browser result.
+## Managed Preview 5 installation checks
 
-## Guided installer results · 19 December 2026 UTC
+**19 December 2026 UTC.** The deployed, isolated Cluster Desk host accepted 12 signed Preview apps on both Kubelab architectures through Chrome. All 12 AMD64 and 11 ARM64 checks passed through Installed and Apps after reload. Open WebUI on ARM64 remained in startup and the run stopped on controller instability. The original shared console and Pi5 were outside this run. The [lab matrix](README.md) tracks CLI evidence separately. Its final column reserves full acceptance for the complete workflow below, including launch, data recovery and applicable user tasks.
+
+| Application | Chart | ARM64 | AMD64 | Additional checks |
+| --- | --- | --- | --- | --- |
+| EMQX | 6.3.3 | Ready | Ready | MQTT login, denial and retained message |
+| Grafana | 15.4.0 | Ready | Ready | Generated credentials, admin login and dashboard write/read |
+| Headlamp | 0.46.0 | Ready | Ready | HTTP health only |
+| Jellyfin | 3.7.0 | Ready | Ready | Two health checks 10 seconds apart, zero restarts |
+| Open WebUI | 19.0.0 | Paused | Ready | AMD64 private page reloaded. ARM64 stopped before readiness |
+| Renovate | 47.31.1 | Suspended | Suspended | No scheduled execution or repository access |
+| RustFS | 1.0.7 | Ready | Ready | S3 object write/read, checksum and anonymous denial |
+| Seerr | 3.11.1 | Ready | Ready | YAML claim validation and HTTP settings. ARM64 private page reloaded |
+| Stirling PDF | 4.1.0 | Ready | Ready | HTTP health passed. PDF rotation needs authentication on both targets |
+| Valkey | 1.1.1 | Ready | Ready | Authenticated read/write, key and command restrictions |
+| VictoriaLogs | 0.13.15 | Ready | Ready | Wrote and queried a synthetic log entry |
+| VictoriaMetrics | 0.53.0 | Ready | Ready | Wrote and queried a synthetic metric |
+
+Cluster Desk builds `452072b` and `13efe4f` used the verified revision 5 cache, managed certificate authentication, namespace-specific approvals and real native K3s Helm delivery. The host repo records confirmations, package and values digests, workload checks, retained claim counts and cleanup in `docs/development/app-marketplace/installer-review/evidence/managed-preview-5.json`. Only Grafana used guided Secret and claim creation. Other required resources were disposable prerequisites. The two extra Grafana and VictoriaLogs checks are repeat installations. Independent client tests used private port forwarding. No new HTTPS routes were published. Plex remains pending and automatic upgrades remain disabled.
+
+## Earlier local installer results · 19 December 2026 UTC
 
 Chromium used the production frontend and a local isolated Cluster Desk server with real K3s clusters. The server used temporary signed approvals. Apps and Installed showed each accepted operation. CLI-created prerequisites are separate from installer capabilities. Deployed console permissions, launcher routes and functional qualification remain open. The application repo holds the original receipts and retests under `docs/development/app-marketplace/installer-review/evidence/browser-*.json`.
 
