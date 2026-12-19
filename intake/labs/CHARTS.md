@@ -1,6 +1,6 @@
 # Helm chart compatibility
 
-Conditional 4 · Held 3 · Lab 6 · Pending 1 · Preflight 1 · Published 5 · Retest 25 · Review 55
+Conditional 5 · Held 3 · Lab 15 · Pending 1 · Preflight 1 · Published 9 · Retest 11 · Review 55
 
 Use the [lab matrix](README.md) for target results and the [issue log](COMPATIBILITY.md) for fixes. This report cannot approve an installation, upgrade or promotion.
 
@@ -49,20 +49,20 @@ Read and write flags describe role rules, not effective access. Review bindings,
 | [Gitea](../next-ten/gitea.json) | 12.7.0 | Lab | Lab | Separate profile |
 | [GoCD](../helm/gocd.json) | 2.20.2 | Screened | Review | identity, claims, cluster RBAC, broad-grant, cluster-access, read-review, release-pvc, write-review |
 | [Grafana](../preview-receipt.json) | 15.4.0 | Preview | Published | Separate profile |
-| [Grafana Loki](../native/loki.json) | 22.4.0 | Lab | Retest | identity, claims, cluster RBAC, images, cluster-access, retained-template |
+| [Grafana Loki](../native/loki.json) | 22.4.0 | Lab | Lab | identity, claims, cluster RBAC, images, cluster-access, retained-template |
 | [Grafana Mimir](../helm/mimir-distributed.json) | 6.2.3 | Screened | Review | identity, claims, secrets, jobs, hooks, namespace RBAC, cluster RBAC, extensions, images, cluster-access, hook-review, job-cleanup, projected-inputs, read-review, release-pvc, release-secret, retained-template, sensitive-grant, unbounded-job, write-review |
 | [Grafana Pyroscope](../helm/pyroscope.json) | 2.5.1 | Screened | Review | identity, namespace RBAC, cluster RBAC, extensions, cluster-access, read-review, sensitive-grant |
-| [Grafana Tempo](../native/tempo.json) | 3.2.2 | Lab | Retest | identity, images |
+| [Grafana Tempo](../native/tempo.json) | 3.2.2 | Lab | Lab | identity, images |
 | [Graylog](../helm/graylog.json) | 2.1.1 | Screened | Conditional | identity, claims, secrets, namespace RBAC, init-review, read-review, release-secret, retained-secret, retained-template, sensitive-grant, write-review |
 | [Harbor](../helm/harbor.json) | 1.20.0 | Screened | Review | identity, claims, secrets, public access review, init-review, release-secret, retained-pvc, retained-template |
 | [HashiCorp Vault](../native/vault.json) | 0.35.0 | Lab | Retest | identity, claims, cluster RBAC, images, cluster-access, retained-template |
-| [Headlamp](../preview-receipt.json) | 0.46.0 | Preview | Retest | Separate profile |
+| [Headlamp](../preview-receipt.json) | 0.46.0 | Preview | Published | Separate profile |
 | [HiveMQ Edge](../helm/hivemq-edge.json) | 0.1.40 | Screened | Review | identity, secrets, release-secret |
 | [Homarr](../../applications/homarr/README.md) | 8.46.0 | Recipe | Review | Separate profile |
 | [Immich](../../review/immich.json) | 0.13.4 | Review | Held | Separate profile |
 | [InfluxDB 3 Core](../native/influxdb3-core.json) | 0.2.0 | Lab | Retest | identity, images |
 | [InvenTree](../helm/inventree.json) | 0.4.44 | Screened | Review | identity, claims, init-review, release-pvc |
-| [Jaeger](../native/jaeger.json) | 4.21.0 | Lab | Retest | identity, images |
+| [Jaeger](../native/jaeger.json) | 4.21.0 | Lab | Lab | identity, images |
 | [Jellyfin](../preview-receipt.json) | 3.7.0 | Preview | Published | Separate profile |
 | [Jenkins](../helm/jenkins.json) | 5.15.18 | Screened | Review | identity, claims, secrets, namespace RBAC, init-review, projected-inputs, read-review, release-pvc, release-secret, sensitive-grant, write-review |
 | [JupyterHub](../helm/jupyterhub.json) | 4.5.0 | Screened | Review | identity, claims, secrets, jobs, hooks, namespace RBAC, cluster RBAC, public access review, cluster-access, hook-review, init-review, job-cleanup, read-review, release-pvc, release-secret, sensitive-grant, unbounded-job, write-review |
@@ -72,22 +72,22 @@ Read and write flags describe role rules, not effective access. Review bindings,
 | [Langfuse](../helm/langfuse.json) | 2.4.1 | Screened | Review | identity, claims, secrets, jobs, hooks, cluster RBAC, bundled-db-option, cache-option, cluster-access, hook-review, init-review, job-cleanup, release-pvc, retained-secret, retained-template, unbounded-job, write-review |
 | [LibreDB Studio](../native/libredb-studio.json) | 0.1.133 | Lab | Retest | secrets, images, bundled-db-option, release-secret |
 | [Meilisearch](../next-ten/meilisearch.json) | 0.42.0 | Lab | Conditional | Separate profile |
-| [Memos](../next-ten/memos.json) | 1.0.0 | Lab | Retest | Separate profile |
+| [Memos](../next-ten/memos.json) | 1.0.0 | Lab | Conditional | Separate profile |
 | [Mercure](../native/mercure.json) | 1.1.9 | Lab | Lab | secrets, images, release-secret |
 | [Microcks](../helm/microcks.json) | 1.16.0 | Screened | Review | identity, claims, secrets, public access review, release-pvc, release-secret |
 | [Milvus](../helm/milvus.json) | 5.0.38 | Screened | Review | identity, claims, secrets, release-secret, retained-pvc, retained-template |
 | [MockServer](../native/mockserver.json) | 9.4.1 | Lab | Retest | identity, public access review, images |
-| [NATS](../helm/nats.json) | 2.15.3 | Screened | Retest | identity |
+| [NATS](../helm/nats.json) | 2.15.3 | Screened | Lab | identity |
 | [Neo4j](../helm/neo4j.json) | 2026.11.0 | Screened | Review | identity, claims, secrets, public access review, projected-inputs, release-secret, retained-template |
 | [NetBox](../helm/netbox.json) | 8.5.0 | Screened | Review | identity, claims, namespace RBAC, bundled-db-option, cache-option, external-db-option, init-review, projected-inputs, read-review, release-pvc |
 | [Netdata](../../review/netdata.json) | 3.7.185 | Review | Review | Separate profile |
 | [Nextcloud](../helm/nextcloud.json) | 9.4.6 | Screened | Review | identity, secrets, bundled-db-option, cache-option, external-db-option, release-secret |
-| [OliveTin](../native/olivetin.json) | 4.0.0 | Lab | Retest | identity, images |
+| [OliveTin](../native/olivetin.json) | 4.0.0 | Lab | Lab | identity, images |
 | [OneUptime](../helm/oneuptime.json) | 18.7.3 | Screened | Review | identity, claims, secrets, jobs, namespace RBAC, public access review, init-review, read-review, retained-secret, retained-template, unbounded-job |
 | [Open WebUI](../preview-receipt.json) | 19.0.0 | Preview | Retest | Separate profile |
 | [OpenBao](../native/openbao.json) | 0.30.9 | Lab | Retest | identity, claims, cluster RBAC, images, cluster-access, retained-template |
 | [OpenCost](../helm/opencost.json) | 2.5.36 | Screened | Review | identity, cluster RBAC, cluster-access, read-review |
-| [OpenFGA](../native/openfga.json) | 0.4.4 | Lab | Retest | identity, namespace RBAC, images, bundled-db-option, read-review |
+| [OpenFGA](../native/openfga.json) | 0.4.4 | Lab | Lab | identity, namespace RBAC, images, bundled-db-option, read-review |
 | [OpenProject](../helm/openproject.json) | 15.0.4 | Screened | Review | identity, claims, secrets, jobs, public access review, init-review, release-pvc, release-secret, retained-secret, retained-template, unbounded-job |
 | [OpenSearch](../helm/opensearch.json) | 3.11.0 | Screened | Review | identity, claims, images, init-review, retained-template |
 | [OpenSearch Dashboards](../helm/opensearch-dashboards.json) | 3.10.0 | Screened | Review | identity, namespace RBAC |
@@ -105,7 +105,7 @@ Read and write flags describe role rules, not effective access. Review bindings,
 | [SeaweedFS](../../review/seaweedfs.json) | 4.58.0 | Review | Review | Separate profile |
 | [Seerr](../preview-receipt.json) | 3.11.1 | Preview | Published | Separate profile |
 | [Semaphore UI](../helm/semaphore.json) | 17.0.0 | Screened | Review | identity, claims, secrets, bundled-db-option, release-pvc, release-secret, sqlite-option |
-| [SFTPGo](../native/sftpgo.json) | 0.49.0 | Lab | Retest | identity, images |
+| [SFTPGo](../native/sftpgo.json) | 0.49.0 | Lab | Lab | identity, images |
 | [SonarQube Community Build](../helm/sonarqube.json) | 2026.6.1000 | Screened | Review | identity, secrets, host, init-review, release-secret |
 | [Stirling PDF](../preview-receipt.json) | 4.1.0 | Preview | Retest | Separate profile |
 | [SurrealDB](../native/surrealdb.json) | 0.5.0 | Lab | Retest | identity, images |
@@ -113,10 +113,10 @@ Read and write flags describe role rules, not effective access. Review bindings,
 | [Trino](../helm/trino.json) | 1.45.0 | Screened | Review | identity |
 | [Trivy](../helm/trivy.json) | 0.29.0 | Screened | Review | claims, secrets, namespace RBAC, release-secret, retained-template |
 | [Unleash](../helm/unleash.json) | 5.6.9 | Screened | Review | identity, claims, secrets, bundled-db-option, release-secret, retained-template |
-| [Valkey](../preview-receipt.json) | 1.1.1 | Preview | Retest | Separate profile |
-| [VictoriaLogs](../preview-receipt.json) | 0.13.15 | Preview | Retest | Separate profile |
-| [VictoriaMetrics](../preview-receipt.json) | 0.53.0 | Preview | Retest | Separate profile |
-| [VictoriaTraces](../native/victoria-traces-single.json) | 0.1.13 | Lab | Retest | identity, claims, images, retained-template |
+| [Valkey](../preview-receipt.json) | 1.1.1 | Preview | Published | Separate profile |
+| [VictoriaLogs](../preview-receipt.json) | 0.13.15 | Preview | Published | Separate profile |
+| [VictoriaMetrics](../preview-receipt.json) | 0.53.0 | Preview | Published | Separate profile |
+| [VictoriaTraces](../native/victoria-traces-single.json) | 0.1.13 | Lab | Lab | identity, claims, images, retained-template |
 | [Vikunja](../next-ten/vikunja.json) | 2.6.0 | Lab | Retest | Separate profile |
 | [vLLM](../helm/vllm-stack.json) | 0.1.14 | Screened | Review | identity, claims, secrets, extensions, release-pvc, release-secret |
 | [Weblate](../helm/weblate.json) | 1.1.1 | Screened | Review | claims, secrets, bundled-db-option, cache-option, init-review, release-pvc, release-secret |
@@ -124,4 +124,4 @@ Read and write flags describe role rules, not effective access. Review bindings,
 | [Zammad](../helm/zammad.json) | 20.0.2 | Screened | Conditional | identity, claims, secrets, jobs, bundled-db-option, cache-option, init-review, release-secret, retained-template, unbounded-job |
 | [Zigbee2MQTT](../../review/zigbee2mqtt.json) | 2.14.4 | Review | Review | Separate profile |
 | [ZITADEL](../helm/zitadel.json) | 10.5.0 | Screened | Review | identity, secrets, jobs, hooks, namespace RBAC, bundled-db-option, hook-review, init-review, job-cleanup, read-review, release-secret, sensitive-grant, unbounded-job, unsupported-hook, write-review |
-| [zot](../next-ten/zot.json) | 0.2.2 | Lab | Retest | Separate profile |
+| [zot](../next-ten/zot.json) | 0.2.2 | Lab | Lab | Separate profile |

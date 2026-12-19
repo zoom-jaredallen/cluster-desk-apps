@@ -162,6 +162,9 @@ def markdown(data, rows, receipt):
     observed = sum(all(label in ("Helm", "Fixture") for label in labels) for labels in results.values())
     lines = [
         "# Marketplace lab results", "",
+        "**Chart compatibility only.** These trials use command-line automation. "
+        "They do not certify installation through Cluster Desk. "
+        "See [browser workflow evidence and missing checks](WORKFLOWS.md).", "",
         f"In this refresh of {len(rows)} projects, **{both} passed native K3s Helm on all three targets**. "
         f"Including isolated workload fixtures, {observed} passed live application checks on every target.",
         "",
@@ -204,8 +207,8 @@ def markdown(data, rows, receipt):
         "These results do not grant installation or automatic upgrades. See [qualification status](../STATUS.md) "
         "for signed Preview availability and the [review queue](../native/QUEUE.md) for individual prerequisites.",
         "", "## Application results", "",
-        "| Application | Chart | Pi5 ARM64 | Kubelab ARM64 | Kubelab AMD64 |",
-        "| --- | --- | --- | --- | --- |",
+        "| Application | Chart | Pi5 ARM64 | Kubelab ARM64 | Kubelab AMD64 | Deployed Marketplace UI |",
+        "| --- | --- | --- | --- | --- | --- |",
     ]
     for row in rows:
         title = f"[{row['title']}](../{row['source']})"
@@ -213,7 +216,9 @@ def markdown(data, rows, receipt):
         pi = data["apps"][row["id"]].get("runs", {}).get("pi5", {})
         if "nvme" in pi:
             cells[0] += " · SSD"
-        lines.append("| " + " | ".join([title, row["chart"], *cells]) + " |")
+        # CLI receipts can never grant a deployed browser pass.
+        workflow = "Pending" if row["id"] == "plex" else "Unverified"
+        lines.append("| " + " | ".join([title, row["chart"], *cells, workflow]) + " |")
     return "\n".join(lines) + "\n"
 
 

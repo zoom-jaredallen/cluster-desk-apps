@@ -860,28 +860,36 @@
         "pi5": {
           "app": "loki",
           "site": "pi5",
-          "started": "2026-12-18T21:14:44+00:00",
+          "started": "2026-12-19T01:35:24+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T21:16:18+00:00",
-              "pod": "sha256:fdf5cfb74df2230bc76ace671775a51884712dc5559082cc2af4e121564b66fa",
+              "at": "2026-12-19T01:37:02+00:00",
+              "pod": "sha256:ee2134dc8435f6cc5900e33f7eac80ee4fded516f600a0c377223d27cfd58032",
               "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T21:17:19+00:00",
-              "pod": "sha256:9d4c0d37bafa97d65cca2ad5925e38047ca4fc690a29344688f77f0f9a12f959",
+              "at": "2026-12-19T01:38:10+00:00",
+              "pod": "sha256:da950706f525ee84c258dc0da5b177ca3dcd6a49f027a359070b833c427cefa6",
               "image": "sha256:4c86f2ad5003304c8da84d29da2279b04eb999d716f8089c88e4fa4a44b0781e"
             }
           ],
           "cleanup": true,
           "stage": "native",
           "archive": "sha256:f01e73e3514e2cd2cb67da5228d7d78d1e8dfa0bb1cfe283e6afbc5fad13860d",
-          "values": "sha256:1760a5ecc112f916337c545c05f87619911e75cdffd4081b15aa60255908b7aa",
+          "values": "sha256:e86289380582779b2fc92e1ccbb883bcec6fe4edc972b68838349498eee6ebc6",
+          "nvme": {
+            "install": [
+              "sha256:83e151e1ebf181665c7628394ab976f3c5c0230acccac767d56b8612832b5d7b"
+            ],
+            "restart": [
+              "sha256:83e151e1ebf181665c7628394ab976f3c5c0230acccac767d56b8612832b5d7b"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T21:18:02+00:00"
+          "ended": "2026-12-19T01:38:40+00:00"
         },
         "arm": {
           "app": "loki",
@@ -973,28 +981,36 @@
         "pi5": {
           "app": "tempo",
           "site": "pi5",
-          "started": "2026-12-18T20:26:04+00:00",
+          "started": "2026-12-19T01:31:11+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T20:27:03+00:00",
-              "pod": "sha256:01f326926056f7f443ed9ee657cad161c03c11f4bb826a627c8359df575a06ff",
+              "at": "2026-12-19T01:32:40+00:00",
+              "pod": "sha256:59978f9e59d97982cff00dc12e9b5dc622514990fba5ca394217304c457c8f5f",
               "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T20:28:08+00:00",
-              "pod": "sha256:e4ec311404f9c6ad229aeb6a71a5c4f51713cfc3f85fb21e0d32054fa7800e0c",
+              "at": "2026-12-19T01:33:55+00:00",
+              "pod": "sha256:fdc30a67b0b93e845c393850fb5c324940ec5191dc62fda16702e85a9079530e",
               "image": "sha256:9864b014568ad47fb5e8aab0a7b177c93fd4c0de73d80b2d7375a17cf0b0a731"
             }
           ],
           "cleanup": true,
           "stage": "native",
           "archive": "sha256:88ee1ed73b6b660b65ea22ad30085b139988ae96c75d03892d053b8c9dc6c0e7",
-          "values": "sha256:22f71383c533c5fe1c4e68cdfde15f5fd75fb4bd199b4b7e3ca7477cea44cc1d",
+          "values": "sha256:d08db6803edc3996d3d5f48a89340d879f95fe7729b5341047de7430bc1ba36c",
+          "nvme": {
+            "install": [
+              "sha256:ef7f8bb7a0e3ebe54ddf592136e451b508fe44c6c5f95322d350907c0d8f06d1"
+            ],
+            "restart": [
+              "sha256:ef7f8bb7a0e3ebe54ddf592136e451b508fe44c6c5f95322d350907c0d8f06d1"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T20:29:08+00:00"
+          "ended": "2026-12-19T01:34:53+00:00"
         },
         "arm": {
           "app": "tempo",
@@ -1169,19 +1185,19 @@
         "pi5": {
           "app": "headlamp",
           "site": "pi5",
-          "started": "2026-12-18T19:44:47+00:00",
+          "started": "2026-12-19T01:46:53+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T19:45:18+00:00",
-              "pod": "sha256:ff44813743635af886c2db73182cc1154c4f20cc24fa9e46e3b136e1077cdba9",
+              "at": "2026-12-19T01:47:29+00:00",
+              "pod": "sha256:7f742216ebe6c0d2a648053c69da073fcb1cf8fc8678a787f858f096e52e80b4",
               "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T19:45:45+00:00",
-              "pod": "sha256:8afca0d6a3424b98483e7b2c08586d36104208f7928e680cea38b48ccdb2a540",
+              "at": "2026-12-19T01:48:31+00:00",
+              "pod": "sha256:d9658354510adef9a364958b328e9da27a14257758637d677480880291873132",
               "image": "sha256:8a0ef97527544baa2b35825940ddf4db6e2d09c30cd5aa31fd269ff604cc8b75"
             }
           ],
@@ -1190,7 +1206,7 @@
           "archive": "sha256:faa471a8c5c55125b3dceed1cf73000e1ced18f07e2088e5e12e75292fb9ae62",
           "values": "sha256:8603800a47421a46b422bad9c17d063b05894ae227ab12afbb611961105c7bd7",
           "state": "pass",
-          "ended": "2026-12-18T19:46:02+00:00"
+          "ended": "2026-12-19T01:48:55+00:00"
         },
         "arm": {
           "app": "headlamp",
@@ -1395,19 +1411,19 @@
         "pi5": {
           "app": "jaeger",
           "site": "pi5",
-          "started": "2026-12-18T20:12:41+00:00",
+          "started": "2026-12-19T01:44:44+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T20:13:30+00:00",
-              "pod": "sha256:15325c8be00bb51d200a72f08b7c4694c2dc35b2fb02448526a43a37c809bdaa",
+              "at": "2026-12-19T01:45:25+00:00",
+              "pod": "sha256:a85376fedb45a9ca21bcd615c814d8e41441b22fb18ab8a265a2e6ba6873166a",
               "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T20:14:07+00:00",
-              "pod": "sha256:9766c897ef0268ad4d34e4526961613cc3002efa4c0055a9d3d424777dbd42b5",
+              "at": "2026-12-19T01:45:41+00:00",
+              "pod": "sha256:49ceb7a7befaacadee6df2470167fcd06c4f00e315b2cec3248c533ae4617402",
               "image": "sha256:3823829974ccfc2485d2e48b165579091f32295022ae80ca49704e2f4834116e"
             }
           ],
@@ -1416,7 +1432,7 @@
           "archive": "sha256:ac25937728770a86311ad6a5b1a95f008dd8f3cc1ae80d32cb49c0f880f5e81f",
           "values": "sha256:d4aa9f59a09565c5fa9d2e2fe275f5ade44d26fe43e7ca59df7fa25fa7641437",
           "state": "pass",
-          "ended": "2026-12-18T20:14:23+00:00"
+          "ended": "2026-12-19T01:46:01+00:00"
         },
         "arm": {
           "app": "jaeger",
@@ -1817,19 +1833,19 @@
         "pi5": {
           "app": "memos",
           "site": "pi5",
-          "started": "2026-12-18T19:58:38+00:00",
+          "started": "2026-12-19T01:07:46+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T19:59:29+00:00",
-              "pod": "sha256:2c3d91fb04805f6ee38ea0438afd64ee0a4eadea818a6107a23fe6dc821e8cf3",
+              "at": "2026-12-19T01:08:23+00:00",
+              "pod": "sha256:054f8d41350448ea082bfdbefb79e3631b1ec6a1e93d8ce060d13f718722959b",
               "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T19:59:47+00:00",
-              "pod": "sha256:2407e8625cff538229773f3c7a0a3c2e09698e82f8afd551eeccac31545ac0ef",
+              "at": "2026-12-19T01:08:49+00:00",
+              "pod": "sha256:fb552ef52b9a627949bccb195eb3c853e434de21dd0815f349af947300912fcc",
               "image": "sha256:3c7bd779510403350465ecabb7e6fbc0887206f9d55b8decf51a205613fa5616"
             }
           ],
@@ -1837,8 +1853,16 @@
           "stage": "overlay",
           "archive": "sha256:6f8d7684625b8635869ec8eaf3c3d45f6db136a64c4e4bd393b17668b8f25c02",
           "values": "sha256:93d625ea41d94e1e442e39caaa6c7815883fa677da341ba6c42b96ccb64bcad1",
+          "nvme": {
+            "install": [
+              "sha256:bf191f2240cf1f3409fc42b0494c9dc3794c54c5377c73ad340ed8658cf4a95b"
+            ],
+            "restart": [
+              "sha256:bf191f2240cf1f3409fc42b0494c9dc3794c54c5377c73ad340ed8658cf4a95b"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T20:00:19+00:00"
+          "ended": "2026-12-19T01:09:19+00:00"
         },
         "arm": {
           "app": "memos",
@@ -2096,19 +2120,19 @@
         "pi5": {
           "app": "nats",
           "site": "pi5",
-          "started": "2026-12-18T20:14:23+00:00",
+          "started": "2026-12-19T01:25:36+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T20:15:10+00:00",
-              "pod": "sha256:d4ce6d3edccd246ac576d13bc173af0894b9980011970892022f0a8020c6e92d",
+              "at": "2026-12-19T01:26:22+00:00",
+              "pod": "sha256:3a81a86e5ca731f7088b993665efcc3a0c689e12b4079529eb7880e43719b0c0",
               "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T20:15:44+00:00",
-              "pod": "sha256:55602953282585f1b2c961d8f9ca5a1b0023407f0049bb576dcff6d66e1542b3",
+              "at": "2026-12-19T01:26:54+00:00",
+              "pod": "sha256:b130dd9570b8bd6841d3a26e89e51556dde8379ac71c49b670667768eec7718f",
               "image": "sha256:558394a23dd3c36f2d3a64b51865fd09908010e80a542cea5e75c2af543ed62a"
             }
           ],
@@ -2117,7 +2141,7 @@
           "archive": "sha256:3dc7d544cac9b7ce351cc33529fcae33c16f59a95647012efd3eaec3f92c14f8",
           "values": "sha256:94db2921a265bcdbdfd1483431ec36f074fb0d071a59623af182ed20b566d2bb",
           "state": "pass",
-          "ended": "2026-12-18T20:16:06+00:00"
+          "ended": "2026-12-19T01:27:08+00:00"
         },
         "arm": {
           "app": "nats",
@@ -2239,19 +2263,19 @@
         "pi5": {
           "app": "olivetin",
           "site": "pi5",
-          "started": "2026-12-18T19:47:06+00:00",
+          "started": "2026-12-19T01:09:50+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T19:48:22+00:00",
-              "pod": "sha256:2a4a92756a823c0cf6b29cb70a948fe47654197df12879abc3b59e38b916c598",
+              "at": "2026-12-19T01:11:02+00:00",
+              "pod": "sha256:8a77aeb366baae0015372cf7719b161b8abdefb754daef2dce7f9faebd313ae4",
               "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T19:48:40+00:00",
-              "pod": "sha256:2cb84e11d73988fb84b9cace41dcb550d3526f1532f92fbb27c0a35aefe11847",
+              "at": "2026-12-19T01:12:14+00:00",
+              "pod": "sha256:d60c1cb922a1fb655a614bb07c41080c4814dc92daffef0743dfe01c1fd7530b",
               "image": "sha256:af9d7c4db6dc37d488f058f92c698b860f1bcc22de6aa4aee184a2f1c6d1931e"
             }
           ],
@@ -2260,7 +2284,7 @@
           "archive": "sha256:28347257abbdf27772fa7f756fdd9a195aa9eff11d833ac452245a0c42ca16dc",
           "values": "sha256:60019c407363f8b5e5d4df621e21754fa5f969cef772d748367c2ef0b84ea03c",
           "state": "pass",
-          "ended": "2026-12-18T19:48:59+00:00"
+          "ended": "2026-12-19T01:12:49+00:00"
         },
         "arm": {
           "app": "olivetin",
@@ -2518,19 +2542,19 @@
         "pi5": {
           "app": "openfga",
           "site": "pi5",
-          "started": "2026-12-18T19:49:20+00:00",
+          "started": "2026-12-19T01:39:10+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T19:50:15+00:00",
-              "pod": "sha256:d2affec5b1fd825274115c1fd5ce65744f043be3a57d1bd3953ad680e12923c2",
+              "at": "2026-12-19T01:39:57+00:00",
+              "pod": "sha256:777bb18892af0a111789b4d508bd7f3d87ef442f36e06f349abb7e6665e03416",
               "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T19:50:41+00:00",
-              "pod": "sha256:2b90c574dc20e4dbd0e927cd3997ddfe662e823848f283b13f90854582c38805",
+              "at": "2026-12-19T01:40:43+00:00",
+              "pod": "sha256:c32830eceb574233eb06db18457ef2bd1ede86dfb8ddb8fcd1eea3d113ccffbf",
               "image": "sha256:f13741663ffebe9ad606fe9f6ed8b38120f55555cf91cdc6e7f322f642517f54"
             }
           ],
@@ -2539,7 +2563,7 @@
           "archive": "sha256:3b8271d74a5ef8665df48dbba16dd5a6d939e8aa8d0b912fc1475be7d17d43a9",
           "values": "sha256:e9e5037640dc8620bc6d90dc08a62ddbd03acbf6d3f18c333e4842ef61fa8e5f",
           "state": "pass",
-          "ended": "2026-12-18T19:51:08+00:00"
+          "ended": "2026-12-19T01:40:56+00:00"
         },
         "arm": {
           "app": "openfga",
@@ -3184,19 +3208,19 @@
         "pi5": {
           "app": "sftpgo",
           "site": "pi5",
-          "started": "2026-12-18T19:51:07+00:00",
+          "started": "2026-12-19T01:41:26+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T19:52:24+00:00",
-              "pod": "sha256:e7c478d5ef25751fe17173a65700d6d94e1b5471b2823175fcbe01590c142931",
+              "at": "2026-12-19T01:42:24+00:00",
+              "pod": "sha256:fe8b0f97e86f4236700b035eef6179fe0884186c142a8dd3c0d3395bd76824e8",
               "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T19:52:46+00:00",
-              "pod": "sha256:945a242a254e2e7bcfb7929ef2cdbe6c3a2ad0e0d32dddd70854fcfbb5a4848d",
+              "at": "2026-12-19T01:43:23+00:00",
+              "pod": "sha256:eb67f8a67b34f356e83b72ee997ed7e80743a32f6ac4b3800de796f4bd28fc4a",
               "image": "sha256:0696fa76dce518256ab2defbe64be3a2cc8ec3c64e419069ba35a877cc3f236a"
             }
           ],
@@ -3204,8 +3228,16 @@
           "stage": "native",
           "archive": "sha256:24903e545bce88fdb272c714fe182e704e660a6a25cff6f64568e86cfa83d8d6",
           "values": "sha256:6acd69819dd64b81f39a15f82fdc842c2452996ddfed4ccaad004387becd337b",
+          "nvme": {
+            "install": [
+              "sha256:a7839d2b152f72f078a4677882ce400b2bf418a1b525647987589aeae5fb9e6e"
+            ],
+            "restart": [
+              "sha256:a7839d2b152f72f078a4677882ce400b2bf418a1b525647987589aeae5fb9e6e"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T19:53:17+00:00"
+          "ended": "2026-12-19T01:43:56+00:00"
         },
         "arm": {
           "app": "sftpgo",
@@ -3508,19 +3540,19 @@
         "pi5": {
           "app": "valkey",
           "site": "pi5",
-          "started": "2026-12-18T19:46:03+00:00",
+          "started": "2026-12-19T01:13:31+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T19:47:00+00:00",
-              "pod": "sha256:c221ff0d629670c8fb1a811ad5e89bafdf88f10501261ef6d856b218c3a4eb11",
+              "at": "2026-12-19T01:14:54+00:00",
+              "pod": "sha256:3085748b28c0695b04d93e2506672b711317efd0715cf31c03b7185b65d7649e",
               "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T19:47:21+00:00",
-              "pod": "sha256:e806a4c8ad159beffb8b44546302f5c55e25471ded4353a188f76cac38a7cb2c",
+              "at": "2026-12-19T01:15:27+00:00",
+              "pod": "sha256:d66d4e8305b892de1bb4b42e9a825459142813700636387ea6896b206efeab1c",
               "image": "sha256:1789cb9924bde095461d6d1f4543deefa5929aaff7808a86f4b8f0f275a60b91"
             }
           ],
@@ -3528,8 +3560,16 @@
           "stage": "preview",
           "archive": "sha256:89b798eca9e9aac3a7cd5e168bd4c79131210fbcffb10a8548f8ac46665bf106",
           "values": "sha256:b52bee19ad5bed06f06fe44cb35634556549b4aca93ffbcfd2840057c606ca14",
+          "nvme": {
+            "install": [
+              "sha256:ac7342eccc2cc442c7d7071c6f4e5eaaedea0b65e60aba121d84ecebd9384b86"
+            ],
+            "restart": [
+              "sha256:ac7342eccc2cc442c7d7071c6f4e5eaaedea0b65e60aba121d84ecebd9384b86"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T19:48:51+00:00"
+          "ended": "2026-12-19T01:15:49+00:00"
         },
         "arm": {
           "app": "valkey",
@@ -3591,19 +3631,19 @@
         "pi5": {
           "app": "victoria-logs-single",
           "site": "pi5",
-          "started": "2026-12-18T20:17:21+00:00",
+          "started": "2026-12-19T01:19:17+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T20:17:57+00:00",
-              "pod": "sha256:cdf186cd39a781ba71c6d284fbf48b014984613d2b13df44c175122d8fd4c96f",
+              "at": "2026-12-19T01:20:08+00:00",
+              "pod": "sha256:2ba044458df62f0e6a4b2e492c4224081d3912207d1de724e8018afb259c3191",
               "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T20:18:28+00:00",
-              "pod": "sha256:6104c6b6df3e78fb72e710b7e9c6e60f2b61691bde936fa1adb2ed6fc21a1d36",
+              "at": "2026-12-19T01:20:48+00:00",
+              "pod": "sha256:31071da7c2ced33affbd25e403228a882417a2aaf77f3389443846c82376d13e",
               "image": "sha256:66f069eca6c23ac2480e4344df62e70875834d90659d54897ab8ab46380ab673"
             }
           ],
@@ -3611,8 +3651,16 @@
           "stage": "preview",
           "archive": "sha256:34e7f0a2ea03bc5c7669d2ea53707050f83ae9192619b744431dd255e431d4d3",
           "values": "sha256:bc25109024dbebde2d29ff1d82f041ea865701574d34ddcf945b16fc562c57ff",
+          "nvme": {
+            "install": [
+              "sha256:1b171a8d6ddf85c01e407124b481ad13ce0096ba489e3e9ea87b2d3e7ec5c79d"
+            ],
+            "restart": [
+              "sha256:1b171a8d6ddf85c01e407124b481ad13ce0096ba489e3e9ea87b2d3e7ec5c79d"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T20:19:00+00:00"
+          "ended": "2026-12-19T01:21:44+00:00"
         },
         "arm": {
           "app": "victoria-logs-single",
@@ -3674,19 +3722,19 @@
         "pi5": {
           "app": "victoria-metrics-single",
           "site": "pi5",
-          "started": "2026-12-18T19:48:52+00:00",
+          "started": "2026-12-19T01:16:19+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T19:50:00+00:00",
-              "pod": "sha256:b9ba416fb8a9d1fe8f52dfc4817575185d59aad449a7e46199c38b7ebf7d3148",
+              "at": "2026-12-19T01:17:40+00:00",
+              "pod": "sha256:cc4aa5429a606e11740456339a0ba96b51b3ea7ce11e3c67b67d2127b4b84f38",
               "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T19:50:39+00:00",
-              "pod": "sha256:a1e042ded30b6d6a66d933191144b140c2bf32c9c92452b5994754fe438640d7",
+              "at": "2026-12-19T01:18:16+00:00",
+              "pod": "sha256:77d9b80765ebf0681611609a8c3f646ec3f2797144f1bff230508720e5cf58b5",
               "image": "sha256:ba4d76cc1259e3cd11333778b303a9ba3e0929c7d6331888596abb056b31e4af"
             }
           ],
@@ -3694,8 +3742,16 @@
           "stage": "preview",
           "archive": "sha256:c45a0756bf0e263e72f1f8edb8bc07792ae7c1d68ffbe862443c96e00c4b494c",
           "values": "sha256:20c9d502485e9f1947a0c422919404c8bc9805091b34bbf10b6c8c806a72cc4e",
+          "nvme": {
+            "install": [
+              "sha256:6141e362c728d706cc3dc8cc8f22c85df8f38e5a2b5fd114f1b51b26baf4f5ae"
+            ],
+            "restart": [
+              "sha256:6141e362c728d706cc3dc8cc8f22c85df8f38e5a2b5fd114f1b51b26baf4f5ae"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T19:51:11+00:00"
+          "ended": "2026-12-19T01:18:47+00:00"
         },
         "arm": {
           "app": "victoria-metrics-single",
@@ -3757,19 +3813,19 @@
         "pi5": {
           "app": "victoria-traces-single",
           "site": "pi5",
-          "started": "2026-12-18T19:58:45+00:00",
+          "started": "2026-12-19T01:22:15+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T20:00:03+00:00",
-              "pod": "sha256:02fc306212d8e4c6ffc0e673d4f4215c18a579114f9fb0aae6527e9192bdce1d",
+              "at": "2026-12-19T01:23:26+00:00",
+              "pod": "sha256:dc61775bcc9d52a57f26b11d44b5b07abbed42243a384b9ea22d65ec63cc27f5",
               "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T20:00:44+00:00",
-              "pod": "sha256:c25064ecd006baad6b60dadc792b9ee84f42074a8cd30ad83a007218e38563bc",
+              "at": "2026-12-19T01:24:10+00:00",
+              "pod": "sha256:0ead716ba5e539042ce6f7d3625ab7815c2099f760f126ddd16c4b21418b3ea3",
               "image": "sha256:3018df8f99429d7d3029167ab9f70848bf0a778c31c49dff16c86c7e34759fbd"
             }
           ],
@@ -3777,8 +3833,16 @@
           "stage": "native",
           "archive": "sha256:8259cbc1e2f106d309f848d65384860a8798fa22a2c26f48b44095a28aa0f3a5",
           "values": "sha256:95a2a9a1d8f6bc8ed2b6309175e173cb723b7757fda43dd7443c9cb93d6b4679",
+          "nvme": {
+            "install": [
+              "sha256:e4dde39341f1c8dd839c95742330b5a25b1909fd55fbc63d0b99a3516df916b3"
+            ],
+            "restart": [
+              "sha256:e4dde39341f1c8dd839c95742330b5a25b1909fd55fbc63d0b99a3516df916b3"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T20:03:16+00:00"
+          "ended": "2026-12-19T01:25:07+00:00"
         },
         "arm": {
           "app": "victoria-traces-single",
@@ -4013,19 +4077,19 @@
         "pi5": {
           "app": "zot",
           "site": "pi5",
-          "started": "2026-12-18T20:40:12+00:00",
+          "started": "2026-12-19T01:27:59+00:00",
           "arch": "arm64",
           "steps": [
             {
               "phase": "install",
-              "at": "2026-12-18T20:41:02+00:00",
-              "pod": "sha256:ac3fe64be7987809941d3f1ef5a7ca5334239597c9e6f3907ac24ae45e847cd9",
+              "at": "2026-12-19T01:28:56+00:00",
+              "pod": "sha256:30726cb21a9b0de2f878d45eb4f4cc4855c4905e0806d723dfb5f86aa76c2355",
               "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
             },
             {
               "phase": "restart",
-              "at": "2026-12-18T20:41:49+00:00",
-              "pod": "sha256:02df0bedaa5d114b65b33ed4bd0ee1a8b9b88aa500334017b49ce275a00c4d8d",
+              "at": "2026-12-19T01:29:55+00:00",
+              "pod": "sha256:ba0f8bf77883f26188d6be6e25c13eabdf1f28ed25def494052174516d1df69c",
               "image": "sha256:d8e106547699efc16c0267d7ff29efd7b17d93ecfc8c3b4d76437c2a690d9030"
             }
           ],
@@ -4033,8 +4097,16 @@
           "stage": "initial",
           "archive": "sha256:6a2dd8789e8e46e2775ecc6718e464abfc9b06a8c8142bb37bbc3536924292df",
           "values": "sha256:50e9eb7a1f138ec05b02e20f77da0bacbcd3788fbedac9fec3934007c4215f56",
+          "nvme": {
+            "install": [
+              "sha256:ad803590d17a79a8c58a9369ec4f01e1825f395596bdf49e8f81615257ca41f7"
+            ],
+            "restart": [
+              "sha256:ad803590d17a79a8c58a9369ec4f01e1825f395596bdf49e8f81615257ca41f7"
+            ]
+          },
           "state": "pass",
-          "ended": "2026-12-18T20:42:11+00:00"
+          "ended": "2026-12-19T01:30:15+00:00"
         },
         "arm": {
           "app": "zot",

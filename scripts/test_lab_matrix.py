@@ -29,6 +29,15 @@ class MatrixTests(unittest.TestCase):
         self.assertEqual(results["memos"][1:], ["Fixture", "Fixture"])
         self.assertEqual(results["headlamp"][1:], ["Helm"] * 2)
 
+    def test_cli_never_certifies_a_browser_installation(self):
+        report = markdown(self.data, self.rows, self.receipt)
+        rows = report.split("## Application results")[1].splitlines()
+        entries = [r for r in rows if r.startswith("| [")]
+        self.assertEqual(len(entries), len(self.rows))
+        for entry in entries:
+            expected = "Pending" if entry.startswith("| [Plex Media Server]") else "Unverified"
+            self.assertTrue(entry.endswith(f"| {expected} |"), entry)
+
     def test_earlier_results_do_not_count_as_new(self):
         self.data["clusters"]["pi5"]["at"] = "2099-01-01T00:00:00+00:00"
         self.assertEqual(validate(self.data, self.rows, self.receipt)["headlamp"][0], "Earlier Helm")

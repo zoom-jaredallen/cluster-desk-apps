@@ -59,11 +59,13 @@ Use [the Pi5 storage checks](../../scripts/lab_storage.py) for new trials. Verif
 
 During the code-server and Forgejo runs we observed slow API calls, controller lease renewal timeouts and restarts. Heavy microSD I/O coincided with these events. The Pi5 firmware reported no throttling or undervoltage. The tests were paused for recovery. Moving only application volumes does not remove image unpacking or K3s database writes from the system disk.
 
+At 01:48:08 UTC on 19 December, one KubeVirt controller and the CDI operator both reported lease renewal timeouts and restarted during the Headlamp trial. Headlamp passed the app checks and cleanup. The post-run health check stopped the queue. Eleven Pi5 profiles still have earlier results only. Both labs had no leftover test namespaces or volumes. The restart is a host stability issue and the observations do not establish its cause.
+
 Forgejo 17.3.4 passed its Pi5 install on microSD but failed replacement readiness. The fresh SSD trial passed installation and restart with the same claim, PV and Longhorn volume. We also scaled the application to zero and waited for the old pod to terminate before starting its replacement. The storage change alone cannot explain the improvement. The cached image avoided a new pull.
 
 ## Additional compatibility checks
 
-The isolated signed Seerr setup used native K3s Helm with a pending local-path claim. Guided review, duplicate confirmation with a single operation owner, fresh update observation, application API access via port forwarding and cleanup passed on all three targets. A Pi5 operation read had timed out on an earlier attempt. The revised test limits retries to the same read. Session, appearance and storage responses were fixtures. Existing ingress paths and authenticated browser Open require independent verification.
+The isolated signed Seerr setup used native K3s Helm with a pending local-path claim. Guided review, duplicate confirmation with a single operation owner, fresh update observation, application API access via port forwarding and cleanup passed on all three targets. A Pi5 operation read had timed out on an earlier attempt. The revised test limits retries to the same read. The local session and appearance were isolated. The initial browser claim list was simulated. A separate [Kubelab ARM64 browser test](WORKFLOWS.md) exercised the real scoped claims endpoint and changed the mounted claim in YAML. Existing ingress paths and authenticated browser Open require independent verification.
 
 On all three targets a separate tokenless StatefulSet fixture preserved its generated claim through pod replacement and workload removal. A bounded Job backed up a synthetic marker. Two restores verified it against the original credential. Kubernetes denied the fixture identity access to Secrets in another namespace and pod creation in its own namespace. This does not qualify application-specific backup or rollback.
 
