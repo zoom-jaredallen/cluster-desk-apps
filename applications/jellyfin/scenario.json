@@ -14,7 +14,7 @@
   },
   "policy": {
     "revision": "fixture",
-    "packageDigest": "sha256:d19f75446ad3f5b508970e254c6e59403eea8208e67e30a0cfb829d299501e6f",
+    "packageDigest": "sha256:5546111cef235b9dd4af55e7574ee509d727d534edd89f1afc18964d4ad723a5",
     "namespace": "media",
     "allow": true,
     "requiredImages": [
@@ -86,7 +86,8 @@
           "input": "config",
           "purpose": "settings",
           "mount": "/config",
-          "readOnly": false
+          "readOnly": false,
+          "minimumCapacity": "4Gi"
         },
         {
           "input": "media",

@@ -48,6 +48,32 @@ class PreviewTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             build(ROOT, [], None, True)
 
+    def test_jellyfin_transition_is_limited_to_the_reviewed_profile(self):
+        from copy import deepcopy
+        from preview import ROOT, read, verify_transition
+
+        package = read(ROOT / "preview/packages/jellyfin.json")
+        original = deepcopy(package)
+        original["template"]["metadata"]["version"] = "1.0.1"
+        profile = original["template"]["spec"]["deployment"]["profiles"][0]
+        del profile["storage"][0]["minimumCapacity"]
+        config = profile["configuration"]
+        config["inputs"][0]["help"] = "Choose a dedicated writable volume."
+        del config["fixedValues"]["podSecurityContext"]
+        del config["fixedValues"]["securityContext"]
+        verify_transition(original, package)
+        for key, value in (("runAsUser", 0), ("allowPrivilegeEscalation", True)):
+            changed = deepcopy(package)
+            config = changed["template"]["spec"]["deployment"]["profiles"][0]["configuration"]
+            config["fixedValues"]["securityContext"][key] = value
+            with self.assertRaises(ValueError):
+                verify_transition(original, changed)
+        for index, field, value in [(0, "minimumCapacity", "2Gi"), (1, "readOnly", False)]:
+            changed = deepcopy(package)
+            changed["template"]["spec"]["deployment"]["profiles"][0]["storage"][index][field] = value
+            with self.assertRaises(ValueError):
+                verify_transition(original, changed)
+
     def test_controller_transition_cannot_substitute_a_chart(self):
         from copy import deepcopy
 

@@ -71,12 +71,14 @@ case "$APP" in
   stirling-pdf) port=8080; path=/api/v1/info/status; pattern='UP'; claims=(settings); dir=/configs;;
 esac
 for claim in "${claims[@]}"; do
+  size=2Gi
+  if [[ "$APP/$claim" == jellyfin/settings ]]; then size=4Gi; fi
   echo "apiVersion: v1
 kind: PersistentVolumeClaim
 metadata: {name: $claim}
 spec:
   accessModes: [ReadWriteOnce]
-  resources: {requests: {storage: 2Gi}}" | k create -f -
+  resources: {requests: {storage: $size}}" | k create -f -
 done
 installer=docker.io/rancher/klipper-helm@sha256:e2289066485f0bd74730401d3fbd91f6918c5e5bd100943aa743b6f39dfc3019
 deploy(){
@@ -109,6 +111,14 @@ probe(){
     [$lock[0].images[].ref] as $pins |
     [.items[]|select(.metadata.deletionTimestamp==null and .status.containerStatuses[0].ready and
      (([.spec.containers[].image,.spec.initContainers[]?.image]|unique)==($pins|unique)))]|select(length==1)|.[0].metadata.name')
+  if [[ "$APP" == jellyfin ]]; then
+    k get pod "$pod" -o json | jq -e '
+      .spec.securityContext.fsGroup == 16542 and
+      (.spec.containers[0].securityContext | .runAsNonRoot and .runAsUser == 16542 and
+        .runAsGroup == 16542 and .allowPrivilegeEscalation == false and .capabilities.drop == ["ALL"]) and
+      any(.spec.containers[0].volumeMounts[]; .mountPath == "/media" and .readOnly == true)
+    ' >/dev/null
+  fi
   case "$APP" in
     emqx|valkey|rustfs|victoria-metrics-single|victoria-logs-single|grafana)
       python3 scripts/tasks.py "$work" "$1" "$pod"
