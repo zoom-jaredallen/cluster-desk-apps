@@ -20,8 +20,8 @@
     },
     "jellyfin": {
       "chart": "3.7.0",
-      "package": "sha256:98636bc8c23440983685f523918b8e13160d4e8c08c3470cf2980cca99ca4c73",
-      "proof": "sha256:6a1f2b44de9f32d9ee01f17ebbbcd3c957c966c67ddc6a51e3b0d25910d6059b",
+      "package": "sha256:9f068a55658724eab8726cd3ad428395cdfcae86072133c5c05f63728920c718",
+      "proof": "sha256:46619a7b5bf71759e74e33112b0dcac50e6ea2dc2ea429b825f65a86c2a0f658",
       "title": "Jellyfin"
     },
     "open-webui": {
@@ -79,6 +79,6 @@
       "title": "VictoriaMetrics"
     }
   },
-  "revision": 4,
-  "snapshot": "sha256:4daf5ea3b6729f0990dcaa75a3ace88886395f71971dee3941dc6bd8c7d558e5"
+  "revision": 5,
+  "snapshot": "sha256:af9066878626772cb2fce9053cda6dc9ac03df6d9ad19071c31d4f11dde673a6"
 }

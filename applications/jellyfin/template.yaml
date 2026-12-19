@@ -3,7 +3,7 @@
   "kind": "ApplicationTemplate",
   "metadata": {
     "id": "jellyfin",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "title": "Jellyfin",
     "description": "Stream an existing media library to home devices.",
     "categories": [
@@ -52,7 +52,8 @@
               "input": "config",
               "purpose": "settings",
               "mount": "/config",
-              "readOnly": false
+              "readOnly": false,
+              "minimumCapacity": "4Gi"
             },
             {
               "input": "media",
@@ -66,7 +67,7 @@
               {
                 "id": "config",
                 "label": "Jellyfin settings",
-                "help": "Choose a dedicated writable volume.",
+                "help": "Choose a dedicated writable volume of at least 4 GiB with 2 GiB free.",
                 "type": "existingFilesystemClaim",
                 "required": true,
                 "valuesPath": [
@@ -114,6 +115,20 @@
               },
               "service": {
                 "type": "ClusterIP"
+              },
+              "podSecurityContext": {
+                "fsGroup": 16542
+              },
+              "securityContext": {
+                "runAsNonRoot": true,
+                "runAsUser": 16542,
+                "runAsGroup": 16542,
+                "allowPrivilegeEscalation": false,
+                "capabilities": {
+                  "drop": [
+                    "ALL"
+                  ]
+                }
               }
             }
           },

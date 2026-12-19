@@ -2,5 +2,9 @@
   "seerr": {
     "from": "sha256:d45bee10afe524bfc672dbd3c697a75bb6da8ba9f2574dbb90cba54a236faa28",
     "to": "sha256:70ed2d51d48124d73ae09dd9f50699f4e7a2e63eefaa12907921c2f9c2abf79d"
+  },
+  "jellyfin": {
+    "from": "sha256:98636bc8c23440983685f523918b8e13160d4e8c08c3470cf2980cca99ca4c73",
+    "to": "sha256:9f068a55658724eab8726cd3ad428395cdfcae86072133c5c05f63728920c718"
   }
 }

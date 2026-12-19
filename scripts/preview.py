@@ -109,18 +109,37 @@ def package(app, work, report, version):
 
 
 def verify_transition(current, candidate):
-    # A change of controller needs its own package version and its own pair of
+    # A reviewed recipe change needs its own package version and pair of
     # native jobs. It must never count as a compatible automatic chart update.
     before = copy.deepcopy(current["template"])
     after = candidate["template"]
     major, minor, patch = number(before["metadata"]["version"])
-    require(
-        number(after["metadata"]["version"]) == (major, minor, patch + 1)
-        and before["spec"]["compatibility"]["reconcilers"] == ["flux"],
-        "unexpected controller transition",
-    )
+    require(number(after["metadata"]["version"]) == (major, minor, patch + 1),
+            "expected a new patch package")
     before["metadata"]["version"] = after["metadata"]["version"]
-    before["spec"]["compatibility"]["reconcilers"] = ["k3s"]
+    if before["metadata"].get("id") == "jellyfin":
+        # Only the reviewed non-root profile may replace this baseline.
+        require((major, minor, patch) == (1, 0, 1)
+                and before["spec"]["compatibility"]["reconcilers"] == ["k3s", "flux"],
+                "unexpected Jellyfin baseline")
+        profile, = before["spec"]["deployment"]["profiles"]
+        mount = profile["storage"][0]
+        config = profile["configuration"]
+        field = config["inputs"][0]
+        fixed = config["fixedValues"]
+        require(mount["input"] == field["id"] == "config"
+                and "minimumCapacity" not in mount
+                and "podSecurityContext" not in fixed and "securityContext" not in fixed,
+                "unexpected settings binding")
+        mount["minimumCapacity"] = "4Gi"
+        field["help"] = "Choose a dedicated writable volume of at least 4 GiB with 2 GiB free."
+        fixed["podSecurityContext"] = {"fsGroup": 16542}
+        fixed["securityContext"] = dict(runAsNonRoot=True, runAsUser=16542, runAsGroup=16542,
+                                        allowPrivilegeEscalation=False, capabilities={"drop": ["ALL"]})
+    else:
+        require(before["spec"]["compatibility"]["reconcilers"] == ["flux"],
+                "unexpected controller transition")
+        before["spec"]["compatibility"]["reconcilers"] = ["k3s"]
     require(
         before == after and current["lock"] == candidate["lock"],
         "changed chart or deployment",
@@ -204,7 +223,7 @@ def build(directory, jobs, previous, bootstrap):
                 if not transition:
                     require(
                         versions[-2]["digest"] == pins[app],
-                        "unverified controller history",
+                        "unverified package history",
                     )
             for v in versions:
                 pin = v["digest"]
@@ -236,10 +255,10 @@ def build(directory, jobs, previous, bootstrap):
                     and not changed
                     and os.getenv("ENROLL") == "true"
                     and os.getenv("PROFILE") == app,
-                    "controller change requires explicit native enrollment",
+                    "recipe change requires explicit native enrollment",
                 )
                 verify_transition(current, json.loads(initial))
-                # Preserve the historical package, but retire its old Flux proof.
+                # Preserve the historical package, but retire its superseded proof.
                 retired = profiles.pop(head["digest"])
                 for field in ("archive", "values", "render"):
                     key = retired[field]
@@ -251,7 +270,7 @@ def build(directory, jobs, previous, bootstrap):
                 version = f"{major}.{minor}.{patch + int(changed)}"
                 payload = package(app, work, report, version)
                 if transition:
-                    require(payload == initial, "unreviewed controller package")
+                    require(payload == initial, "unreviewed replacement package")
                 pin = add(payload)
                 if changed:
                     require(len(versions) < 12, "history limit")

@@ -116,7 +116,20 @@ def validate(data, rows, receipt):
     for row in rows:
         name = row["id"]
         app = data["apps"][name]
-        require(app["source"] == digest(encode(source(row, receipt))), "stale lab record for " + name)
+        expected = source(row, receipt)
+        previous = app.get("previousProfile")
+        if previous is not None:
+            # Keep the old run immutable. A reviewed transition may explain
+            # why it is historical, but cannot transfer a pass to a new digest.
+            transition = read(ROOT / "preview/transitions.json").get(name)
+            require(row["state"] == "Preview" and isinstance(previous, dict)
+                    and set(previous) == set(expected) and "runs" in app
+                    and previous["chart"] == expected["chart"]
+                    and previous["package"] != expected["package"]
+                    and transition == {"from": previous["package"], "to": expected["package"]},
+                    "unverified previous profile")
+            expected = previous
+        require(app["source"] == digest(encode(expected)), "stale lab record for " + name)
         if name == "plex":
             require(set(app) == {"source"}, "Plex must stay pending")
             results[name] = ["Pending"] * len(TARGETS)
@@ -126,13 +139,16 @@ def validate(data, rows, receipt):
             labels = {target: preflight(check) for target, check in app["checks"].items()}
             results[name] = [labels["pi5"], labels["kubelab"], labels["kubelab"]]
         else:
-            require(set(app) == {"source", "runs"} and set(app["runs"]) == TARGETS.keys(), "missing target")
+            fields = {"source", "runs"}
+            if previous is not None:
+                fields.add("previousProfile")
+            require(set(app) == fields and set(app["runs"]) == TARGETS.keys(), "missing target")
             results[name] = []
             for site in TARGETS:
                 run = app["runs"][site]
                 label = live(row, site, run, seen)
                 cluster = data["clusters"]["pi5" if site == "pi5" else "kubelab"]
-                if timestamp(run["started"]) < timestamp(cluster["at"]):
+                if timestamp(run["started"]) < timestamp(cluster["at"]) or previous is not None:
                     label = "Earlier " + label
                 results[name].append(label)
     return results
@@ -182,9 +198,9 @@ def markdown(data, rows, receipt):
         lines.append(f"| {LABELS[target]} | {counts['Helm']} | {counts['Fixture']} | {held} | {earlier} | {pre} | {counts['Pending']} |")
     lines += [
         "",
-        "Earlier results predate the cluster refresh. They remain visible and do not count as new passes. "
+        "Earlier results predate the cluster refresh or use a superseded package. They remain visible and do not count as new passes. "
         "See [storage and stability](METHOD.md#storage-and-stability) for the Pi5 media used. "
-        "The [Jellyfin SSD comparison](METHOD.md#jellyfin-on-pi5) is separate. "
+        "The earlier Jellyfin runs used package 1.0.1. The [Jellyfin SSD comparison](METHOD.md#jellyfin-on-pi5) is separate. "
         "See [rerun notes](METHOD.md#rerun-notes) for earlier cache and startup issues.",
         "", "## Compatibility follow-up", "",
         "The [issue log](COMPATIBILITY.md) tracks proposed fixes, workarounds and retest criteria. "
