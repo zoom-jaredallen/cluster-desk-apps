@@ -2,6 +2,23 @@
 
 **19 December 2026 UTC.** No application in this refresh has a complete browser acceptance result on the deployed Cluster Desk consoles. The [lab matrix](README.md) records chart compatibility separately. An unverified workflow may have worked on an earlier host or with a different configuration. A CLI pass cannot change the browser result.
 
+## Guided installer rerun
+
+Cluster Desk local integration `2dca2e3` and catalog `df3576b`, 19 December 2026 UTC. Chromium used the production frontend with an isolated Cluster Desk server, real K3s and temporary signed approvals. CLI-created prerequisites are separate from installer capabilities. Every accepted install appeared in Installed and Apps. The browser reloaded Apps and verified the operation link. A real launcher route, deployed-console permissions and full functional qualification remain open.
+
+| Profile | Kubelab ARM64 | Kubelab AMD64 | Pi5 ARM64 |
+| --- | --- | --- | --- |
+| Grafana | Browser generated the immutable admin Secret and provisioned the selected 2 GiB SSD claim. Admin login and health passed | SSD blocked | Paused |
+| Headlamp | HTTP health passed | HTTP health passed | Paused |
+| Seerr | Browser changed YAML, verified mount and HTTP response | Missing Longhorn driver prevented attachment | Browser and mount observed. Controller restarts and incomplete SSD evidence |
+| Jellyfin | Install accepted. Startup reported an inotify or process file limit twice, including an isolated retry | SSD blocked | Paused |
+| EMQX, Valkey | Owned endpoints ready. Independent client checks pending | SSD blocked | Paused |
+| Renovate | Installed suspended | Installed suspended | Paused |
+| Open WebUI, RustFS, Stirling PDF, VictoriaLogs and VictoriaMetrics | HTTP health passed | SSD blocked | Paused |
+| Plex | Pending | Pending | Pending |
+
+The earlier Seerr findings below describe separate trials. The Pi5 pause remains in effect. Seven subsequent observation checks passed. No changes were made to storage classes, host limits or automatic upgrades.
+
 ## Isolated Seerr pilot
 
 Seerr chart 3.11.1, application v3.5.2. Archive `sha256:1cb1afb188503bcbbd453f7f2b982b65cd6813c5bd5d97ef3f595d0e9bb643fc`. See the [isolated test server](https://github.com/zoom-jaredallen/cluster-desk/blob/63d5840/internal/app/application_install_live_test.go) and [browser actions](https://github.com/zoom-jaredallen/cluster-desk/blob/63d5840/web/tests/market-native.mjs).
