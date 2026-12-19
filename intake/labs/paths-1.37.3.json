@@ -1,0 +1,2152 @@
+{
+  "alertigate": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "api.service.type": "observed",
+      "model.existingSecret": "observed",
+      "nodeSelector": "observed",
+      "persistence.payloads.existingClaim": "observed",
+      "persistence.payloads.storageClass": "observed",
+      "postgresql.nodeSelector": "observed",
+      "postgresql.persistence.storageClass": "observed",
+      "postgresql.tls.existingSecret": "observed",
+      "postgresql.tolerations": "observed",
+      "relay.existingSecret": "unproven",
+      "secrets.existingSecret": "observed",
+      "tolerations": "observed",
+      "worker.fileSecrets.existingSecret": "observed"
+    },
+    "review": [
+      "cluster-access",
+      "external-db-option",
+      "init-review",
+      "projected-inputs",
+      "read-review",
+      "release-secret",
+      "retained-pvc",
+      "retained-secret",
+      "retained-template",
+      "sensitive-grant",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:ad37a4a3f5984c0b75448fbb6c274c6591250ae72a9bc5e4af733005b006225d"
+  },
+  "alertmanager": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "automountServiceAccountToken": "observed",
+      "nodeSelector": "observed",
+      "persistence.storageClass": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "retained-template"
+    ],
+    "schema": true,
+    "source": "sha256:c2fd3ec532caa788cb36e8f9b21477f993e5bce5ef193f971c81ffa48dd9cc16"
+  },
+  "arkeep": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "grpc.tls.existingSecret": "observed",
+      "nodeSelector": "observed",
+      "persistence.storageClass": "observed",
+      "postgresql.persistence.storageClass": "unproven",
+      "secret.existingSecret": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "external-db-option",
+      "retained-pvc"
+    ],
+    "schema": true,
+    "source": "sha256:e5e972b80bfa9dffad05daacbba07a69ace4c87158f522850f3d2926edd5425a"
+  },
+  "athens-proxy": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "netrc.existingSecret": "unproven",
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "singleFlight.redis.existingSecret": "unproven",
+      "singleFlight.redisSentinel.existingSecret": "unproven",
+      "tolerations": "observed"
+    },
+    "review": [
+      "release-secret"
+    ],
+    "schema": false,
+    "source": "sha256:7afde98b4123cfbc8311a9d2e5452284d47f80ebe9a41743fb6302281eadf758"
+  },
+  "backstage": {
+    "dependencies": [
+      "common",
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "backstage.nodeSelector": "observed",
+      "backstage.tolerations": "observed",
+      "postgresql.auth.existingSecret": "unproven",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "unproven"
+    },
+    "review": [
+      "bundled-db-option"
+    ],
+    "schema": true,
+    "source": "sha256:8bc5c6e38683b08292cf3a1ab0acf1632db1a45961be325ac7bbe4039fb931ba"
+  },
+  "beaverdeck": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "persistence.storageClass": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "broad-grant",
+      "cluster-access",
+      "read-review",
+      "sensitive-grant",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:7078ca8419200b2cbb318bb6f2582318b6d8bc445564daa0ff6cd4138f0302ee"
+  },
+  "betterdb-monitor": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "db.existingSecret": "observed",
+      "license.existingSecret": "observed",
+      "license.offline.existingSecret": "observed",
+      "nodeSelector": "observed",
+      "persistence.existingClaim": "unproven",
+      "persistence.storageClass": "unproven",
+      "service.type": "observed",
+      "storage.existingSecret": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": true,
+    "source": "sha256:1b1614f1a774d60a5adf5fbe96c80a92fc570331cd974d8337f961448c3f7afa"
+  },
+  "chouse-ui": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "clickhouse.nodeSelector": "unproven",
+      "clickhouse.persistence.storageClass": "unproven",
+      "clickhouse.tolerations": "unproven",
+      "database.postgres.existingSecret": "unproven",
+      "database.sqlite.persistence.existingClaim": "observed",
+      "database.sqlite.persistence.storageClass": "observed",
+      "nodeSelector": "observed",
+      "postgresql.nodeSelector": "unproven",
+      "postgresql.persistence.storageClass": "unproven",
+      "postgresql.tolerations": "unproven",
+      "secrets.existingSecret": "observed",
+      "service.type": "observed",
+      "slack.existingSecret": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "retained-pvc",
+      "sqlite-option"
+    ],
+    "schema": true,
+    "source": "sha256:ad9e9656e80be8043d755453215b050878a63d3f77f375c3b03494b6f3a77238"
+  },
+  "cloudprober": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "broad-grant",
+      "cluster-access",
+      "read-review"
+    ],
+    "schema": false,
+    "source": "sha256:12574c384f80d07ffafd7845df964efb14d267e871f617a890f846f7dd25043d"
+  },
+  "cockroachdb": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "conf.log.persistentVolume.storageClass": "unproven",
+      "conf.wal-failover.persistentVolume.storageClass": "unproven",
+      "init.nodeSelector": "observed",
+      "init.tolerations": "observed",
+      "operator.nodeSelector": "unproven",
+      "operator.tolerations": "unproven",
+      "statefulset.nodeSelector": "observed",
+      "statefulset.tolerations": "observed",
+      "storage.persistentVolume.storageClass": "observed",
+      "tls.selfSigner.nodeSelector": "observed",
+      "tls.selfSigner.tolerations": "observed"
+    },
+    "review": [
+      "cluster-access",
+      "hook-review",
+      "init-review",
+      "job-cleanup",
+      "projected-inputs",
+      "read-review",
+      "retained-template",
+      "sensitive-grant",
+      "unbounded-job",
+      "unsupported-hook",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:82ee8c177e5560ca1c3ab0dca274f7a87f94d99e923482dc5ea9e14860bf181d"
+  },
+  "coder": {
+    "dependencies": [
+      "libcoder"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "coder.nodeSelector": "observed",
+      "coder.service.type": "observed",
+      "coder.tolerations": "observed"
+    },
+    "review": [
+      "write-review"
+    ],
+    "schema": false,
+    "source": "sha256:3325a664f31a78605a8cb294d8ff2ca68722b6ba7346a342ba0df52f947bd09c"
+  },
+  "flagsmith": {
+    "dependencies": [
+      "graphite",
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "api.nodeSelector": "observed",
+      "api.tolerations": "observed",
+      "experimentation.clickhouse.wal.storageClassName": "unproven",
+      "experimentation.ingestion.nodeSelector": "unproven",
+      "experimentation.ingestion.tolerations": "unproven",
+      "experimentation.warehouseDelivery.nodeSelector": "unproven",
+      "experimentation.warehouseDelivery.tolerations": "unproven",
+      "frontend.nodeSelector": "observed",
+      "frontend.tolerations": "observed",
+      "pgbouncer.nodeSelector": "unproven",
+      "pgbouncer.tolerations": "unproven",
+      "sse.nodeSelector": "unproven",
+      "sse.tolerations": "unproven",
+      "taskProcessor.nodeSelector": "unproven",
+      "taskProcessor.tolerations": "unproven"
+    },
+    "review": [
+      "bundled-db-option",
+      "init-review",
+      "release-secret"
+    ],
+    "schema": true,
+    "source": "sha256:83905b6264be8744f8243042b69bc1d6fd79e62ba38061f15c3c68003665c965"
+  },
+  "forgejo": {
+    "dependencies": [
+      "common"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "gitea.admin.existingSecret": "observed",
+      "global.storageClass": "observed",
+      "nodeSelector": "observed",
+      "persistence.storageClass": "observed",
+      "route.tls.existingSecret": "unproven",
+      "serviceAccount.automountServiceAccountToken": "unproven",
+      "signing.existingSecret": "unproven",
+      "signing.ssh.existingSecret": "unproven",
+      "tolerations": "observed"
+    },
+    "review": [
+      "init-review",
+      "release-secret",
+      "retained-pvc"
+    ],
+    "schema": true,
+    "source": "sha256:759b10f93a77af7638d44356cb4d8fd9ecfb8fd6f1835878b618620a2c4b341a"
+  },
+  "gocd": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "agent.nodeSelector": "observed",
+      "agent.persistence.existingClaim": "unproven",
+      "agent.serviceAccount.automountServiceAccountToken": "unproven",
+      "agent.tolerations": "observed",
+      "server.nodeSelector": "observed",
+      "server.persistence.existingClaim": "observed",
+      "server.service.type": "observed",
+      "server.tolerations": "observed",
+      "serviceAccount.automountServiceAccountToken": "observed"
+    },
+    "review": [
+      "broad-grant",
+      "cluster-access",
+      "read-review",
+      "release-pvc",
+      "write-review"
+    ],
+    "schema": false,
+    "source": "sha256:7be2d79e85104e2d669984270af0ff5beb47a5e645b965447c5f92d925c42c88"
+  },
+  "graylog": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "datanode.nodeSelector": "observed",
+      "datanode.persistence.data.storageClass": "observed",
+      "datanode.persistence.nativeLibs.storageClass": "unproven",
+      "datanode.tolerations": "observed",
+      "global.s3.existingSecret": "unproven",
+      "global.storageClass": "observed",
+      "graylog.nodeSelector": "observed",
+      "graylog.persistence.existingClaim": "observed",
+      "graylog.persistence.storageClass": "observed",
+      "graylog.service.type": "observed",
+      "graylog.tolerations": "observed",
+      "mongodb.nodeSelector": "unproven",
+      "mongodb.persistence.storageClass": "unproven",
+      "mongodb.tolerations": "unproven",
+      "opensearch.auth.existingSecret": "unproven"
+    },
+    "review": [
+      "init-review",
+      "read-review",
+      "release-secret",
+      "retained-secret",
+      "retained-template",
+      "sensitive-grant",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:5c69fb33c9219ac754f2700d5006d327b49f3dc60ec868b839d2714f97615105"
+  },
+  "harbor": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "core.automountServiceAccountToken": "unproven",
+      "core.existingSecret": "observed",
+      "core.nodeSelector": "observed",
+      "core.tolerations": "observed",
+      "database.external.existingSecret": "observed",
+      "database.internal.automountServiceAccountToken": "unproven",
+      "database.internal.nodeSelector": "observed",
+      "database.internal.tolerations": "observed",
+      "exporter.automountServiceAccountToken": "unproven",
+      "exporter.nodeSelector": "unproven",
+      "exporter.tolerations": "unproven",
+      "jobservice.automountServiceAccountToken": "unproven",
+      "jobservice.existingSecret": "observed",
+      "jobservice.nodeSelector": "observed",
+      "jobservice.tolerations": "observed",
+      "nginx.automountServiceAccountToken": "unproven",
+      "nginx.nodeSelector": "unproven",
+      "nginx.tolerations": "unproven",
+      "persistence.imageChartStorage.azure.existingSecret": "observed",
+      "persistence.imageChartStorage.gcs.existingSecret": "unproven",
+      "persistence.imageChartStorage.oss.existingSecret": "observed",
+      "persistence.imageChartStorage.swift.existingSecret": "observed",
+      "persistence.persistentVolumeClaim.database.existingClaim": "observed",
+      "persistence.persistentVolumeClaim.database.storageClass": "observed",
+      "persistence.persistentVolumeClaim.jobservice.jobLog.existingClaim": "observed",
+      "persistence.persistentVolumeClaim.jobservice.jobLog.storageClass": "observed",
+      "persistence.persistentVolumeClaim.redis.existingClaim": "observed",
+      "persistence.persistentVolumeClaim.redis.storageClass": "observed",
+      "persistence.persistentVolumeClaim.registry.existingClaim": "observed",
+      "persistence.persistentVolumeClaim.registry.storageClass": "observed",
+      "persistence.persistentVolumeClaim.trivy.existingClaim": "observed",
+      "persistence.persistentVolumeClaim.trivy.storageClass": "observed",
+      "portal.automountServiceAccountToken": "unproven",
+      "portal.nodeSelector": "observed",
+      "portal.tolerations": "observed",
+      "redis.external.existingSecret": "unproven",
+      "redis.internal.automountServiceAccountToken": "unproven",
+      "redis.internal.nodeSelector": "observed",
+      "redis.internal.tolerations": "observed",
+      "registry.automountServiceAccountToken": "unproven",
+      "registry.credentials.existingSecret": "observed",
+      "registry.existingSecret": "observed",
+      "registry.nodeSelector": "observed",
+      "registry.tolerations": "observed",
+      "trivy.automountServiceAccountToken": "unproven",
+      "trivy.nodeSelector": "observed",
+      "trivy.tolerations": "observed"
+    },
+    "review": [
+      "init-review",
+      "release-secret",
+      "retained-pvc",
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:ebeb4547e886c3a577ff243481e72a28cb9b1c8cba6fedff3288016c9b70f741"
+  },
+  "hertzbeat": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "collector.nodeSelector": "observed",
+      "collector.tolerations": "observed",
+      "database.nodeSelector": "observed",
+      "database.persistence.existingClaim": "observed",
+      "database.persistence.storageClass": "observed",
+      "database.tolerations": "observed",
+      "manager.nodeSelector": "observed",
+      "manager.tolerations": "observed",
+      "tsdb.nodeSelector": "observed",
+      "tsdb.persistence.existingClaim": "observed",
+      "tsdb.persistence.storageClass": "observed",
+      "tsdb.tolerations": "observed"
+    },
+    "review": [
+      "retained-pvc"
+    ],
+    "schema": false,
+    "source": "sha256:1256729fe4cc8d1654462f7fa7a226809bc5a4d8309b03dba8801401542f6f28"
+  },
+  "hivemq-edge": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "modules.persistence.storageClassName": "unproven",
+      "podScheduling.tolerations": "observed"
+    },
+    "review": [
+      "release-secret"
+    ],
+    "schema": true,
+    "source": "sha256:7ae94423a6598872f3b12d4ec5255cac22a474be7d4d94c2fd94a5ff30bed28e"
+  },
+  "influxdb3-core": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "objectStorage.azure.existingSecret": "unproven",
+      "objectStorage.file.persistence.storageClass": "unproven",
+      "objectStorage.google.existingSecret": "unproven",
+      "objectStorage.s3.existingSecret": "observed",
+      "processingEngine.persistence.existingClaim": "unproven",
+      "processingEngine.persistence.storageClass": "unproven",
+      "security.auth.adminToken.existingSecret": "observed",
+      "security.tls.existingSecret": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:d8f610044084a6a92eeebfcd429d08d57ec0eb34852526f0473179b9b3635cdd"
+  },
+  "inventree": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "persistence.existingClaim": "observed",
+      "persistence.storageClass": "observed",
+      "service.type": "observed",
+      "tolerations": "observed",
+      "worker.service.type": "unproven"
+    },
+    "review": [
+      "init-review",
+      "release-pvc"
+    ],
+    "schema": false,
+    "source": "sha256:28a3f6aaf4b9e2bff38282a4be86c50b7d432dcee841a4ddb1a4a54d4808253a"
+  },
+  "jaeger": {
+    "dependencies": [
+      "common"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "esIndexCleaner.nodeSelector": "unproven",
+      "esIndexCleaner.serviceAccount.automountServiceAccountToken": "unproven",
+      "esIndexCleaner.tolerations": "unproven",
+      "esLookback.nodeSelector": "unproven",
+      "esLookback.serviceAccount.automountServiceAccountToken": "unproven",
+      "esLookback.tolerations": "unproven",
+      "esRollover.nodeSelector": "unproven",
+      "esRollover.serviceAccount.automountServiceAccountToken": "unproven",
+      "esRollover.tolerations": "unproven",
+      "jaeger.nodeSelector": "observed",
+      "jaeger.serviceAccount.automountServiceAccountToken": "observed",
+      "jaeger.tolerations": "observed",
+      "spark.nodeSelector": "unproven",
+      "spark.serviceAccount.automountServiceAccountToken": "unproven",
+      "spark.tolerations": "unproven",
+      "storage.elasticsearch.existingSecret": "unproven",
+      "storage.opensearch.existingSecret": "unproven"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:f56304a8f14b931c42cc1a2f94cdef6e524a1ae07f602f728e5047adce329197"
+  },
+  "jenkins": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "agent.nodeSelector": "unproven",
+      "controller.admin.existingSecret": "unproven",
+      "controller.existingSecret": "unproven",
+      "controller.nodeSelector": "observed",
+      "controller.tolerations": "observed",
+      "persistence.existingClaim": "observed",
+      "persistence.storageClass": "observed",
+      "serviceAccount.automountServiceAccountToken": "observed",
+      "serviceAccountAgent.automountServiceAccountToken": "unproven"
+    },
+    "review": [
+      "init-review",
+      "projected-inputs",
+      "read-review",
+      "release-pvc",
+      "release-secret",
+      "sensitive-grant",
+      "write-review"
+    ],
+    "schema": false,
+    "source": "sha256:52fe545e057369f6bb4890cc8f24630b0cc3447b9589888b1f5451a794aae34d"
+  },
+  "jupyterhub": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "hub.db.pvc.storageClassName": "observed",
+      "hub.existingSecret": "observed",
+      "hub.nodeSelector": "observed",
+      "hub.service.type": "observed",
+      "hub.tolerations": "unproven",
+      "prePuller.hook.nodeSelector": "observed",
+      "prePuller.hook.tolerations": "unproven",
+      "proxy.chp.nodeSelector": "observed",
+      "proxy.chp.tolerations": "unproven",
+      "proxy.service.type": "observed",
+      "proxy.traefik.nodeSelector": "unproven",
+      "proxy.traefik.tolerations": "unproven",
+      "scheduling.corePods.tolerations": "observed",
+      "scheduling.userPods.tolerations": "observed",
+      "scheduling.userScheduler.nodeSelector": "observed",
+      "scheduling.userScheduler.tolerations": "unproven",
+      "singleuser.nodeSelector": "observed",
+      "singleuser.storage.dynamic.storageClass": "unproven"
+    },
+    "review": [
+      "cluster-access",
+      "hook-review",
+      "init-review",
+      "job-cleanup",
+      "read-review",
+      "release-pvc",
+      "release-secret",
+      "sensitive-grant",
+      "unbounded-job",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:7b754dccbc55a308aae764e027f24cd7d40b077b57de77b392133e848856b0b1"
+  },
+  "karakeep": {
+    "dependencies": [
+      "common",
+      "meilisearch"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {},
+    "review": [
+      "release-pvc",
+      "release-secret",
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:b7ab6154b376d2098de8e1ee9ebda4045ce2b5e1b9b24d6b90e1a9002a5accc8"
+  },
+  "kestra": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "common.nodeSelector": "observed",
+      "common.tolerations": "observed",
+      "service.type": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:583f08431ef0291d2088911e1ff0782ac61a60517245a6ef1d11373c409d0624"
+  },
+  "kpow-ce": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "automountServiceAccountToken": "unproven",
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": true,
+    "source": "sha256:e25651624285805c3bf185b775def6d9b2d79fc955bbcae5579cc2c5beb581b1"
+  },
+  "langfuse": {
+    "dependencies": [
+      "postgres",
+      "seaweedfs",
+      "valkey"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "clickhouse.auth.existingSecret": "observed",
+      "clickhouse.cluster.nodeSelector": "unproven",
+      "clickhouse.cluster.tolerations": "unproven",
+      "clickhouse.keeper.nodeSelector": "unproven",
+      "clickhouse.keeper.tolerations": "unproven",
+      "langfuse.gateway.pod.nodeSelector": "unproven",
+      "langfuse.gateway.pod.tolerations": "unproven",
+      "langfuse.gateway.service.type": "unproven",
+      "langfuse.nodeSelector": "observed",
+      "langfuse.serviceAccount.automountServiceAccountToken": "unproven",
+      "langfuse.tolerations": "observed",
+      "langfuse.web.pod.nodeSelector": "observed",
+      "langfuse.web.pod.tolerations": "observed",
+      "langfuse.web.service.type": "observed",
+      "langfuse.worker.pod.nodeSelector": "observed",
+      "langfuse.worker.pod.tolerations": "observed",
+      "postgresql.auth.existingSecret": "rejected",
+      "postgresql.nodeSelector": "observed",
+      "postgresql.service.type": "observed",
+      "postgresql.settings.existingSecret": "rejected",
+      "postgresql.tolerations": "observed",
+      "postgresql.userDatabase.existingSecret": "rejected",
+      "redis.auth.existingSecret": "rejected",
+      "redis.replica.persistence.storageClass": "unproven",
+      "redis.replica.service.type": "unproven",
+      "redis.sentinel.existingSecret": "unproven",
+      "redis.service.type": "observed",
+      "s3.allInOne.data.storageClass": "observed",
+      "s3.allInOne.service.type": "observed",
+      "s3.auth.existingSecret": "rejected"
+    },
+    "review": [
+      "bundled-db-option",
+      "cache-option",
+      "cluster-access",
+      "hook-review",
+      "init-review",
+      "job-cleanup",
+      "release-pvc",
+      "retained-secret",
+      "retained-template",
+      "unbounded-job",
+      "write-review"
+    ],
+    "schema": false,
+    "source": "sha256:aa888e6abff2aaa8903873b6035d3769e77d430b1cbb08042c87cae3f0e7045e"
+  },
+  "libredb-studio": {
+    "dependencies": [
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "agent.modelTuning.existingConfigMap": "observed",
+      "nodeSelector": "observed",
+      "persistence.existingClaim": "unproven",
+      "persistence.storageClassName": "unproven",
+      "secrets.existingSecret": "observed",
+      "seedConnections.existingConfigMap": "unproven",
+      "seedConnections.existingSecret": "unproven",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "unproven",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "release-secret"
+    ],
+    "schema": true,
+    "source": "sha256:84be52d5f317d7ce0eff92f2889ffa54e6c39f135ba452c5c9b14902550defbc"
+  },
+  "loki": {
+    "dependencies": [
+      "rollout-operator"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "backend.automountServiceAccountToken": "unproven",
+      "backend.nodeSelector": "unproven",
+      "backend.persistence.storageClass": "unproven",
+      "backend.service.type": "unproven",
+      "backend.serviceAccount.automountServiceAccountToken": "unproven",
+      "backend.tolerations": "unproven",
+      "bloomBuilder.nodeSelector": "unproven",
+      "bloomBuilder.persistence.storageClass": "unproven",
+      "bloomBuilder.service.type": "unproven",
+      "bloomBuilder.serviceAccount.automountServiceAccountToken": "unproven",
+      "bloomBuilder.tolerations": "unproven",
+      "bloomGateway.nodeSelector": "unproven",
+      "bloomGateway.service.type": "unproven",
+      "bloomGateway.serviceAccount.automountServiceAccountToken": "unproven",
+      "bloomGateway.tolerations": "unproven",
+      "bloomPlanner.nodeSelector": "unproven",
+      "bloomPlanner.service.type": "unproven",
+      "bloomPlanner.serviceAccount.automountServiceAccountToken": "unproven",
+      "bloomPlanner.tolerations": "unproven",
+      "chunksCache.l2.nodeSelector": "unproven",
+      "chunksCache.l2.persistence.storageClass": "unproven",
+      "chunksCache.l2.tolerations": "unproven",
+      "chunksCache.nodeSelector": "unproven",
+      "chunksCache.persistence.storageClass": "unproven",
+      "chunksCache.tolerations": "unproven",
+      "compactor.nodeSelector": "unproven",
+      "compactor.persistence.storageClass": "unproven",
+      "compactor.service.type": "unproven",
+      "compactor.serviceAccount.automountServiceAccountToken": "unproven",
+      "compactor.tolerations": "unproven",
+      "dataobjBuilder.nodeSelector": "unproven",
+      "dataobjBuilder.persistence.storageClass": "unproven",
+      "dataobjBuilder.service.type": "unproven",
+      "dataobjBuilder.serviceAccount.automountServiceAccountToken": "unproven",
+      "dataobjBuilder.tolerations": "unproven",
+      "dataobjCompactionPlanner.nodeSelector": "unproven",
+      "dataobjCompactionPlanner.service.type": "unproven",
+      "dataobjCompactionPlanner.serviceAccount.automountServiceAccountToken": "unproven",
+      "dataobjCompactionPlanner.tolerations": "unproven",
+      "dataobjCompactionWorker.nodeSelector": "unproven",
+      "dataobjCompactionWorker.service.type": "unproven",
+      "dataobjCompactionWorker.serviceAccount.automountServiceAccountToken": "unproven",
+      "dataobjCompactionWorker.tolerations": "unproven",
+      "defaults.automountServiceAccountToken": "observed",
+      "defaults.nodeSelector": "observed",
+      "defaults.tolerations": "observed",
+      "distributor.nodeSelector": "unproven",
+      "distributor.service.type": "unproven",
+      "distributor.serviceAccount.automountServiceAccountToken": "unproven",
+      "distributor.tolerations": "unproven",
+      "gateway.automountServiceAccountToken": "unproven",
+      "gateway.basicAuth.existingSecret": "unproven",
+      "gateway.envoyConfig.tls.existingSecret": "unproven",
+      "gateway.nodeSelector": "unproven",
+      "gateway.service.type": "unproven",
+      "gateway.serviceAccount.automountServiceAccountToken": "unproven",
+      "gateway.tolerations": "unproven",
+      "indexGateway.nodeSelector": "unproven",
+      "indexGateway.persistence.storageClass": "unproven",
+      "indexGateway.service.type": "unproven",
+      "indexGateway.serviceAccount.automountServiceAccountToken": "unproven",
+      "indexGateway.tolerations": "unproven",
+      "ingester.nodeSelector": "unproven",
+      "ingester.service.type": "unproven",
+      "ingester.serviceAccount.automountServiceAccountToken": "unproven",
+      "ingester.tolerations": "unproven",
+      "ingester.zoneAwareReplication.zoneA.nodeSelector": "unproven",
+      "ingester.zoneAwareReplication.zoneA.persistence.storageClass": "unproven",
+      "ingester.zoneAwareReplication.zoneB.nodeSelector": "unproven",
+      "ingester.zoneAwareReplication.zoneB.persistence.storageClass": "unproven",
+      "ingester.zoneAwareReplication.zoneC.nodeSelector": "unproven",
+      "ingester.zoneAwareReplication.zoneC.persistence.storageClass": "unproven",
+      "loglineCompactor.nodeSelector": "unproven",
+      "loglineCompactor.service.type": "unproven",
+      "loglineCompactor.serviceAccount.automountServiceAccountToken": "unproven",
+      "loglineCompactor.tolerations": "unproven",
+      "loglineIndexBuilder.nodeSelector": "unproven",
+      "loglineIndexBuilder.persistence.storageClass": "unproven",
+      "loglineIndexBuilder.service.type": "unproven",
+      "loglineIndexBuilder.serviceAccount.automountServiceAccountToken": "unproven",
+      "loglineIndexBuilder.tolerations": "unproven",
+      "loglineScheduler.nodeSelector": "unproven",
+      "loglineScheduler.persistence.storageClass": "unproven",
+      "loglineScheduler.service.type": "unproven",
+      "loglineScheduler.serviceAccount.automountServiceAccountToken": "unproven",
+      "loglineScheduler.tolerations": "unproven",
+      "lokiCanary.automountServiceAccountToken": "unproven",
+      "lokiCanary.nodeSelector": "unproven",
+      "lokiCanary.serviceAccount.automountServiceAccountToken": "unproven",
+      "lokiCanary.tolerations": "unproven",
+      "memcached.serviceAccount.automountServiceAccountToken": "unproven",
+      "overridesExporter.nodeSelector": "unproven",
+      "overridesExporter.service.type": "unproven",
+      "overridesExporter.serviceAccount.automountServiceAccountToken": "unproven",
+      "overridesExporter.tolerations": "unproven",
+      "patternIngester.nodeSelector": "unproven",
+      "patternIngester.persistence.storageClass": "unproven",
+      "patternIngester.service.type": "unproven",
+      "patternIngester.serviceAccount.automountServiceAccountToken": "unproven",
+      "patternIngester.tolerations": "unproven",
+      "querier.nodeSelector": "unproven",
+      "querier.service.type": "unproven",
+      "querier.serviceAccount.automountServiceAccountToken": "unproven",
+      "querier.tolerations": "unproven",
+      "queryFrontend.nodeSelector": "unproven",
+      "queryFrontend.service.type": "unproven",
+      "queryFrontend.serviceAccount.automountServiceAccountToken": "unproven",
+      "queryFrontend.tolerations": "unproven",
+      "queryScheduler.nodeSelector": "unproven",
+      "queryScheduler.service.type": "unproven",
+      "queryScheduler.serviceAccount.automountServiceAccountToken": "unproven",
+      "queryScheduler.tolerations": "unproven",
+      "read.nodeSelector": "unproven",
+      "read.service.type": "unproven",
+      "read.serviceAccount.automountServiceAccountToken": "unproven",
+      "read.tolerations": "unproven",
+      "resultsCache.nodeSelector": "unproven",
+      "resultsCache.persistence.storageClass": "unproven",
+      "resultsCache.tolerations": "unproven",
+      "ruler.nodeSelector": "unproven",
+      "ruler.persistence.storageClass": "unproven",
+      "ruler.service.type": "unproven",
+      "ruler.serviceAccount.automountServiceAccountToken": "unproven",
+      "ruler.tolerations": "unproven",
+      "rulerQuerier.nodeSelector": "unproven",
+      "rulerQuerier.service.type": "unproven",
+      "rulerQuerier.serviceAccount.automountServiceAccountToken": "unproven",
+      "rulerQuerier.tolerations": "unproven",
+      "rulerQueryFrontend.nodeSelector": "unproven",
+      "rulerQueryFrontend.service.type": "unproven",
+      "rulerQueryFrontend.serviceAccount.automountServiceAccountToken": "unproven",
+      "rulerQueryFrontend.tolerations": "unproven",
+      "rulerQueryScheduler.nodeSelector": "unproven",
+      "rulerQueryScheduler.service.type": "unproven",
+      "rulerQueryScheduler.serviceAccount.automountServiceAccountToken": "unproven",
+      "rulerQueryScheduler.tolerations": "unproven",
+      "serviceAccount.automountServiceAccountToken": "observed",
+      "singleBinary.nodeSelector": "observed",
+      "singleBinary.persistence.storageClass": "observed",
+      "singleBinary.service.type": "observed",
+      "singleBinary.tolerations": "observed",
+      "tableManager.nodeSelector": "unproven",
+      "tableManager.service.type": "unproven",
+      "tableManager.serviceAccount.automountServiceAccountToken": "unproven",
+      "tableManager.tolerations": "unproven",
+      "write.nodeSelector": "unproven",
+      "write.persistence.storageClass": "unproven",
+      "write.service.type": "unproven",
+      "write.serviceAccount.automountServiceAccountToken": "unproven",
+      "write.tolerations": "unproven"
+    },
+    "review": [
+      "cluster-access",
+      "retained-template"
+    ],
+    "schema": true,
+    "source": "sha256:b34c3e7d9f38131696ff8fc27fc0094cbadfb3f74082fbba3412a747ed60d76b"
+  },
+  "mercure": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "existingSecret": "observed",
+      "nodeSelector": "observed",
+      "persistence.existingClaim": "unproven",
+      "persistence.storageClass": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "release-secret"
+    ],
+    "schema": true,
+    "source": "sha256:09243aed98f69b560cbb85d652617a19f9601d0df8d47ae584c5077791a7314a"
+  },
+  "microcks": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {},
+    "review": [
+      "release-pvc",
+      "release-secret"
+    ],
+    "schema": false,
+    "source": "sha256:9172c4a05bba56689f4aa6874f8695765ce80b4f76119d5ed92013a047eacd78"
+  },
+  "milvus": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "attu.service.type": "unproven",
+      "cdc.nodeSelector": "unproven",
+      "cdc.tolerations": "unproven",
+      "dataCoordinator.nodeSelector": "unproven",
+      "dataCoordinator.tolerations": "unproven",
+      "dataNode.nodeSelector": "unproven",
+      "dataNode.tolerations": "unproven",
+      "etcd.persistence.storageClass": "observed",
+      "etcd.service.type": "observed",
+      "indexCoordinator.nodeSelector": "unproven",
+      "indexCoordinator.tolerations": "unproven",
+      "indexNode.nodeSelector": "unproven",
+      "indexNode.tolerations": "unproven",
+      "kafka.persistence.storageClass": "unproven",
+      "kafka.service.type": "unproven",
+      "log.persistence.persistentVolumeClaim.existingClaim": "unproven",
+      "log.persistence.persistentVolumeClaim.storageClass": "unproven",
+      "minio.existingSecret": "observed",
+      "minio.persistence.existingClaim": "unproven",
+      "minio.persistence.storageClass": "observed",
+      "minio.service.type": "observed",
+      "mixCoordinator.nodeSelector": "unproven",
+      "mixCoordinator.tolerations": "unproven",
+      "nodeSelector": "observed",
+      "proxy.nodeSelector": "unproven",
+      "proxy.tolerations": "unproven",
+      "pulsar.proxy.service.type": "unproven",
+      "pulsar.pulsar_manager.service.type": "unproven",
+      "pulsarv3.proxy.service.type": "unproven",
+      "queryCoordinator.nodeSelector": "unproven",
+      "queryCoordinator.tolerations": "unproven",
+      "queryNode.nodeSelector": "unproven",
+      "queryNode.tolerations": "unproven",
+      "rootCoordinator.nodeSelector": "unproven",
+      "rootCoordinator.tolerations": "unproven",
+      "service.type": "observed",
+      "standalone.nodeSelector": "observed",
+      "standalone.persistence.persistentVolumeClaim.existingClaim": "observed",
+      "standalone.persistence.persistentVolumeClaim.storageClass": "observed",
+      "standalone.tolerations": "observed",
+      "streamingNode.nodeSelector": "unproven",
+      "streamingNode.tolerations": "unproven",
+      "tei.nodeSelector": "unproven",
+      "tei.persistence.persistentVolumeClaim.existingClaim": "unproven",
+      "tei.persistence.persistentVolumeClaim.storageClass": "unproven",
+      "tei.service.type": "unproven",
+      "tei.tolerations": "unproven",
+      "tolerations": "observed",
+      "woodpecker.nodeSelector": "unproven",
+      "woodpecker.persistence.storageClass": "unproven",
+      "woodpecker.tolerations": "unproven"
+    },
+    "review": [
+      "release-secret",
+      "retained-pvc",
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:6306dfe34cc3e2f6da87fb2277b050784ae886617d3c205db449b0cbbffcfe1e"
+  },
+  "mimir-distributed": {
+    "dependencies": [
+      "grafana-agent-operator",
+      "minio",
+      "rollout-operator"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "alertmanager.nodeSelector": "observed",
+      "alertmanager.service.type": "observed",
+      "alertmanager.tolerations": "observed",
+      "chunks-cache.nodeSelector": "unproven",
+      "chunks-cache.tolerations": "unproven",
+      "compactor.nodeSelector": "observed",
+      "compactor.service.type": "observed",
+      "compactor.tolerations": "observed",
+      "continuous_test.nodeSelector": "unproven",
+      "continuous_test.tolerations": "unproven",
+      "distributor.nodeSelector": "observed",
+      "distributor.service.type": "observed",
+      "distributor.tolerations": "observed",
+      "gateway.nginx.basicAuth.existingSecret": "unproven",
+      "gateway.nodeSelector": "observed",
+      "gateway.service.type": "observed",
+      "gateway.tolerations": "observed",
+      "index-cache.nodeSelector": "unproven",
+      "index-cache.tolerations": "unproven",
+      "ingester.nodeSelector": "unproven",
+      "ingester.service.type": "observed",
+      "ingester.tolerations": "observed",
+      "kafka.nodeSelector": "observed",
+      "kafka.persistence.storageClassName": "observed",
+      "kafka.service.type": "observed",
+      "kafka.tolerations": "observed",
+      "metaMonitoring.grafanaAgent.nodeSelector": "unproven",
+      "metaMonitoring.grafanaAgent.tolerations": "unproven",
+      "metadata-cache.nodeSelector": "unproven",
+      "metadata-cache.tolerations": "unproven",
+      "overrides_exporter.nodeSelector": "observed",
+      "overrides_exporter.service.type": "observed",
+      "overrides_exporter.tolerations": "observed",
+      "querier.nodeSelector": "observed",
+      "querier.service.type": "observed",
+      "querier.tolerations": "observed",
+      "query_frontend.nodeSelector": "observed",
+      "query_frontend.service.type": "observed",
+      "query_frontend.tolerations": "observed",
+      "query_scheduler.nodeSelector": "observed",
+      "query_scheduler.service.type": "observed",
+      "query_scheduler.tolerations": "observed",
+      "results-cache.nodeSelector": "unproven",
+      "results-cache.tolerations": "unproven",
+      "ruler.nodeSelector": "observed",
+      "ruler.service.type": "observed",
+      "ruler.tolerations": "observed",
+      "ruler_querier.nodeSelector": "unproven",
+      "ruler_querier.service.type": "unproven",
+      "ruler_querier.tolerations": "unproven",
+      "ruler_query_frontend.nodeSelector": "unproven",
+      "ruler_query_frontend.service.type": "unproven",
+      "ruler_query_frontend.tolerations": "unproven",
+      "ruler_query_scheduler.nodeSelector": "unproven",
+      "ruler_query_scheduler.service.type": "unproven",
+      "ruler_query_scheduler.tolerations": "unproven",
+      "store_gateway.nodeSelector": "unproven",
+      "store_gateway.service.type": "observed",
+      "store_gateway.tolerations": "observed"
+    },
+    "review": [
+      "cluster-access",
+      "hook-review",
+      "job-cleanup",
+      "projected-inputs",
+      "read-review",
+      "release-pvc",
+      "release-secret",
+      "retained-template",
+      "sensitive-grant",
+      "unbounded-job",
+      "write-review"
+    ],
+    "schema": false,
+    "source": "sha256:db84d3c9716723ee213afe1f750a7dd6e0e7e86cf8edcd5519c1cd7b6a88f5e7"
+  },
+  "mockserver": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "app.persistence.storageClass": "unproven",
+      "nodeSelector": "observed",
+      "service.type": "unproven",
+      "tolerations": "observed",
+      "webhook.nodeSelector": "unproven",
+      "webhook.tolerations": "unproven"
+    },
+    "review": [],
+    "schema": true,
+    "source": "sha256:494782677050ea83479056832de79384aaaf5fc1ce5df5f239d42f160484a952"
+  },
+  "nats": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {},
+    "review": [],
+    "schema": false,
+    "source": "sha256:0ad492263f7d47b0ed288fea72652843d20e695bd74ed3ca739e7ed7a8c549d5"
+  },
+  "neo4j": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "rejected",
+      "podSpec.tolerations": "observed",
+      "volumes.data.dynamic.storageClassName": "unproven",
+      "volumes.data.selector.storageClassName": "unproven"
+    },
+    "review": [
+      "projected-inputs",
+      "release-secret",
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:bfbac3f440df44c0a6684126ec58372c68bbac7b777041499bf1856da37d885d"
+  },
+  "netbox": {
+    "dependencies": [
+      "common",
+      "postgresql",
+      "valkey"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "automountServiceAccountToken": "unproven",
+      "existingSecret": "unproven",
+      "global.storageClass": "observed",
+      "housekeeping.automountServiceAccountToken": "unproven",
+      "housekeeping.nodeSelector": "unproven",
+      "housekeeping.tolerations": "unproven",
+      "nodeSelector": "observed",
+      "persistence.existingClaim": "observed",
+      "persistence.storageClass": "observed",
+      "reportsPersistence.existingClaim": "unproven",
+      "reportsPersistence.storageClass": "unproven",
+      "scriptsPersistence.existingClaim": "unproven",
+      "scriptsPersistence.storageClass": "unproven",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "unproven",
+      "superuser.existingSecret": "observed",
+      "tolerations": "observed",
+      "worker.automountServiceAccountToken": "observed",
+      "worker.nodeSelector": "observed",
+      "worker.tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "cache-option",
+      "external-db-option",
+      "init-review",
+      "projected-inputs",
+      "read-review",
+      "release-pvc"
+    ],
+    "schema": true,
+    "source": "sha256:f978bceed7aa8d0e2d67a01114f9762405aae5459db4b303c5b713598df90685"
+  },
+  "nextcloud": {
+    "dependencies": [
+      "collabora-online",
+      "mariadb",
+      "postgresql",
+      "redis"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "collabora.collabora.existingSecret": "unproven",
+      "externalDatabase.existingSecret": "unproven",
+      "externalRedis.existingSecret": "unproven",
+      "imaginary.nodeSelector": "unproven",
+      "imaginary.service.type": "unproven",
+      "imaginary.tolerations": "unproven",
+      "mariadb.auth.existingSecret": "unproven",
+      "mariadb.primary.persistence.existingClaim": "unproven",
+      "mariadb.primary.persistence.storageClass": "unproven",
+      "metrics.nodeSelector": "unproven",
+      "metrics.service.type": "unproven",
+      "metrics.tolerations": "unproven",
+      "nextcloud.existingSecret": "rejected",
+      "nextcloud.objectStore.s3.existingSecret": "unproven",
+      "nextcloud.objectStore.s3.storageClass": "unproven",
+      "nodeSelector": "observed",
+      "postgresql.global.postgresql.auth.existingSecret": "unproven",
+      "redis.auth.existingSecret": "unproven",
+      "redis.global.storageClass": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "cache-option",
+      "external-db-option",
+      "release-secret"
+    ],
+    "schema": false,
+    "source": "sha256:d92a1d7d9f9f54044fa4a59841064bf144a7b05cc797406ccc8396f601f10f43"
+  },
+  "olivetin": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:0751d32524034e533147248adc5e47060b1bd7056130a4d04b79b2c8f47d7a2c"
+  },
+  "oneuptime": {
+    "dependencies": [
+      "altinity-clickhouse-operator",
+      "cloudnative-pg",
+      "keda",
+      "oneuptime-partials"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "analytics.googleAnalytics.existingSecret": "rejected",
+      "app.nodeSelector": "unproven",
+      "billing.existingSecret": "rejected",
+      "callProvider.existingSecret": "rejected",
+      "captcha.existingSecret": "rejected",
+      "clamav.nodeSelector": "unproven",
+      "clamav.tolerations": "unproven",
+      "clickhouse.auth.existingSecret": "rejected",
+      "clickhouse.nodeSelector": "unproven",
+      "clickhouse.persistence.storageClass": "observed",
+      "clickhouse.service.type": "observed",
+      "clickhouse.tieredStorage.azure.existingSecret": "rejected",
+      "clickhouse.tieredStorage.gcs.existingSecret": "rejected",
+      "clickhouse.tieredStorage.s3.existingSecret": "rejected",
+      "clickhouse.tolerations": "observed",
+      "clickhouseOperator.altinity.keeper.nodeSelector": "unproven",
+      "clickhouseOperator.altinity.keeper.persistence.storageClass": "unproven",
+      "clickhouseOperator.altinity.keeper.tolerations": "unproven",
+      "clickhouseOperator.altinity.nodeSelector": "unproven",
+      "clickhouseOperator.altinity.persistence.storageClass": "unproven",
+      "clickhouseOperator.altinity.service.type": "unproven",
+      "clickhouseOperator.altinity.storage.azure.existingSecret": "rejected",
+      "clickhouseOperator.altinity.storage.gcs.existingSecret": "rejected",
+      "clickhouseOperator.altinity.storage.s3.existingSecret": "rejected",
+      "clickhouseOperator.altinity.tolerations": "unproven",
+      "cloudConnect.aws.existingSecret": "rejected",
+      "cloudMarketplace.aws.existingSecret": "rejected",
+      "cloudMarketplace.azure.existingSecret": "rejected",
+      "cloudMarketplace.googleCloud.existingSecret": "rejected",
+      "cloudMarketplace.vercel.existingSecret": "rejected",
+      "criticalWorker.nodeSelector": "unproven",
+      "cronJobs.e2e.existingSecret": "rejected",
+      "docs.nodeSelector": "unproven",
+      "email.existingSecret": "rejected",
+      "encryptionSecretRotation.previousSecret.existingSecret": "rejected",
+      "enterpriseLicense.offlineToken.existingSecret": "rejected",
+      "expo.existingSecret": "rejected",
+      "externalClickhouse.existingSecret": "rejected",
+      "externalClickhouse.readReplica.existingSecret": "rejected",
+      "externalClickhouse.tls.existingSecret": "rejected",
+      "externalPostgres.existingSecret": "rejected",
+      "externalPostgres.ssl.existingSecret": "rejected",
+      "externalRedis.existingSecret": "rejected",
+      "externalRedis.sentinel.existingSecret": "rejected",
+      "externalRedis.tls.existingSecret": "rejected",
+      "externalSecrets.encryptionSecret.existingSecret": "rejected",
+      "externalSecrets.oneuptimeSecret.existingSecret": "rejected",
+      "externalSecrets.registerProbeKey.existingSecret": "rejected",
+      "externalSecrets.setupToken.existingSecret": "rejected",
+      "externalValkey.existingSecret": "rejected",
+      "externalValkey.queue.existingSecret": "rejected",
+      "externalValkey.queue.sentinel.existingSecret": "rejected",
+      "externalValkey.sentinel.existingSecret": "rejected",
+      "externalValkey.tls.existingSecret": "rejected",
+      "firstAdmin.existingSecret": "rejected",
+      "gitHubApp.existingSecret": "rejected",
+      "global.storageClass": "observed",
+      "globalRunner.existingSecret": "rejected",
+      "globalRunner.nodeSelector": "unproven",
+      "googleMeetApp.existingSecret": "rejected",
+      "googleSignInApp.existingSecret": "rejected",
+      "home.nodeSelector": "unproven",
+      "inboundEmail.existingSecret": "rejected",
+      "ingest.nodeSelector": "unproven",
+      "ingest.service.type": "unproven",
+      "letsEncrypt.existingSecret": "rejected",
+      "marketing.webhook.existingSecret": "rejected",
+      "microsoftSignInApp.existingSecret": "rejected",
+      "microsoftTeamsApp.existingSecret": "rejected",
+      "microsoftTeamsMeetingsApp.existingSecret": "rejected",
+      "migrate.nodeSelector": "unproven",
+      "migrate.tolerations": "observed",
+      "nginx.nodeSelector": "unproven",
+      "nginx.service.type": "observed",
+      "nodeSelector": "unproven",
+      "openTelemetryExporter.existingSecret": "rejected",
+      "pgbouncer.nodeSelector": "unproven",
+      "pgbouncer.service.type": "unproven",
+      "pgbouncer.tolerations": "unproven",
+      "postgresOperator.cnpg.nodeSelector": "unproven",
+      "postgresOperator.cnpg.persistence.storageClass": "unproven",
+      "postgresOperator.cnpg.tolerations": "unproven",
+      "postgresql.auth.existingSecret": "rejected",
+      "postgresql.primary.nodeSelector": "unproven",
+      "postgresql.primary.persistence.storageClass": "observed",
+      "postgresql.primary.service.type": "observed",
+      "postgresql.primary.tolerations": "observed",
+      "probes.one.automountServiceAccountToken": "unproven",
+      "probes.one.existingSecret": "rejected",
+      "probes.one.nodeSelector": "unproven",
+      "queueDashboard.existingSecret": "rejected",
+      "redis.auth.existingSecret": "rejected",
+      "redis.master.nodeSelector": "unproven",
+      "redis.master.persistence.storageClass": "unproven",
+      "redis.master.service.type": "observed",
+      "redis.master.tolerations": "observed",
+      "sipVoiceGateway.existingSecret": "rejected",
+      "sipVoiceGateway.nodeSelector": "unproven",
+      "sipVoiceGateway.tolerations": "unproven",
+      "slackApp.existingSecret": "rejected",
+      "smsProvider.existingSecret": "rejected",
+      "ssl.acme.existingSecret": "rejected",
+      "ssl.certificate.existingSecret": "observed",
+      "ssl.trustedCaBundle.existingConfigMap": "observed",
+      "ssl.trustedCaBundle.existingSecret": "observed",
+      "telemetryWriter.nodeSelector": "unproven",
+      "testServer.nodeSelector": "unproven",
+      "tolerations": "observed",
+      "twilio.existingSecret": "rejected",
+      "valkey.auth.existingSecret": "rejected",
+      "valkey.master.nodeSelector": "unproven",
+      "valkey.master.persistence.storageClass": "unproven",
+      "valkey.master.service.type": "observed",
+      "valkey.master.tolerations": "observed",
+      "valkey.queue.auth.existingSecret": "rejected",
+      "valkey.queue.master.nodeSelector": "unproven",
+      "valkey.queue.master.persistence.storageClass": "unproven",
+      "valkey.queue.master.service.type": "unproven",
+      "valkey.queue.master.tolerations": "unproven",
+      "vapid.existingSecret": "rejected",
+      "vllm.huggingFace.existingSecret": "rejected",
+      "vllm.nodeSelector": "unproven",
+      "vllm.persistence.storageClass": "unproven",
+      "vllm.service.type": "unproven",
+      "vllm.tolerations": "unproven",
+      "worker.nodeSelector": "unproven",
+      "zoomApp.existingSecret": "rejected"
+    },
+    "review": [
+      "init-review",
+      "read-review",
+      "retained-secret",
+      "retained-template",
+      "unbounded-job"
+    ],
+    "schema": true,
+    "source": "sha256:79bd4409f399908795c0594910465b0dd878cd0efdfa2219349b712126620d66"
+  },
+  "openbao": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "csi.pod.nodeSelector": "unproven",
+      "csi.pod.tolerations": "unproven",
+      "injector.nodeSelector": "unproven",
+      "injector.tolerations": "unproven",
+      "server.auditStorage.storageClass": "unproven",
+      "server.dataStorage.storageClass": "observed",
+      "server.nodeSelector": "observed",
+      "server.tolerations": "observed",
+      "snapshotAgent.nodeSelector": "unproven",
+      "snapshotAgent.tolerations": "unproven"
+    },
+    "review": [
+      "cluster-access",
+      "retained-template"
+    ],
+    "schema": true,
+    "source": "sha256:da380cc383d383867fb6576a9fa68d280b43d6b1a35deea36086dae26dbe1fc4"
+  },
+  "opencost": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "opencost.exporter.adminToken.existingSecret": "unproven",
+      "opencost.exporter.persistence.storageClass": "unproven",
+      "opencost.nodeSelector": "observed",
+      "opencost.tolerations": "observed",
+      "plugins.existingSecret": "unproven",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "observed"
+    },
+    "review": [
+      "cluster-access",
+      "read-review"
+    ],
+    "schema": false,
+    "source": "sha256:8355a9e1bae44a4ff0c89c8e4b60c1d1f4a9eeba19e5710150c4eb3fd92c8221"
+  },
+  "openfga": {
+    "dependencies": [
+      "common",
+      "mysql",
+      "openfga-operator",
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "datastore.existingSecret": "unproven",
+      "datastore.secondary.existingSecret": "unproven",
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "read-review"
+    ],
+    "schema": true,
+    "source": "sha256:21b1e0006d3dfd8786147ad72ca8a21e6fcbee59908a1ed61d7204005157362f"
+  },
+  "openproject": {
+    "dependencies": [
+      "common"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "backup.cache.storageClassName": "unproven",
+      "backup.existingSecret": "unproven",
+      "backup.replica.s3.auth.existingSecret": "unproven",
+      "backup.s3.auth.existingSecret": "unproven",
+      "backup.s3Attachments.existingClaim": "unproven",
+      "cron.existingSecret": "unproven",
+      "hocuspocus.auth.existingSecret": "observed",
+      "memcached.nodeSelector": "observed",
+      "memcached.tolerations": "observed",
+      "nodeSelector": "observed",
+      "openproject.oidc.existingSecret": "unproven",
+      "openproject.realtime_collaboration.hocuspocus.auth.existingSecret": "observed",
+      "openproject.secretKeyBase.existingSecret": "observed",
+      "persistence.existingClaim": "observed",
+      "persistence.storageClassName": "observed",
+      "postgresql.auth.existingSecret": "observed",
+      "postgresql.nodeSelector": "observed",
+      "postgresql.persistence.existingClaim": "observed",
+      "postgresql.persistence.storageClassName": "observed",
+      "postgresql.tolerations": "observed",
+      "rustfs.secret.existingSecret": "unproven",
+      "rustfs.storage.storageClassName": "unproven",
+      "s3.auth.existingSecret": "unproven",
+      "seeder.nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed",
+      "web.nodeSelector": "observed",
+      "worker.nodeSelector": "observed"
+    },
+    "review": [
+      "init-review",
+      "release-pvc",
+      "release-secret",
+      "retained-secret",
+      "retained-template",
+      "unbounded-job"
+    ],
+    "schema": false,
+    "source": "sha256:7f538517be01277dc1953c574a92281cfba1e6d1abbef7279f526089ecb2b04e"
+  },
+  "opensearch": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "rbac.automountServiceAccountToken": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "init-review",
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:ffb64f4846260e6b57fa029b1ed473ac0d7ff0edec1aba65794517da2b7da0b4"
+  },
+  "opensearch-dashboards": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:1e400ec300f9cc655f8362c39d90ec1f9274362bf9169b402149a607b718cef0"
+  },
+  "pangolin": {
+    "dependencies": [
+      "cloudnative-pg",
+      "cluster",
+      "traefik"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "cnpg-cluster.cluster.storage.storageClass": "unproven",
+      "controller.service.type": "observed",
+      "database.embedded.persistence.existingClaim": "unproven",
+      "database.embedded.persistence.storageClass": "unproven",
+      "database.embedded.service.type": "unproven",
+      "database.sqlite.persistence.existingClaim": "unproven",
+      "database.sqlite.persistence.storageClass": "unproven",
+      "gerbil.persistence.existingClaim": "observed",
+      "gerbil.persistence.storageClass": "observed",
+      "gerbil.service.type": "observed",
+      "global.nodeSelector": "observed",
+      "global.storageClass": "observed",
+      "global.tolerations": "observed",
+      "pangolin.blueprints.existingConfigMap": "unproven",
+      "pangolin.service.type": "observed",
+      "serviceAccount.controller.automountServiceAccountToken": "observed",
+      "serviceAccount.gerbil.automountServiceAccountToken": "unproven",
+      "serviceAccount.pangolin.automountServiceAccountToken": "unproven",
+      "traefik.persistence.existingClaim": "unproven",
+      "traefik.persistence.storageClass": "unproven",
+      "traefik.service.type": "unproven"
+    },
+    "review": [
+      "cluster-access",
+      "init-review",
+      "read-review",
+      "release-pvc",
+      "release-secret",
+      "sensitive-grant",
+      "sqlite-option",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:e024ab2d23270741606ffb1ffb6056db9a615d20ed5f7a74a4cc4bcc2a8bf543"
+  },
+  "penpot": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "adminConsole.nodeSelector": "observed",
+      "adminConsole.service.type": "observed",
+      "adminConsole.tolerations": "observed",
+      "backend.nodeSelector": "observed",
+      "backend.service.type": "observed",
+      "backend.tolerations": "observed",
+      "exporter.nodeSelector": "observed",
+      "exporter.service.type": "observed",
+      "exporter.tolerations": "observed",
+      "frontend.nodeSelector": "observed",
+      "frontend.service.type": "observed",
+      "frontend.tolerations": "observed",
+      "mcp.nodeSelector": "observed",
+      "mcp.service.type": "observed",
+      "mcp.tolerations": "observed",
+      "persistence.assets.existingClaim": "observed",
+      "persistence.assets.storageClass": "observed"
+    },
+    "review": [
+      "release-pvc"
+    ],
+    "schema": true,
+    "source": "sha256:4718885434c1ca62f7b15f541f969eb0395ff4687ca9d5ac45f0881f10e57c2f"
+  },
+  "perses": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "persistence.storageClass": "unproven",
+      "provisioningPersistence.storageClass": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "read-review"
+    ],
+    "schema": true,
+    "source": "sha256:160c393c07ff9b7acb519498f253cf09b4f6dadc9d4290f7ade905c7a13a9b57"
+  },
+  "polaris": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "projected-inputs"
+    ],
+    "schema": true,
+    "source": "sha256:89d4cf4a4fb785ebe4f72a50ae67008b4b22c191923a5afc31f2a55be5d87ec3"
+  },
+  "prometheus": {
+    "dependencies": [
+      "alertmanager",
+      "kube-state-metrics",
+      "prometheus-node-exporter",
+      "prometheus-pushgateway"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "server.nodeSelector": "observed",
+      "server.persistentVolume.existingClaim": "observed",
+      "server.service.type": "observed",
+      "server.tolerations": "observed",
+      "serviceAccounts.server.automountServiceAccountToken": "observed"
+    },
+    "review": [
+      "cluster-access",
+      "read-review",
+      "release-pvc"
+    ],
+    "schema": true,
+    "source": "sha256:cc3a6f55bb1d7302947b1374fb6d17f1381f0074aadbc872558e8f56e4bb9e8b"
+  },
+  "pyroscope": {
+    "dependencies": [
+      "alloy",
+      "grafana-agent",
+      "minio"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "pyroscope.nodeSelector": "observed",
+      "pyroscope.service.type": "observed",
+      "pyroscope.tolerations": "observed"
+    },
+    "review": [
+      "cluster-access",
+      "read-review",
+      "sensitive-grant"
+    ],
+    "schema": false,
+    "source": "sha256:593084a6f2d0aff0694b7997068f9fbb41b6479f9090227e7c34d22f7ab2a820"
+  },
+  "radar": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "argocd.existingSecret": "observed",
+      "auth.existingSecret": "unproven",
+      "auth.oidc.existingSecret": "unproven",
+      "cloud.enrollment.existingSecret": "unproven",
+      "cloud.existingSecret": "unproven",
+      "cost.kubecost.existingSecret": "observed",
+      "nodeSelector": "observed",
+      "persistence.storageClassName": "unproven",
+      "service.type": "observed",
+      "timeline.postgres.existingSecret": "unproven",
+      "tolerations": "observed"
+    },
+    "review": [
+      "broad-grant",
+      "cluster-access",
+      "read-review",
+      "sensitive-grant",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:e8630487c218447b47a0c5a0be92d1fa9e063cb35f982f7dca4334f9f74c5c20"
+  },
+  "rocketadmin": {
+    "dependencies": [
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "pglite.storageClass": "observed",
+      "postgresql.auth.existingSecret": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "release-pvc",
+      "release-secret"
+    ],
+    "schema": false,
+    "source": "sha256:de3ac4a914c20e7e0801f7daab5f7d19c940eb0e7ea0b83ef8894de11637405a"
+  },
+  "semaphore": {
+    "dependencies": [
+      "mariadb",
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "admin.existingSecret": "unproven",
+      "customCertificates.existingConfigMap": "unproven",
+      "customCertificates.existingSecret": "unproven",
+      "database.existingSecret": "unproven",
+      "database.persistence.existingClaim": "observed",
+      "database.persistence.storageClass": "observed",
+      "email.existingSecret": "unproven",
+      "ldap.existingSecret": "unproven",
+      "nodeSelector": "observed",
+      "persistence.existingClaim": "observed",
+      "persistence.storageClass": "observed",
+      "runner.existingSecret": "observed",
+      "secrets.existingSecret": "observed",
+      "service.type": "observed",
+      "slack.existingSecret": "unproven",
+      "telegram.existingSecret": "unproven",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "release-pvc",
+      "release-secret",
+      "sqlite-option"
+    ],
+    "schema": true,
+    "source": "sha256:27b3fc3080ddcdb14a066eb923c45591bc23c5e51c2ea59fffad91b0f600a458"
+  },
+  "sftpgo": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "persistence.pvc.storageClassName": "unproven",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:71bf2266188b71adc812b732b2a177291e7c9de82470babb6e031768163a8436"
+  },
+  "sonarqube": {
+    "dependencies": [
+      "keda"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "agentEgressProxy.nodeSelector": "unproven",
+      "agentEgressProxy.tolerations": "unproven",
+      "agentKeyDerivation.nodeSelector": "unproven",
+      "agentKeyDerivation.tolerations": "unproven",
+      "agentOrchestrator.nodeSelector": "unproven",
+      "agentOrchestrator.storage.existingSecret": "unproven",
+      "agentOrchestrator.tolerations": "unproven",
+      "agenticSigningSecret.existingSecret": "unproven",
+      "gvisor.installer.nodeSelector": "unproven",
+      "gvisor.installer.tolerations": "unproven",
+      "gvisor.nodeSelector": "unproven",
+      "hunterAgent.nodeSelector": "unproven",
+      "hunterAgent.storage.existingSecret": "unproven",
+      "hunterAgent.tolerations": "unproven",
+      "mcp.nodeSelector": "unproven",
+      "mcp.persistence.storageClass": "unproven",
+      "mcp.tolerations": "unproven",
+      "nodeSelector": "observed",
+      "persistence.storageClass": "unproven",
+      "remediationAgent.nodeSelector": "unproven",
+      "remediationAgent.storage.existingSecret": "unproven",
+      "remediationAgent.tolerations": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed",
+      "vortexAnalysis.nodeSelector": "unproven",
+      "vortexAnalysis.storage.existingSecret": "unproven",
+      "vortexAnalysis.tolerations": "unproven"
+    },
+    "review": [
+      "init-review",
+      "release-secret"
+    ],
+    "schema": true,
+    "source": "sha256:00b1f21c908023db4847890469d8ae272dab544a4ddd4b0ef18c9e29092b9285"
+  },
+  "superset": {
+    "dependencies": [
+      "postgresql",
+      "redis"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "init.tolerations": "unproven",
+      "nodeSelector": "observed",
+      "postgresql.auth.existingSecret": "observed",
+      "redis.auth.existingSecret": "unproven",
+      "service.type": "observed",
+      "supersetCeleryFlower.service.type": "unproven",
+      "supersetMcp.service.type": "unproven",
+      "supersetWebsockets.service.type": "unproven",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "cache-option",
+      "hook-review",
+      "init-review",
+      "job-cleanup",
+      "release-secret",
+      "retained-template",
+      "unbounded-job"
+    ],
+    "schema": true,
+    "source": "sha256:890d491c4a74344b1baac3cc5a303dccee302fc99507fa7936c4b3095b5591d8"
+  },
+  "surrealdb": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "persistence.storageClassName": "unproven",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:730110b9eddb2dd989862656fb75de6cda87a3933d66275a9a0367a558117706"
+  },
+  "tempo": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "observed",
+      "tolerations": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:21290abdb689dc71ad522b3e78b1430b0e261c18864fa9d86187733ba8cc0efd"
+  },
+  "thanos": {
+    "dependencies": [
+      "kube-prometheus-stack",
+      "rustfs"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "bucket.bucketweb.nodeSelector": "unproven",
+      "bucket.bucketweb.service.type": "unproven",
+      "bucket.bucketweb.serviceAccount.automountServiceAccountToken": "unproven",
+      "bucket.bucketweb.tolerations": "unproven",
+      "bucketReplicate.nodeSelector": "unproven",
+      "bucketReplicate.service.type": "unproven",
+      "bucketReplicate.serviceAccount.automountServiceAccountToken": "unproven",
+      "bucketReplicate.tolerations": "unproven",
+      "compactor.nodeSelector": "observed",
+      "compactor.persistence.existingClaim": "observed",
+      "compactor.persistence.storageClass": "observed",
+      "compactor.service.type": "observed",
+      "compactor.serviceAccount.automountServiceAccountToken": "unproven",
+      "compactor.tolerations": "observed",
+      "global.nodeSelector": "observed",
+      "global.serviceAccount.automountServiceAccountToken": "observed",
+      "global.storageClass": "observed",
+      "global.tolerations": "observed",
+      "query.endpoints.sdConfig.existingConfigMap": "observed",
+      "query.nodeSelector": "observed",
+      "query.service.type": "observed",
+      "query.serviceAccount.automountServiceAccountToken": "unproven",
+      "query.tolerations": "observed",
+      "queryFrontend.nodeSelector": "unproven",
+      "queryFrontend.service.type": "unproven",
+      "queryFrontend.serviceAccount.automountServiceAccountToken": "unproven",
+      "queryFrontend.tolerations": "unproven",
+      "receive.ingester.persistence.existingClaim": "unproven",
+      "receive.ingester.persistence.storageClass": "unproven",
+      "receive.nodeSelector": "observed",
+      "receive.persistence.existingClaim": "observed",
+      "receive.persistence.storageClass": "observed",
+      "receive.router.nodeSelector": "unproven",
+      "receive.router.service.type": "unproven",
+      "receive.router.serviceAccount.automountServiceAccountToken": "unproven",
+      "receive.router.tolerations": "unproven",
+      "receive.service.type": "observed",
+      "receive.serviceAccount.automountServiceAccountToken": "unproven",
+      "receive.tolerations": "observed",
+      "ruler.nodeSelector": "unproven",
+      "ruler.persistence.existingClaim": "unproven",
+      "ruler.persistence.storageClass": "unproven",
+      "ruler.service.type": "unproven",
+      "ruler.serviceAccount.automountServiceAccountToken": "unproven",
+      "ruler.tolerations": "unproven",
+      "rustfs.initBucket.existingSecret": "unproven",
+      "storegateway.nodeSelector": "observed",
+      "storegateway.persistence.existingClaim": "observed",
+      "storegateway.persistence.storageClass": "observed",
+      "storegateway.service.type": "observed",
+      "storegateway.serviceAccount.automountServiceAccountToken": "unproven",
+      "storegateway.tolerations": "observed"
+    },
+    "review": [
+      "projected-inputs",
+      "retained-template"
+    ],
+    "schema": true,
+    "source": "sha256:fa6a47e61bf160b77d5b4ef0cc553e78cd215127290463bdf75d92d7aa5e6d00"
+  },
+  "trino": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "coordinator.nodeSelector": "observed",
+      "coordinator.tolerations": "observed",
+      "service.type": "observed",
+      "worker.nodeSelector": "observed",
+      "worker.tolerations": "observed"
+    },
+    "review": [],
+    "schema": false,
+    "source": "sha256:99002b441c5c8b2ba12df03e72ec0ea8372e733a567ef05460c17219f0fd1ff2"
+  },
+  "trivy": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "persistence.storageClass": "observed",
+      "service.type": "observed",
+      "tolerations": "observed",
+      "trivy.existingSecret": "unproven"
+    },
+    "review": [
+      "release-secret",
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:6b518c0b8f6a6775c4e8b67451d412cedd0443e2c9090584c0f50a1bba61b2ea"
+  },
+  "unleash": {
+    "dependencies": [
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "release-secret",
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:5e3bbc514786fd55c33555f20bd125b7d69284d22f3be8c946d473775b3ee1e2"
+  },
+  "vault": {
+    "dependencies": [],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "csi.pod.nodeSelector": "unproven",
+      "csi.pod.tolerations": "unproven",
+      "injector.nodeSelector": "unproven",
+      "injector.tolerations": "unproven",
+      "server.auditStorage.storageClass": "unproven",
+      "server.dataStorage.storageClass": "observed",
+      "server.nodeSelector": "observed",
+      "server.tolerations": "observed"
+    },
+    "review": [
+      "cluster-access",
+      "retained-template"
+    ],
+    "schema": true,
+    "source": "sha256:b4c940a83df67217ab77c2134d7c84b342cdec1947afc25928c3ffc2ede27956"
+  },
+  "victoria-traces-single": {
+    "dependencies": [
+      "victoria-metrics-common"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "server.nodeSelector": "observed",
+      "server.persistentVolume.existingClaim": "observed",
+      "server.persistentVolume.storageClassName": "observed",
+      "server.service.type": "observed",
+      "server.tolerations": "observed"
+    },
+    "review": [
+      "retained-template"
+    ],
+    "schema": false,
+    "source": "sha256:6262da8f19a6d5d7d68300d9e3a50fc1cead4ef8fea0f8c9ea7d8eba147e7a25"
+  },
+  "vllm-stack": {
+    "dependencies": [
+      "k8s-aibom",
+      "kube-prometheus-stack",
+      "prometheus-adapter"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "cacheserverSpec.nodeSelector": "unproven",
+      "cacheserverSpec.tolerations": "unproven",
+      "loraController.nodeSelector": "unproven",
+      "loraController.tolerations": "unproven",
+      "servingEngineSpec.tolerations": "observed",
+      "sharedPvcStorage.storageClass": "unproven"
+    },
+    "review": [
+      "release-pvc",
+      "release-secret"
+    ],
+    "schema": false,
+    "source": "sha256:413947cb143c0b59744b0a387a5b826c0f02d76b2618131da62bf6df00163d49"
+  },
+  "weblate": {
+    "dependencies": [
+      "postgresql",
+      "valkey"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "cache.existingSecret": "rejected",
+      "existingSecret": "observed",
+      "nodeSelector": "observed",
+      "persistence.existingClaim": "observed",
+      "postgresql.auth.existingSecret": "observed",
+      "service.type": "observed",
+      "serviceAccount.automountServiceAccountToken": "unproven",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "cache-option",
+      "init-review",
+      "release-pvc",
+      "release-secret"
+    ],
+    "schema": false,
+    "source": "sha256:0527606795075a5a9859044d7e3c4f799a3a3305e54ebf53a8d71b3821f75d63"
+  },
+  "wger": {
+    "dependencies": [
+      "postgres",
+      "redis"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "anubis.service.type": "observed",
+      "app.django.existingDatabase.existingSecret": "unproven",
+      "app.persistence.existingClaim": "rejected",
+      "app.persistence.storageClass": "observed",
+      "app.service.type": "observed",
+      "nginx.service.type": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "cache-option",
+      "hook-review",
+      "init-review",
+      "job-cleanup",
+      "release-pvc",
+      "release-secret",
+      "retained-template",
+      "sensitive-grant",
+      "unbounded-job",
+      "unsupported-hook",
+      "write-review"
+    ],
+    "schema": false,
+    "source": "sha256:0b92350e59dcce8d07d3a6c3b01c3bd92f9cc7908daeff6f1b0069bdc46cab59"
+  },
+  "zammad": {
+    "dependencies": [
+      "eck-elasticsearch",
+      "memcached",
+      "postgres",
+      "redis",
+      "rustfs"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed",
+      "zammadConfig.initJob.nodeSelector": "observed",
+      "zammadConfig.initJob.tolerations": "observed",
+      "zammadConfig.nginx.nodeSelector": "observed",
+      "zammadConfig.nginx.tolerations": "observed",
+      "zammadConfig.railsserver.nodeSelector": "observed",
+      "zammadConfig.railsserver.tolerations": "observed",
+      "zammadConfig.scheduler.nodeSelector": "observed",
+      "zammadConfig.scheduler.tolerations": "observed",
+      "zammadConfig.storageVolume.existingClaim": "unproven",
+      "zammadConfig.websocket.nodeSelector": "unproven",
+      "zammadConfig.websocket.tolerations": "unproven"
+    },
+    "review": [
+      "bundled-db-option",
+      "cache-option",
+      "init-review",
+      "release-secret",
+      "retained-template",
+      "unbounded-job"
+    ],
+    "schema": true,
+    "source": "sha256:3edaaa5e698d48ee20672b759312f2641d9519ee7b26ad5466e90d0bf0a5e54e"
+  },
+  "zitadel": {
+    "dependencies": [
+      "postgresql"
+    ],
+    "kubernetes": "1.37.3",
+    "notProbed": 0,
+    "paths": {
+      "login.nodeSelector": "observed",
+      "login.service.type": "observed",
+      "login.tolerations": "observed",
+      "nodeSelector": "observed",
+      "service.type": "observed",
+      "tolerations": "observed"
+    },
+    "review": [
+      "bundled-db-option",
+      "hook-review",
+      "init-review",
+      "job-cleanup",
+      "read-review",
+      "release-secret",
+      "sensitive-grant",
+      "unbounded-job",
+      "unsupported-hook",
+      "write-review"
+    ],
+    "schema": true,
+    "source": "sha256:b9503b97eb44588ecd4a7289350a729a9bae02b622e33cb6448ad3b0290bceb2"
+  }
+}

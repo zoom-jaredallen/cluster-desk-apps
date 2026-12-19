@@ -6,6 +6,7 @@ validate:
 	$(PYTHON) -B scripts/native_trials.py
 	$(PYTHON) -B scripts/app_status.py
 	$(PYTHON) -B scripts/lab_matrix.py
+	$(PYTHON) -B scripts/compatibility.py
 	$(PYTHON) -B scripts/candidates.py
 	$(PYTHON) -B scripts/screening.py
 	$(PYTHON) -B scripts/review.py
