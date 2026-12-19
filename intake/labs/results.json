@@ -1569,6 +1569,12 @@
           "state": "pass",
           "ended": "2026-12-18T23:55:52+00:00"
         }
+      },
+      "previousProfile": {
+        "chart": "3.7.0",
+        "package": "sha256:98636bc8c23440983685f523918b8e13160d4e8c08c3470cf2980cca99ca4c73",
+        "proof": "sha256:6a1f2b44de9f32d9ee01f17ebbbcd3c957c966c67ddc6a51e3b0d25910d6059b",
+        "title": "Jellyfin"
       }
     },
     "jenkins": {

@@ -60,6 +60,19 @@ class MatrixTests(unittest.TestCase):
         rows = [{"id": "demo", "title": "Demo"}]
         self.assertEqual(follow_up(rows, {"demo": ["Helm", "Dry run", "Dry run"]}), [])
 
+    def test_previous_profile_cannot_certify_replacement(self):
+        result = validate(self.data, self.rows, self.receipt)
+        self.assertEqual(result["jellyfin"], ["Earlier Helm"] * 3)
+        del self.apps["jellyfin"]["previousProfile"]
+        self.reject("stale lab record")
+
+    def test_changed_history_rejected(self):
+        old = self.apps["jellyfin"]["previousProfile"]
+        old["proof"] = "sha256:" + "f" * 64
+        self.reject("stale lab record")
+        old["package"] = self.receipt["entries"]["jellyfin"]["package"]
+        self.reject("unverified previous profile")
+
     def test_missing_target(self):
         del self.apps["headlamp"]["runs"]["pi5"]
         self.reject("missing target")

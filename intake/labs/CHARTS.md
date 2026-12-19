@@ -1,6 +1,6 @@
 # Helm chart compatibility
 
-Conditional 5 · Held 3 · Lab 15 · Pending 1 · Preflight 1 · Published 9 · Retest 11 · Review 55
+Conditional 5 · Held 3 · Lab 15 · Pending 1 · Preflight 1 · Published 8 · Retest 12 · Review 55
 
 Use the [lab matrix](README.md) for target results and the [issue log](COMPATIBILITY.md) for fixes. This report cannot approve an installation, upgrade or promotion.
 
@@ -63,7 +63,7 @@ Read and write flags describe role rules, not effective access. Review bindings,
 | [InfluxDB 3 Core](../native/influxdb3-core.json) | 0.2.0 | Lab | Retest | identity, images |
 | [InvenTree](../helm/inventree.json) | 0.4.44 | Screened | Review | identity, claims, init-review, release-pvc |
 | [Jaeger](../native/jaeger.json) | 4.21.0 | Lab | Lab | identity, images |
-| [Jellyfin](../preview-receipt.json) | 3.7.0 | Preview | Published | Separate profile |
+| [Jellyfin](../preview-receipt.json) | 3.7.0 | Preview | Retest | Separate profile |
 | [Jenkins](../helm/jenkins.json) | 5.15.18 | Screened | Review | identity, claims, secrets, namespace RBAC, init-review, projected-inputs, read-review, release-pvc, release-secret, sensitive-grant, write-review |
 | [JupyterHub](../helm/jupyterhub.json) | 4.5.0 | Screened | Review | identity, claims, secrets, jobs, hooks, namespace RBAC, cluster RBAC, public access review, cluster-access, hook-review, init-review, job-cleanup, read-review, release-pvc, release-secret, sensitive-grant, unbounded-job, write-review |
 | [Karakeep](../helm/karakeep.json) | 0.36.0 | Screened | Review | identity, claims, secrets, public access review, images, release-pvc, release-secret, retained-template |

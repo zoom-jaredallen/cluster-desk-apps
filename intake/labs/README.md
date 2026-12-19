@@ -2,17 +2,17 @@
 
 **Chart compatibility only.** These trials use command-line automation. They do not certify installation through Cluster Desk. See [browser workflow evidence and missing checks](WORKFLOWS.md).
 
-In this refresh of 100 projects, **24 passed native K3s Helm on all three targets**. Including isolated workload fixtures, 27 passed live application checks on every target.
+In this refresh of 100 projects, **23 passed native K3s Helm on all three targets**. Including isolated workload fixtures, 26 passed live application checks on every target.
 
 Pi5 ran K3s 1.37.3. Kubelab ran K3s 1.36.3. The [observations](results.json) include UTC times, archive and values digests, image identities and hashed pod IDs. The [test notes](METHOD.md) describe the checks and limitations.
 
 | Target | Helm | Fixture | Held | Earlier only | Preflight only | Pending |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Pi5 ARM64 | 25 | 2 | 0 | 11 | 61 | 1 |
-| Kubelab ARM64 | 35 | 3 | 0 | 0 | 61 | 1 |
-| Kubelab AMD64 | 35 | 3 | 0 | 0 | 61 | 1 |
+| Pi5 ARM64 | 24 | 2 | 0 | 12 | 61 | 1 |
+| Kubelab ARM64 | 34 | 3 | 0 | 1 | 61 | 1 |
+| Kubelab AMD64 | 34 | 3 | 0 | 1 | 61 | 1 |
 
-Earlier results predate the cluster refresh. They remain visible and do not count as new passes. See [storage and stability](METHOD.md#storage-and-stability) for the Pi5 media used. The [Jellyfin SSD comparison](METHOD.md#jellyfin-on-pi5) is separate. See [rerun notes](METHOD.md#rerun-notes) for earlier cache and startup issues.
+Earlier results predate the cluster refresh or use a superseded package. They remain visible and do not count as new passes. See [storage and stability](METHOD.md#storage-and-stability) for the Pi5 media used. The earlier Jellyfin runs used package 1.0.1. The [Jellyfin SSD comparison](METHOD.md#jellyfin-on-pi5) is separate. See [rerun notes](METHOD.md#rerun-notes) for earlier cache and startup issues.
 
 ## Compatibility follow-up
 
@@ -21,6 +21,7 @@ The [issue log](COMPATIBILITY.md) tracks proposed fixes, workarounds and retest 
 - **Dry run · Missing API** (Pi5 ARM64) — Graylog, Zammad
 - **Dry run · Mutable tag** (all targets) — CHouse UI, CockroachDB, Grafana Mimir, Karakeep, OpenSearch, wger
 - **Earlier Helm** (Pi5 ARM64) — HashiCorp Vault, InfluxDB 3 Core, LibreDB Studio, MockServer, Open WebUI, OpenBao, Qdrant, RustFS, Stirling PDF, SurrealDB, Vikunja
+- **Earlier Helm** (all targets) — Jellyfin
 - **Fixture** (Kubelab ARM64, Kubelab AMD64) — pgAdmin 4
 - **Fixture** (all targets) — Meilisearch, Memos
 - **Rejected** (all targets) — Rocketadmin
@@ -79,7 +80,7 @@ These results do not grant installation or automatic upgrades. See [qualificatio
 | [InfluxDB 3 Core](../native/influxdb3-core.json) | 0.2.0 | Earlier Helm | Helm | Helm | Unverified |
 | [InvenTree](../helm/inventree.json) | 0.4.44 | Dry run | Dry run | Dry run | Unverified |
 | [Jaeger](../native/jaeger.json) | 4.21.0 | Helm | Helm | Helm | Unverified |
-| [Jellyfin](../preview-receipt.json) | 3.7.0 | Helm | Helm | Helm | Unverified |
+| [Jellyfin](../preview-receipt.json) | 3.7.0 | Earlier Helm | Earlier Helm | Earlier Helm | Unverified |
 | [Jenkins](../helm/jenkins.json) | 5.15.18 | Dry run | Dry run | Dry run | Unverified |
 | [JupyterHub](../helm/jupyterhub.json) | 4.5.0 | Dry run | Dry run | Dry run | Unverified |
 | [Karakeep](../helm/karakeep.json) | 0.36.0 | Dry run · Mutable tag | Dry run · Mutable tag | Dry run · Mutable tag | Unverified |
