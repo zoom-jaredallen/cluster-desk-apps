@@ -2,22 +2,33 @@
 
 **19 December 2026 UTC.** No application in this refresh has a complete browser acceptance result on the deployed Cluster Desk consoles. The [lab matrix](README.md) records chart compatibility separately. An unverified workflow may have worked on an earlier host or with a different configuration. A CLI pass cannot change the browser result.
 
-## Guided installer rerun
+## Guided installer results · 19 December 2026 UTC
 
-Cluster Desk local integration `2dca2e3` and catalog `df3576b`, 19 December 2026 UTC. Chromium used the production frontend with an isolated Cluster Desk server, real K3s and temporary signed approvals. CLI-created prerequisites are separate from installer capabilities. Every accepted install appeared in Installed and Apps. The browser reloaded Apps and verified the operation link. A real launcher route, deployed-console permissions and full functional qualification remain open.
+Chromium used the production frontend and a local isolated Cluster Desk server with real K3s clusters. The server used temporary signed approvals. Apps and Installed showed each accepted operation. CLI-created prerequisites are separate from installer capabilities. Deployed console permissions, launcher routes and functional qualification remain open. The application repo holds the original receipts and retests under `docs/development/app-marketplace/installer-review/evidence/browser-*.json`.
 
-| Profile | Kubelab ARM64 | Kubelab AMD64 | Pi5 ARM64 |
-| --- | --- | --- | --- |
-| Grafana | Browser generated the immutable admin Secret and provisioned the selected 2 GiB SSD claim. Admin login and health passed | SSD blocked | Paused |
-| Headlamp | HTTP health passed | HTTP health passed | Paused |
-| Seerr | Browser changed YAML, verified mount and HTTP response | Missing Longhorn driver prevented attachment | Browser and mount observed. Controller restarts and incomplete SSD evidence |
-| Jellyfin | Install accepted. Startup reported an inotify or process file limit twice, including an isolated retry | SSD blocked | Paused |
-| EMQX, Valkey | Owned endpoints ready. Independent client checks pending | SSD blocked | Paused |
-| Renovate | Installed suspended | Installed suspended | Paused |
-| Open WebUI, RustFS, Stirling PDF, VictoriaLogs and VictoriaMetrics | HTTP health passed | SSD blocked | Paused |
-| Plex | Pending | Pending | Pending |
+| Application | Chart | Kubelab ARM64 | Kubelab AMD64 | Pi5 ARM64 | Check |
+| --- | --- | --- | --- | --- | --- |
+| EMQX | 6.3.3 | Ready | Ready | Paused | Broker and discovery endpoints. MQTT login pending |
+| Grafana | 15.4.0 | Ready | Ready | Paused | Browser generated immutable credentials and provisioned 2 GiB. Admin login and HTTP health passed |
+| Headlamp | 0.46.0 | Ready | Ready | Ready | HTTP health, no storage |
+| Jellyfin | 3.7.0 | Candidate only | Both passed | Paused | Preview failed on ARM64. Non-root candidate passed twice at /health on each Kubelab architecture |
+| Open WebUI | 19.0.0 | Ready | Ready | Paused | Offline profile, HTTP health |
+| Renovate | 47.31.1 | Suspended | Suspended | No confirmation | Suspended CronJob. No repository access or execution |
+| RustFS | 1.0.7 | Ready | Ready | Paused | Two claims and HTTP readiness. S3 authentication pending |
+| Seerr | 3.11.1 | Ready | Ready | Ready | Actual settings mount and HTTP response. Kubelab ARM64 also exercised a YAML claim change |
+| Stirling PDF | 4.1.0 | Ready | Ready | Paused | HTTP health. Document conversion pending |
+| Valkey | 1.1.1 | Ready | Ready | Paused | Authenticated readiness and owned TCP endpoints. Independent client pending |
+| VictoriaLogs | 0.13.15 | Ready | Ready | Ready | HTTP health |
+| VictoriaMetrics | 0.53.0 | Ready | Ready | Hold | HTTP health passed. Pi5 controllers restarted during cleanup |
+| Plex | Pending | Blocked | Blocked | Blocked | No account claim or playback |
 
-The earlier Seerr findings below describe separate trials. The Pi5 pause remains in effect. Seven subsequent observation checks passed. No changes were made to storage classes, host limits or automatic upgrades.
+Kubelab’s ten storage-dependent profiles passed on a temporary AMD64 SSD class. All claims, volumes and the class were cleaned up. Existing storage defaults were preserved. Pi5’s new volumes used NVMe. Keep Pi5 paused after controller lease failures during VictoriaMetrics cleanup. Monitor all six affected deployments with `scripts/lab_storage.py` through cleanup and cooldown. K3s remains on microSD. Seven subsequent read-only checks from 07:15:41 to 07:18:48 UTC found all eight controller pods ready with unchanged UIDs and restart counts. This verifies recovery at idle. Testing remains paused. No installed upgrade or catalog publication was triggered.
+
+### Reproduce the Jellyfin candidate
+
+Apply [the lab patch](jellyfin-nonroot.patch) only in a disposable copy of the catalog at `422b5fe`. Add the verified archive from the chart lock as `applications/jellyfin/chart.tgz` in that copy. Run `deskapp application pack applications/jellyfin jellyfin-lab.json` with the locked Helm version. Expect SHA-256 `06a51f15443d3ecddc5aa8e5a172d1ff9285b89702f76606e64845a267b4a818`. Keep the output separate from Preview. Never reuse the current package’s approval for these changed values.
+
+Use fresh 4 GiB settings and read-only media claims. The dedicated non-root UID avoids sharing the original user’s inotify budget. A formatted 2 GiB settings claim provided only 1.9 GiB free. Verify at least 2 GiB free and suitable permissions before considering existing data. The candidate returned HTTP 200 and Healthy twice ten seconds apart on each architecture with no restarts. Pi5 remains untested for this candidate.
 
 ## Isolated Seerr pilot
 
