@@ -9,7 +9,7 @@ See the [Pi5 and Kubelab test matrix](labs/README.md) for individual Helm, fixtu
 | Lab or Preview | 36 | 36 |
 | Of those, qualified for Preview | 12 | 12 |
 
-The [receipt for signed Preview revision 5](preview-receipt.json) records the published package and its native test proof. Preview requires both architectures. Installation still depends on local policy.
+The [receipt for signed Preview revision 6](preview-receipt.json) records the published package and its native test proof. Preview requires both architectures. Installation still depends on local policy.
 
 Lab means the [initial](next-ten/README.md) or [expanded](native/README.md) trial passed for that profile. Partial means limited smoke checks only. Plex still needs account claim and playback. Pending means no complete test for the listed profile. Image metadata alone never counts as a test.
 

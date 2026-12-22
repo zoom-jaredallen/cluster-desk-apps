@@ -1,6 +1,6 @@
 # Cluster Desk Marketplace
 
-Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/zoom-jaredallen/cluster-desk-apps/pkgs/container/cluster-desk-apps) by default from RC68. [Preview revision 5](https://github.com/zoom-jaredallen/cluster-desk-apps/actions/runs/50459500119) lists 13 apps including Grafana and VictoriaLogs. Twelve have native profiles. Plex is pending. The 14 source recipes include Homarr, which remains outside Preview. A listing never grants access to a cluster. Stable publication and automatic upgrades are disabled.
+Cluster Desk hosts subscribe to the [signed Preview catalog](https://github.com/zoom-jaredallen/cluster-desk-apps/pkgs/container/cluster-desk-apps) by default from RC68. [Preview revision 6](https://github.com/zoom-jaredallen/cluster-desk-apps/actions/runs/50955941254) includes signed icons for all 13 listings. Grafana and Plex use alternative symbols. Twelve have native profiles. Plex is pending. The 14 source recipes include Homarr, which remains outside Preview. A listing never grants access to a cluster. Stable publication and automatic upgrades are disabled.
 
 Jellyfin package 1.0.2 keeps the official 3.7.0 chart and pinned image. It runs as UID and GID 16542 with a matching filesystem group. Use a writable settings claim of at least 4 GiB with at least 2 GiB free and a separate read-only media claim. For existing data, verify permissions and backups first. Existing installations and their approvals stay unchanged.
 
