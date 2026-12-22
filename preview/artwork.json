@@ -5,11 +5,35 @@
     "terms": "https://github.com/coder/code-server/blob/main/LICENSE",
     "website": "https://coder.com/code-server"
   },
+  "emqx": {
+    "digest": "sha256:741f0c2a9438af85baf5dbd940001f3a3447c27253d74933e2e28143bbb5f75f",
+    "source": "https://www.emqx.com/favicon/apple-touch-icon.png",
+    "terms": "https://www.emqx.com/en/policy/terms-of-use",
+    "website": "https://www.emqx.com/"
+  },
   "gitea": {
     "digest": "sha256:9edf40a5508d0e87745e6f9978960d3ad5f5774b027823f988c30e05d77cc6d6",
     "source": "https://raw.githubusercontent.com/go-gitea/gitea/e78b5a71828203f80aa401434dfa398fc7b9d189/public/assets/img/logo.png",
     "terms": "https://github.com/go-gitea/gitea/blob/main/LICENSE",
     "website": "https://about.gitea.com/"
+  },
+  "grafana": {
+    "digest": "sha256:8e354f65777cd5c0e1a6cc25e8ca2ae95b0fcb5db26bba1dfc5a8c2e0b073b08",
+    "source": "https://lucide.dev/icons/chart-no-axes-combined",
+    "terms": "https://lucide.dev/license",
+    "website": "https://grafana.com/"
+  },
+  "headlamp": {
+    "digest": "sha256:9146c66f74c0276262604ba842d584016710de706a4ad1951b39450a97ea106d",
+    "source": "https://raw.githubusercontent.com/kubernetes-sigs/headlamp/e98c9e8a65ff6a9c784aaeb4103782c6553739e6/frontend/public/android-chrome-192x192.png",
+    "terms": "https://github.com/kubernetes-sigs/headlamp/blob/e98c9e8a65ff6a9c784aaeb4103782c6553739e6/LICENSE",
+    "website": "https://headlamp.dev/"
+  },
+  "jellyfin": {
+    "digest": "sha256:639e5657aac409d5cbb16f1b621f343cb43c7f04483444398ed97ad2a2c03876",
+    "source": "https://raw.githubusercontent.com/jellyfin/jellyfin-ux/69a2b7b1237732a134dd501ff55b9404cf2d1601/branding/web/favicons/touchicon144.png",
+    "terms": "https://github.com/jellyfin/jellyfin-ux/blob/69a2b7b1237732a134dd501ff55b9404cf2d1601/LICENSE",
+    "website": "https://jellyfin.org/"
   },
   "memos": {
     "digest": "sha256:29b4499b31b160c0c8fb4881f55328fec6242e22ebffe370eaf1b19056bc6d82",
@@ -17,17 +41,71 @@
     "terms": "https://usememos.com/brand",
     "website": "https://usememos.com/"
   },
+  "open-webui": {
+    "digest": "sha256:4978545664d52450038beef47f16fd75929247a56319a377d4eae615c8c0a31b",
+    "source": "https://raw.githubusercontent.com/open-webui/open-webui/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/backend/open_webui/static/web-app-manifest-192x192.png",
+    "terms": "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/LICENSE",
+    "website": "https://openwebui.com/"
+  },
   "pgadmin4": {
     "digest": "sha256:e520191c985f398863dc83f0360fc693f7eaf66050994ee74d92a6ed1d974742",
     "source": "https://raw.githubusercontent.com/pgadmin-org/pgadmin4/520a51d4b3a1319d3aa69ea3e5654015d364db64/web/pgadmin/static/img/logo-256.png",
     "terms": "https://www.pgadmin.org/licence/",
     "website": "https://www.pgadmin.org/"
   },
+  "plex": {
+    "digest": "sha256:4e1db777c73c675c6fb37f949fc171aee65040c877a3f03f4ec504119a08001a",
+    "source": "https://lucide.dev/icons/film",
+    "terms": "https://lucide.dev/license",
+    "website": "https://www.plex.tv/your-media/"
+  },
   "qdrant": {
     "digest": "sha256:7cba2810802abf2703d2b4241ca07b28ea68ceae2eb9bb8276fcd291283f5db5",
     "source": "https://raw.githubusercontent.com/qdrant/landing_page/d98fd44aacd3cfe8089ef35f43dab29c154d1559/qdrant-landing/static/favicon-96x96.png",
     "terms": "https://qdrant.tech/brand-resources/",
     "website": "https://qdrant.tech/"
+  },
+  "renovate": {
+    "digest": "sha256:8680cbb7a7779b9014cbe42c2261b089c20a5f2415a5b6257fc5ef9aba049d71",
+    "source": "https://raw.githubusercontent.com/renovatebot/renovate/ed01bb284b84d6365fed0b7a26f05c969690ac40/docs/usage/assets/images/logo.png",
+    "terms": "https://github.com/renovatebot/renovate/blob/ed01bb284b84d6365fed0b7a26f05c969690ac40/license",
+    "website": "https://www.mend.io/renovate/"
+  },
+  "rustfs": {
+    "digest": "sha256:f1c2131874d1fa317afd4a16cc87eb8633d8c20fab93ae75469236f6a6f46bec",
+    "source": "https://rustfs.com/apple-touch-icon.png",
+    "terms": "https://github.com/rustfs/rustfs/blob/main/LICENSE",
+    "website": "https://rustfs.com/"
+  },
+  "seerr": {
+    "digest": "sha256:d6f1a081b51c4e0a5733c86b955b2965aaa9671b792d3fbc66bf4b4455de7e32",
+    "source": "https://raw.githubusercontent.com/seerr-team/seerr/324893f75b22a1d5821d4dc8e39b2de3d8bd5771/public/android-chrome-192x192.png",
+    "terms": "https://github.com/seerr-team/seerr/blob/324893f75b22a1d5821d4dc8e39b2de3d8bd5771/LICENSE",
+    "website": "https://seerr.dev/"
+  },
+  "stirling-pdf": {
+    "digest": "sha256:c9a962d41a8ae3be7fa8f3a989d416ddc8280d9eda90dca4a11ea2622e830c64",
+    "source": "https://raw.githubusercontent.com/Stirling-Tools/Stirling-PDF/cb1274f4d695757bcf6731028892b96ac2b9271b/frontend/public/android-chrome-192x192.png",
+    "terms": "https://github.com/Stirling-Tools/Stirling-PDF/blob/cb1274f4d695757bcf6731028892b96ac2b9271b/LICENSE",
+    "website": "https://www.stirling.com/"
+  },
+  "valkey": {
+    "digest": "sha256:925b46ccc9e318c938f51fe3e193e93e2be8de2cdd3d089b6dbc7074d2f29f2b",
+    "source": "https://raw.githubusercontent.com/valkey-io/valkey-io.github.io/db0556713a0403175c507bd11ba4a943b1caddc9/static/img/favicon/android-chrome-192x192.png",
+    "terms": "https://github.com/valkey-io/valkey-io.github.io/blob/db0556713a0403175c507bd11ba4a943b1caddc9/LICENSE",
+    "website": "https://valkey.io/"
+  },
+  "victoria-logs-single": {
+    "digest": "sha256:2efa57836a9801852d5875f735e05918721b7c2e3bd586a98827f6d49f74d2e0",
+    "source": "https://victoriametrics.com/images/navbar/logs.svg",
+    "terms": "https://victoriametrics.com/branding-guidelines/product-identity/victorialogs/",
+    "website": "https://victoriametrics.com/"
+  },
+  "victoria-metrics-single": {
+    "digest": "sha256:383c00bcdc4f2d891a3b2ad73e364e82e733b27a4afa5f613bbdaeefafa5a82c",
+    "source": "https://victoriametrics.com/branding-guidelines/product-identity/victoriametrics/assets/icon-black.svg",
+    "terms": "https://victoriametrics.com/branding-guidelines/product-identity/victoriametrics/",
+    "website": "https://victoriametrics.com/"
   },
   "vikunja": {
     "digest": "sha256:d07f0912f3038c71a7d08a66c1f38f53ffca60dd1d5b86cf680ce7285bb28f50",

@@ -6,6 +6,18 @@ from preview import add_artwork
 
 
 class ArtworkTests(unittest.TestCase):
+    def test_every_offer_has_distinct_website_bound_artwork(self):
+        manifest = read(ROOT / "preview/artwork.json")
+        seen = set()
+        for app in read(ROOT / "preview/offers.json"):
+            with self.subTest(app=app):
+                metadata = read(ROOT / f"preview/packages/{app}.json")["template"]["metadata"]
+                card = dict(id=metadata["id"], website=metadata["website"])
+                add_artwork(card, manifest, digest)
+                self.assertIn("iconDigest", card)
+                self.assertNotIn(card["iconDigest"], seen)
+                seen.add(card["iconDigest"])
+
     def test_reviewed_assets(self):
         manifest = read(ROOT / "preview/artwork.json")
         for app, record in manifest.items():
